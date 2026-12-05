@@ -172,37 +172,30 @@ This benchmark is used in:
 - **[arXiv:2603.15080](https://arxiv.org/abs/2603.15080)** — *Open Biomedical Knowledge Graphs at Scale: Construction, Federation, and AI Agent Access with Samyama Graph Database*
 - **ACM IKDD CODS 2026 (AI for Biology Track, non-archival flash talk & poster)** — *Typed Knowledge-Graph Tools Give LLM Agents Reliable Access to Merged Biomedical Knowledge Graphs*
 
-## Beyond the benchmark: a 328.1M-node corpus
+## Beyond the benchmark: a 328.2M-node corpus
 
 BiomedQA runs on the three KGs above. Every number in the 40-question evaluation — including the
 98 / 85 / 75 result — was measured on that three-graph setup.
 
-The same merge-on-load approach has been scaled to **twenty-two KGs plus two synthetic
-patient cohorts** (`295k` Synthea OMOP patients). Both the 200-query oracle workload
-(`scenarios/federation_200q/`) and the full Run 6 benchmark outputs
-(`results/federation-200q-328M-2026-10-30-run6-v1.13.0.{csv,log}`) are included in this repository:
+The same merge-on-load approach has been scaled to **twenty-three KGs plus two synthetic
+patient cohorts** (`295k` Synthea OMOP patients), adding the **[Single-Cell Perturbation KG (`cell-kg`)](https://github.com/samyama-ai/cell-kg)** (`1,811` nodes, `8,916` edges, 55-d HNSW cell-state embeddings, OBO Cell Ontology & NCI CTCAE hierarchies, and `TRUST-05` `_generated` provenance split for 39 `CellGemma E4B` runs) alongside **Sort-Gated Scoped-Identifier Alignment (`SGAF`)** and public-domain **Rosetta `SSSOM` concordances** (`HGNC` + `MONDO-HPO`). Both the 216-query oracle workload (`scenarios/federation_216q/`) and the full Run 10 benchmark outputs (`results/federation-216q-328M-2026-12-05-run10-v1.18.0.{csv,log}`, `results/paper4_numbers.json`) are included in this repository alongside the earlier Run 5/6 baselines:
 
-| Metric | 3-KG BiomedQA Setup | 15-KG Corpus (`2026-08-21`) | 22-KG + 2-Cohort Corpus (`2026-10-30`, Run 6) |
+| Metric | 3-KG BiomedQA Setup | 22-KG + 2-Cohort (`2026-10-30`, Run 6) | 23-KG + 2-Cohort (`2026-12-05`, Run 10) |
 |---|---:|---:|---:|
-| Knowledge graphs | 3 | 15 (+2 Synthea cohorts) | **22 (+2 Synthea cohorts)** |
-| Nodes | 7.9M | 318,275,262 | **328,130,296** |
-| Edges | 28M | 1,408,063,098 | **1,441,425,733** (`1,442,173,238` w/ study refs) |
-| Cross-source entity merges | — | 59,647 | **132,954** (`88.1%` of `150,965` sound ceiling) |
-| Peak resident memory | 33 GB | 422.1 GB | **366.5 GB** (`254 B/edge`, `mimalloc`) |
-| Load time | ~3 min | 2h39m | **38m 16s (`2,296.3 s`)** |
-| 200-query oracle suite | — | — | **200 / 200 pass (`100%`, `0` empty, `0` error)** |
+| Knowledge graphs | 3 | 22 (+2 Synthea cohorts) | **23 (+2 Synthea cohorts, incl. `cell-kg`)** |
+| Nodes | 7.9M | 328,130,296 | **328,154,929** |
+| Edges | 28M | 1,441,425,733 (`1,442,173,238` w/ study refs) | **1,441,890,594** (`1,441,100,570` snap + `747,505` refs + `42,519` MeSH `IS_A`) |
+| Cross-source domain-KG merges | — | 132,954 (`55.8%` of `235,373` SGAF ceiling) | **224,619 (`95.4%` CRR, `+68.9%`)** + `284,823` Rosetta bridges |
+| Peak resident memory | 33 GB | 366.5 GB (`254 B/edge`) | **349.9 GiB / 366.9 GB** (`260.6 B/edge`, `v1.18.0` `ColdString`) |
+| Load time | ~3 min | 38m 16s (`2,296.3 s`) | **88m 59s (`5,338.9 s`, w/ 140.7M-node `ColdString` zstd compaction)** |
+| Frozen 81-query suite | — | 62 non-empty (+17 data-gap) | **80 / 81 pass (`98.8%`, `79` non-empty)** |
+| Expanded oracle suite | — | 200 / 200 pass (200q) | **215 / 216 pass (`99.5%`, `0` empty; `16/16` single-cell `SC01..SC16`)** |
 
-Measured `2026-10-30` on `samyama-graph` OSS `v1.13.0` (`109d71c0`), 96 vCPU / 768 GB RAM.
-Across the 200-query oracle suite (`scenarios/federation_200q/expected_rows.yaml`, spanning 14 query categories),
-**all 200 of 200 queries pass (`100%`, `0` empty, `0` `fail_count`, `0` error)**, including sub-millisecond point lookups, multi-hop pathways, 4-graph African TB public-health profiles (`PH18`, `46.2 ms`), OMOP cohort analytics (`EM01`, `EM06`), and cross-pattern value joins (`SDR05` UMLS ↔ SIDER bridging `4,966` of `5,868` side effects in `1.48 s`; `REG05` FDA 510(k) in `26.9 ms`).
+Measured `2026-12-05` on `samyama-graph` OSS `v1.18.0` (`7d365a62`), AWS `r7i.24xlarge` (96 vCPU / 768 GiB RAM).
+Across the 216-query oracle suite (`scenarios/federation_216q/expected_rows.yaml`, spanning 15 query sets),
+**215 of 216 queries pass (`99.5%`, `0` empty, `0` `fail_count`)** — with the lone error being a protective `RowBudgetExceeded` guard (`OM07`, `10.2 s` on a legacy unmerged `WHERE t.symbol = g.symbol` value join after `:Target:Gene` promotion) — and **all 16 single-cell-to-clinical federation queries (`SC01..SC16`) pass (`100%`)**, including ClinVar pathogenic variant genes to perturbed cellular states (`SC01`, `248.1 ms`), `CellGemma E4B` `_generated=true` perturbations linked to `184` active clinical trials (`SC02`, `117.4 ms`), paired solid-tumor vs. healthy `RPE1` selectivity (`SC08`, `0.3 ms`), OBO Cell Ontology `IS_A*0..5` roll-ups (`SC10`, `5.1 ms`), and 55-d HNSW state-vector similarity (`SC13`, `0.2 ms`).
 
-**Identifier soundness audit (Bound A).** Scanning all 24 snapshots yields a sound-identifier
-cross-source overlap ceiling of **150,965 merges** across six audited keys:
-`mondo_id,uniprot_id,go_id,drugbank_id,symbol,iso_code`. Load-time deduplication merges **132,954 entities
-(88.1%)** with zero conflicting-ID refusals. Adding non-canonical `gene_name` alongside `symbol` on
-UniProt collapses **475,090 human + orthologous proteins (`618,093 → 143,003`, 76.9%)** sharing gene
-symbols across species (`samyama-graph #1808`), demonstrating why merge keys must be restricted to
-curated identifier namespaces.
+**Sort-Gated Scoped-Identifier Alignment (`SGAF`) & Rosetta concordances.** Offline evaluation across all domain snapshots establishes a multi-source duplicate ceiling of **235,373 entities** (excluding UMLS atom crosswalks). Moving from global flat keys (`132,954` merges, `55.8%` True Co-Reference Recall) to per-snapshot label-scoped CURIE normalization, secondary labels (`Compound:Drug`, `Target:Gene`), `SIDER` MedDRA `"PT"/"LLT"` display-name repair (`5,868` side effects), and public-domain `SSSOM` concordances (`HGNC` + `MONDO-HPO`) lifts cross-source domain-KG merges to **224,619 (`95.4%` CRR)** — including `1,641 / 1,811` (`90.6%`) of `cell-kg` nodes — with **zero** conflicting-ID refusals and **zero** orthologous UniProt protein collapses (`569,099` distinct proteins retained vs. `475,090` collapsed when non-canonical `gene_name` is passed globally, `samyama-graph #1808`).
 
 **Patient records are Synthea-generated** — 295k synthetic patients in OMOP CDM (`omop-180k` + `omop-115k`) — so
 EMR-to-trial-to-omics joins can be published and rerun without PHI. The FAERS

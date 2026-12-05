@@ -1,0 +1,429 @@
+Loaded oracle with 216 entries from "/home/ubuntu/bench/benchmarks/large-scale/expected_rows.yaml"
+Importing HPO snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on 19389 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+19389 nodes, 23677 edges, 0 MERGED in 0.1s
+Importing MONDO snapshot (dedup: 2 active rules)... [dedup] keys that merged nothing: Disease.mondo_id (on 52593 incoming nodes, none matched), _sgaf_id (on 26709 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+52611 nodes, 42566 edges, 0 MERGED in 0.2s
+Importing Health Systems snapshot (dedup: 2 active rules)... [dedup] keys that merged nothing: Country.iso_code (on 233 incoming nodes, none matched), _sgaf_id (on 216 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+19661 nodes, 19428 edges, 0 MERGED in 0.1s
+Importing Pathways snapshot (dedup: 9 active rules)... [dedup] keys that merged nothing: GOTerm.go_id (on 38092 incoming nodes, none matched), Protein.uniprot_id=accession|uniprot_accession (on 46122 incoming nodes, none matched), Drug.drugbank_id (on 8486 incoming nodes, none matched), Drug.chembl_id (on no incoming node), Disease.mondo_id (on no incoming node), Gene.symbol (on 19086 incoming nodes, none matched), Gene.ncbi_gene_id=gene_id (on 19086 incoming nodes, none matched), Pathway.reactome_id (on 2883 incoming nodes, none matched), _sgaf_id (on 113682 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+3 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+138725 nodes, 601322 edges, 0 MERGED in 1.4s
+Importing Health Determinants snapshot (dedup: 2 active rules)... [dedup] keys that merged nothing: _sgaf_id (on 211 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 210 of 239802 incoming nodes (0.1%)              into 210 group(s); largest group 2; by key: Country.iso_code=210
+[dedup] property conflicts (existing value kept, incoming dropped): name=30 income_level=8
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=210, largest_group=2)
+  merges_by_key: Country.iso_code:210
+239592 nodes, 239795 edges, 210 MERGED in 0.7s
+Importing Surveillance snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: Disease.mondo_id (on no incoming node), _sgaf_id (on 216 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 233 of 216553 incoming nodes (0.1%)              into 233 group(s); largest group 2; by key: Country.iso_code=233
+[dedup] property conflicts (existing value kept, incoming dropped): name=2
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=233, largest_group=2)
+  merges_by_key: Country.iso_code:233
+216320 nodes, 241084 edges, 233 MERGED in 0.7s
+Importing Drug Interactions snapshot (dedup: 7 active rules)... [dedup] keys that merged nothing: Drug.chembl_id (on no incoming node), Gene.ncbi_gene_id=gene_id (on no incoming node), SideEffect.umls_cui=meddra_id (on 5858 incoming nodes, none matched), _sgaf_id (on 33353 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 15829 of 244783 incoming nodes (6.5%)              into 15829 group(s); largest group 2; by key: Drug.drugbank_id=8486 Gene.symbol=6141 Disease.mondo_id=1202
+[dedup] property conflicts (existing value kept, incoming dropped): name=553
+0 edges deduplicated, 0 parallel edges kept
+40 candidate merges refused for conflicting identifiers (groups=15829, largest_group=2)
+  merges_by_key: Drug.drugbank_id:8486, Gene.symbol:6141, Disease.mondo_id:1202
+228954 nodes, 387577 edges, 15829 MERGED in 1.5s
+Importing UniProt snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: _sgaf_id (on 603247 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 48994 of 618093 incoming nodes (7.9%)              into 48994 group(s); largest group 2; by key: GOTerm.go_id=28138 Protein.uniprot_id=accession|uniprot_accession=20856
+[dedup] property conflicts (existing value kept, incoming dropped): name=1305 gene_name=10 sequence_length=8
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=48994, largest_group=2)
+  merges_by_key: GOTerm.go_id:28138, Protein.uniprot_id=accession|uniprot_accession:20856
+569099 nodes, 3932727 edges, 48994 MERGED in 5.8s
+Importing OpenTargets snapshot (dedup: 6 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node), Drug.chembl_id (on 18041 incoming nodes, none matched), Gene.ncbi_gene_id=gene_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 43352 of 2834790 incoming nodes (1.5%)              into 41848 group(s); largest group 27; by key: Gene.symbol=19590 Disease.mondo_id=15309 _sgaf_id=8453
+[dedup] property conflicts (existing value kept, incoming dropped): name=3866 efo_id=1403 ensembl_id=519 biotype=385 chromosome=101
+[dedup] note: largest group collapsed 27 records into one                  node. An entity identifier normally merges pairs; a group this size means one                  value is shared by 27 records.
+45663 edges deduplicated, 0 parallel edges kept
+1380 candidate merges refused for conflicting identifiers (groups=41848, largest_group=27)
+  merges_by_key: Gene.symbol:19590, Disease.mondo_id:15309, _sgaf_id:8453
+2791438 nodes, 8205779 edges, 43352 MERGED in 11.9s
+Importing ChEMBL snapshot (dedup: 5 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 31135 of 5240232 incoming nodes (0.6%)              into 30356 group(s); largest group 43; by key: Drug.chembl_id=18041 Protein.uniprot_id=accession|uniprot_accession=8695 _sgaf_id=2538 Disease.mondo_id=1861
+[dedup] property conflicts (existing value kept, incoming dropped): organism=8129 efo_id=1741 name=578 chembl_target_id=430 pref_name=428 target_type=418 max_phase=219 mesh_heading=2 mesh_id=2
+[dedup] note: largest group collapsed 43 records into one                  node. An entity identifier normally merges pairs; a group this size means one                  value is shared by 43 records.
+3571 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=30356, largest_group=43)
+  merges_by_key: Drug.chembl_id:18041, Protein.uniprot_id=accession|uniprot_accession:8695, _sgaf_id:2538, Disease.mondo_id:1861
+5209097 nodes, 5634141 edges, 31135 MERGED in 23.5s
+Importing Clinical Trials snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: Drug.chembl_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 5258 of 7779702 incoming nodes (0.1%)              into 5258 group(s); largest group 2; by key: Drug.drugbank_id=5256 _sgaf_id=2
+[dedup] property conflicts (existing value kept, incoming dropped): name=127
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=5258, largest_group=2)
+  merges_by_key: Drug.drugbank_id:5256, _sgaf_id:2
+7774444 nodes, 26980360 edges, 5258 MERGED in 86.6s
+Importing FAERS snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node), Drug.chembl_id (on no incoming node), _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+10365423 nodes, 89908096 edges, 0 MERGED in 245.0s
+Importing ClinVar snapshot (dedup: 4 active rules)... [dedup] keys that merged nothing: Gene.ncbi_gene_id=gene_id (on 33377 incoming nodes, none matched), _sgaf_id (on 41947 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 13486 of 31754327 incoming nodes (0.0%)              into 13486 group(s); largest group 2; by key: Disease.mondo_id=8570 Gene.symbol=4916
+[dedup] property conflicts (existing value kept, incoming dropped): name=3984
+0 edges deduplicated, 0 parallel edges kept
+19195 candidate merges refused for conflicting identifiers (groups=13486, largest_group=2)
+  merges_by_key: Disease.mondo_id:8570, Gene.symbol:4916
+31740841 nodes, 26347673 edges, 13486 MERGED in 110.3s
+Importing EdTech snapshot (dedup: 2 active rules)... [dedup] keys that merged nothing: Pathway.reactome_id (on no incoming node), _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+1098 nodes, 1287 edges, 0 MERGED in 0.0s
+Importing EdgeAI snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+25152 nodes, 76306 edges, 0 MERGED in 0.6s
+Importing RegulatoryAffairs snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+28664 nodes, 25467 edges, 0 MERGED in 0.2s
+Importing SIDER snapshot (dedup: 4 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node), Drug.chembl_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 6562 of 7298 incoming nodes (89.9%)              into 6562 group(s); largest group 2; by key: SideEffect.umls_cui=meddra_id=5610 _sgaf_id=952
+[dedup] WARNING: 89.9% of this source merged away, above the                  20% a well-identified corpus would show. Most merges                  came from 'SideEffect.umls_cui=meddra_id' (5610 merges). If that key is not an entity identifier -- a gene symbol, a                  display name -- it is collapsing distinct entities, and a larger merge count is                  the symptom, not the result. Re-run with identifier keys only to compare.
+60218 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=6562, largest_group=2)
+  merges_by_key: SideEffect.umls_cui=meddra_id:5610, _sgaf_id:952
+736 nodes, 79538 edges, 6562 MERGED in 4.6s
+Importing GO-GOA snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: _sgaf_id (on 77479 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 57919 of 77479 incoming nodes (74.8%)              into 57919 group(s); largest group 2; by key: GOTerm.go_id=38236 Protein.uniprot_id=accession|uniprot_accession=19683
+[dedup] WARNING: 74.8% of this source merged away, above the                  20% a well-identified corpus would show. Most merges                  came from 'GOTerm.go_id' (38236 merges). If that key is not an entity identifier -- a gene symbol, a                  display name -- it is collapsing distinct entities, and a larger merge count is                  the symptom, not the result. Re-run with identifier keys only to compare.
+[dedup] property conflicts (existing value kept, incoming dropped): name=16628 definition=1211
+605468 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=57919, largest_group=2)
+  merges_by_key: GOTerm.go_id:38236, Protein.uniprot_id=accession|uniprot_accession:19683
+19560 nodes, 341083 edges, 57919 MERGED in 2.3s
+Importing MentalHealth snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+113710 nodes, 1665153 edges, 0 MERGED in 1.5s
+Importing CellKG snapshot (dedup: 8 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node), Gene.ncbi_gene_id=gene_id (on no incoming node), _sgaf_id (on 1650 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 1641 of 1811 incoming nodes (90.6%)              into 1641 group(s); largest group 2; by key: Gene.symbol=623 Drug.chembl_id=340 Pathway.reactome_id=249 GOTerm.go_id=220 Disease.mondo_id=209
+[dedup] WARNING: 90.6% of this source merged away, above the                  20% a well-identified corpus would show. Most merges                  came from 'Gene.symbol' (623 merges). If that key is not an entity identifier -- a gene symbol, a                  display name -- it is collapsing distinct entities, and a larger merge count is                  the symptom, not the result. Re-run with identifier keys only to compare.
+[dedup] property conflicts (existing value kept, incoming dropped): source=421 efo_id=141 name=28 ensembl_id=15 biotype=5
+0 edges deduplicated, 506 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=1641, largest_group=2)
+  merges_by_key: Gene.symbol:623, Drug.chembl_id:340, Pathway.reactome_id:249, GOTerm.go_id:220, Disease.mondo_id:209
+170 nodes, 8916 edges, 1641 MERGED in 5.5s
+Importing RosettaBridges snapshot (dedup: 5 active rules)... [dedup] keys that merged nothing: Gene.ncbi_gene_id=gene_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 62605 of 62828 incoming nodes (99.6%)              into 62605 group(s); largest group 2; by key: Protein.uniprot_id=accession|uniprot_accession=20253 Gene.symbol=20163 _sgaf_id=11616 Disease.mondo_id=10573
+[dedup] WARNING: 99.6% of this source merged away, above the                  20% a well-identified corpus would show. Most merges                  came from 'Protein.uniprot_id=accession|uniprot_accession' (20253 merges). If that key is not an entity identifier -- a gene symbol, a                  display name -- it is collapsing distinct entities, and a larger merge count is                  the symptom, not the result. Re-run with identifier keys only to compare.
+[dedup] property conflicts (existing value kept, incoming dropped): provenance=680
+446 edges deduplicated, 0 parallel edges kept
+70 candidate merges refused for conflicting identifiers (groups=62605, largest_group=2)
+  merges_by_key: Protein.uniprot_id=accession|uniprot_accession:20253, Gene.symbol:20163, _sgaf_id:11616, Disease.mondo_id:10573
+223 nodes, 284823 edges, 62605 MERGED in 1.9s
+Importing UMLS snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+9814998 nodes, 30883429 edges, 0 MERGED in 46.1s
+Importing OMOP-115k snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+51902974 nodes, 54492437 edges, 0 MERGED in 176.8s
+
+── Dedup Rule Ledger across 23 snapshots (#221) ──
+  rule GOTerm.go_id                               merges=   66594  carriers>=   104686
+  rule Protein.uniprot_id=accession|uniprot_accession merges=   69487  carriers>=   115609
+  rule Drug.drugbank_id                           merges=   13742  carriers>=    22228
+  rule Drug.chembl_id                             merges=   18381  carriers>=    36422
+  rule Disease.mondo_id                           merges=   37724  carriers>=    90317
+  rule Gene.symbol                                merges=   51433  carriers>=    70519
+  rule Gene.ncbi_gene_id=gene_id                  merges=       0  carriers>=    52463
+  rule SideEffect.umls_cui=meddra_id              merges=    5610  carriers>=    11468
+  rule Pathway.reactome_id                        merges=     249  carriers>=     3132
+  rule Country.iso_code                           merges=     443  carriers>=      676
+  rule _sgaf_id                                   merges=   23561  carriers>=   941660
+
+Importing PubMed snapshot... 66160185 nodes, 1043607780 edges in 936.3s
+Importing OMOP snapshot... 140721864 nodes, 147070126 edges in 3563.1s
+Finishing deferred bulk load... [compact] Frozen: 1441100570 edges (1 segments, 328154929 nodes). Buffer: 0 edges.
+112.2s
+
+All data loaded in 5338.9s
+Setting nct_id on Articles from study_references.txt...
+  39994988 Articles with pmid indexed
+  1018483 articles tagged with nct_id in 11.9s
+Building NCT bridge (Article → ClinicalTrial)...
+  575778 ClinicalTrial nodes with nct_id
+  747505 REFERENCED_IN edges created in 3.3s
+Wiring NLM MeSH hierarchy & descriptor IDs from "/home/ubuntu/mesh_tree_2026.tsv"...
+  40268 existing MeSH nodes tagged, 42519 MeSH IS_A hierarchy edges wired in 0.1s
+Creating indexes...
+  59 indexes created in 140.3s
+
+Query files considered:
+  clinical-trials-aact-queries.csv: 5 queries
+  cross-kg-bridge-queries.csv: 3 queries
+  drug-interaction-queries.csv: 5 queries
+  ehr-omop-queries.csv: 8 queries
+  emr-clinical-complex-queries.csv: 20 queries
+  literature-complex-queries.csv: 10 queries
+  new-kg-queries.csv: 35 queries
+  omics-complex-queries.csv: 18 queries
+  pharmacovigilance-queries.csv: 8 queries
+  planner-stress-queries.csv: 24 queries
+  proteins-pathways-queries.csv: 12 queries
+  public-health-complex-queries.csv: 18 queries
+  public-health-determinants-queries.csv: 9 queries
+  single-cell-perturbation-queries.csv: 16 queries
+  federation-queries.csv: 25 queries
+15 files considered, 216 queries loaded, 0 rows skipped
+
+Running 216 queries...
+
+  PASS TRI01: 15 rows in 524.8ms [Trials per country]
+  PASS TRI02: 10 rows in 37.3ms [Top sponsors]
+  PASS TRI03: 10 rows in 669.3ms [Sites running the most trials]
+  PASS TRI04: 10 rows in 1229.0ms [Condition → Intervention → AE chain]
+  PASS TRI05: 10 rows in 221.7ms [Multi-arm trials with adverse events]
+  PASS XKG01: 10 rows in 131.0ms [Chemical → Article → Trial → Sponsor]
+  PASS XKG02: 10 rows in 514.1ms [MeSH → Article → Trial → Outcome]
+  PASS XKG03: 4 rows in 40.6ms [6KG: poverty → disease burden correlation]
+  PASS DDI01: 10 rows in 890.4ms [Drugs with most side effects]
+  PASS DDI02: 10 rows in 5.9ms [Drugs sharing a gene target]
+  PASS DDI03: 10 rows in 0.2ms [Side effects shared between two drugs]
+  PASS DDI04: 10 rows in 82.8ms [Genes targeted by most drugs]
+  PASS DDI05: 10 rows in 25.1ms [Drugs with both gene targets and adverse events]
+  PASS EHR01: 2 rows in 197.8ms [Gender distribution]
+  PASS EHR02: 2 rows in 188.7ms [State distribution]
+  PASS EHR03: 15 rows in 13722.8ms [Visit class distribution]
+  PASS EHR04: 1 rows in 3686.5ms [Comorbidity pairs]
+  PASS EHR05: 10 rows in 4777.2ms [Expensive visits]
+  PASS EHR06: 1 rows in 3508.3ms [Patient journey length]
+  PASS EHR07: 3 rows in 12121.3ms [Ambulatory vs inpatient]
+  PASS EHR08: 1 rows in 8351.1ms [Polypharmacy patients (5+ drugs)]
+  PASS EM01: 1 rows in 12141.9ms [Diabetes+Metformin+HbA1c cohort]
+  PASS EM02: 20 rows in 6269.5ms [Inpatient condition care pathway]
+  PASS EM03: 5 rows in 6682.9ms [Drug prescribed for diagnosed condition]
+  PASS EM04: 25 rows in 4788.0ms [Top conditions by patient count]
+  PASS EM05: 1 rows in 4044.0ms [Diabetes-hypertension-CKD triple comorbidity]
+  PASS EM06: 25 rows in 1383.1ms [Global co-prescription drug pairs]
+  PASS EM07: 1 rows in 26596.1ms [Uncontrolled diabetics by lab value]
+  PASS EM08: 1 rows in 3742.0ms [Treatment started after diagnosis]
+  PASS CT01: 11 rows in 163.7ms [Diabetes trials by phase]
+  PASS CT02: 20 rows in 111.0ms [Drug interventions by trial count]
+  PASS CT03: 20 rows in 277.5ms [Industry phase-3 diabetes sponsors]
+  PASS CT04: 20 rows in 313.2ms [Arm-intervention-drug pathway]
+  PASS CT05: 20 rows in 219.0ms [Terminated trials with adverse events]
+  PASS CT06: 30 rows in 113.4ms [Most-studied conditions globally]
+  PASS CX01: 1 rows in 4002.6ms [EMR condition prevalence vs trial coverage]
+  PASS CX02: 20 rows in 853.3ms [Trial drugs by PubMed evidence]
+  PASS CX03: 20 rows in 5133.3ms [Patient drug exposure vs FAERS events]
+  PASS CX04: 20 rows in 4012.5ms [EMR condition to trial drug to FAERS chain]
+  PASS CX05: 25 rows in 218.2ms [Trials to PubMed MeSH co-occurrence]
+  PASS CX06: 1 rows in 6114.7ms [EMR drug to trial to PubMed evidence]
+  PASS LIT01: 10 rows in 2674.5ms [Articles by year]
+  PASS LIT02: 10 rows in 0.3ms [Citation chain (who cites my citers)]
+  PASS LIT03: 10 rows in 1477.0ms [MeSH co-occurrence (Neoplasms)]
+  PASS LIT04: 10 rows in 0.6ms [Author collaboration network]
+  PASS LIT05: 18 rows in 31.7ms [Publication trend by year for a MeSH term]
+  PASS LIT06: 10 rows in 7.0ms [Articles with both MeSH and Chemical annotations]
+  PASS LIT07: 10 rows in 6699.1ms [MeSH terms for NIH-funded articles]
+  PASS LIT08: 10 rows in 241.5ms [Multi-MeSH article (articles with 5+ MeSH terms)]
+  PASS LIT09: 5 rows in 140.5ms [Author collaboration (multi-authored articles)]
+  PASS LIT10: 10 rows in 26.9ms [Chemical → Journal pathway]
+  PASS UML01: 1 rows in 782.5ms [UMLS concept by CUI]
+  PASS UML02: 20 rows in 0.2ms [UMLS semantic type distribution]
+  PASS UML03: 25 rows in 5640.7ms [UMLS atoms per source vocabulary]
+  PASS UML04: 10 rows in 3954.4ms [UMLS concepts with the most distinct synonyms]
+  PASS UML05: 1 rows in 726.2ms [UMLS related-concept degree (undirected)]
+  PASS SDR01: 1 rows in 237.1ms [SIDER drug count by stitch_id]
+  PASS SDR02: 15 rows in 215.6ms [SIDER drugs with the most side effects]
+  PASS SDR03: 20 rows in 5.1ms [SIDER side effects carrying a UMLS CUI]
+  PASS SDR04: 15 rows in 15.3ms [SIDER commonest side effects across drugs]
+  PASS SDR05: 1 rows in 1548.9ms [SIDER side effect to UMLS concept value join]
+  PASS GOA01: 1 rows in 0.2ms [GO term by GO id]
+  PASS GOA02: 3 rows in 27.8ms [GO namespace distribution]
+  PASS GOA03: 20 rows in 52.4ms [GOA most-annotated GO terms]
+  PASS GOA04: 0 rows in 0.2ms [GO PART_OF ancestors, variable length]
+  PASS GOA05: 10 rows in 73.0ms [GOA proteins by molecular-function term count]
+  PASS MNH01: 1 rows in 0.1ms [Mental-health facility count]
+  PASS MNH02: 0 rows in 31.1ms [California mental-health providers by taxonomy]
+  PASS MNH03: 25 rows in 14.5ms [Worst HPSA shortage areas by score]
+  PASS MNH04: 20 rows in 24.0ms [Mental-health facilities per state]
+  PASS MNH05: 2 rows in 11.5ms [Elderly mental-health cohort by gender]
+  PASS REG01: 1 rows in 0.1ms [FDA 510(k) submission count]
+  PASS REG02: 11 rows in 19.9ms [Submissions by decision code]
+  PASS REG03: 6 rows in 11.4ms [Product codes by device class]
+  PASS REG04: 15 rows in 10.7ms [CFR sections per regulation part]
+  PASS REG05: 1 rows in 27.9ms [Submission to product code value join on device name]
+  PASS EAI01: 20 rows in 9.9ms [Edge boards above 256 KB RAM]
+  PASS EAI02: 15 rows in 10.2ms [Deployments per board with mean latency]
+  PASS EAI03: 20 rows in 10.6ms [Kernels implementing each ONNX operator]
+  PASS EAI04: 14 rows in 10.5ms [Signal-stage pipeline reachability, variable length]
+  PASS EAI05: 50 rows in 15.2ms [Board SoC with optional accelerator]
+  PASS EDU01: 20 rows in 0.2ms [Courses per subject]
+  PASS EDU02: 15 rows in 13.7ms [Courses with the most prerequisites]
+  PASS EDU03: 10 rows in 5.1ms [Transitive prerequisite closure, variable length]
+  PASS EDU04: 20 rows in 7.3ms [Courses included in each pathway]
+  PASS EDU05: 20 rows in 19.9ms [Subjects with optional course requirements]
+  PASS OM01: 18 rows in 1.1ms [TP53 interactome to pathways]
+  PASS OM02: 50 rows in 1727.3ms [Potent compound bioactivities on ChEMBL targets]
+  PASS OM03: 50 rows in 131.7ms [Pathogenic BRCA1 variants and diseases]
+  PASS OM04: 50 rows in 5.2ms [Pathway proteins and GO annotations]
+  PASS OM05: 2 rows in 453.5ms [ChEMBL compound vs OpenTargets drug targets]
+  PASS OM06: 50 rows in 2474.1ms [Bioactive ChEMBL target GO annotations]
+  ERROR OM07: Query error: [Samyama.ClientError.Statement.RowBudgetExceeded] operator Cartesia [10241.1ms]
+  PASS OM08: 50 rows in 6.7ms [Variant and target evidence converging on merged diseases]
+  PASS OM09: 50 rows in 373.9ms [Druggable EGFR variant genes]
+  PASS OM10: 20 rows in 1630.8ms [Compounds per target top-N]
+  PASS OM11: 25 rows in 3002.5ms [Variants per gene by clinical significance]
+  PASS OM12: 25 rows in 209.6ms [Most-connected proteins by interaction degree]
+  PASS OM13: 25 rows in 7.2ms [Top pathways by protein count]
+  PASS OM14: 13 rows in 0.2ms [DNA-repair GO term ancestry]
+  PASS OM15: 15 rows in 0.9ms [Shortest interaction path BRCA1 to TP53]
+  PASS OM16: 6 rows in 0.9ms [BRCA1 variant significance breakdown]
+  PASS OM17: 20 rows in 94.4ms [Targets with most disease associations]
+  PASS OM18: 25 rows in 37.6ms [Top biological-process GO terms by protein count]
+  PASS PVG01: 15 rows in 6.1ms [Top adverse reactions]
+  PASS PVG02: 10 rows in 16.7ms [Drug reaction pairs]
+  PASS PVG03: 1 rows in 2739.9ms [Elderly cases (age > 65)]
+  PASS PVG04: 1 rows in 12840.4ms [Drugs with most reactions]
+  PASS PVG05: 10 rows in 70.0ms [Hepatotoxicity drugs]
+  PASS PVG06: 10 rows in 19.6ms [QT prolongation drugs]
+  PASS PVG07: 1 rows in 30143.5ms [Polypharmacy cases (5+ drugs)]
+  PASS PVG08: 10 rows in 23.2ms [Serious reaction - death]
+  PASS PLN01: 1 rows in 7011.8ms [Article to trial nct_id equality join, unanchored]
+  PASS PLN02: 0 rows in 14256.9ms [Article to trial nct_id equality join, one side anchored]
+  PASS PLN03: 1 rows in 32.6ms [Gene to target symbol equality join, anchored]
+  PASS PLN04: 20 rows in 6.2ms [Variant and target converge on one disease, half anchored]
+  PASS PLN05: 20 rows in 36.3ms [Pathway proteins to ChEMBL targets by accession]
+  PASS PLN06: 1 rows in 665.2ms [Trial sites in a surveillance country by name join]
+  PASS PLN07: 1 rows in 4536.2ms [Distinct articles annotated with Humans]
+  PASS PLN08: 1 rows in 7259.5ms [Two distinct counts in one projection]
+  PASS PLN09: 1 rows in 354.1ms [Distinct trial condition names]
+  PASS PLN10: 10 rows in 53255.3ms [Distinct authors per journal, ordered by the aggregate alias]
+  PASS PLN11: 44 rows in 0.3ms [Article with optional MeSH and optional chemical]
+  PASS PLN12: 1 rows in 0.1ms [Trial with optional adverse events and outcomes]
+  PASS PLN13: 366 rows in 10461.1ms [Optional grant for machine-learning articles (nulls expected)]
+  PASS PLN14: 100 rows in 0.3ms [Protein with optional pathway and optional GO term]
+  PASS PLN15: 1 rows in 0.1ms [Citation closure to depth 3 from one article]
+  PASS PLN16: 1 rows in 29.0ms [Second-shell interaction partners of TP53]
+  PASS PLN17: 1 rows in 12.8ms [GO descendants of biological_process to depth 3]
+  PASS PLN18: 10 rows in 101.6ms [Disease ontology ancestors, variable length, grouped]
+  PASS PLN19: 10 rows in 37.9ms [Articles per MeSH term under a prefix filter]
+  PASS PLN20: 10 rows in 16.1ms [Articles per journal under a substring filter]
+  PASS PLN21: 10 rows in 99.8ms [Articles per chemical under a prefix filter]
+  PASS PLN22: 1 rows in 0.1ms [Undirected citation neighbourhood of one article]
+  PASS PLN23: 1 rows in 0.1ms [Undirected interaction degree of BRCA1]
+  PASS PLN24: 10 rows in 225.6ms [Co-authors of the most prolific author, undirected]
+  PASS PRO01: 10 rows in 18.1ms [Proteins per organism top 10]
+  PASS PRO02: 10 rows in 126.3ms [Longest proteins]
+  PASS PRO03: 1 rows in 202.4ms [Proteins with EC number]
+  PASS PRO04: 10 rows in 8.5ms [Multi-gene proteins]
+  PASS PRO05: 5 rows in 2194.9ms [Protein with most GO terms]
+  PASS PRO06: 1 rows in 1571.6ms [Average GO terms per protein]
+  PASS PRO07: 1 rows in 14.9ms [Proteins shared between organisms]
+  PASS PTH01: 10 rows in 7.5ms [Largest pathways by protein count]
+  PASS PTH02: 10 rows in 423.8ms [Most connected proteins (interaction hub)]
+  PASS PTH03: 10 rows in 8.2ms [Protein complexes]
+  PASS PTH04: 10 rows in 5.0ms [Pathway hierarchy (parent-child)]
+  PASS PTH05: 10 rows in 0.4ms [Shared pathways between interacting proteins]
+  PASS PH01: 100 rows in 16.9ms [Diseases reported in Africa region]
+  PASS PH02: 20 rows in 18.6ms [Top-20 countries by yellow fever reports 2019]
+  PASS PH03: 25 rows in 0.4ms [India tuberculosis trend over time]
+  PASS PH04: 2 rows in 13.1ms [DTP3 vaccine coverage gaps below 50pct]
+  PASS PH05: 13 rows in 14.4ms [MCV1 coverage by WHO region 2021]
+  PASS PH06: 0 rows in 36.3ms [High PM2.5 cities vs national GNI per capita]
+  PASS PH07: 4 rows in 20.5ms [Average GNI per capita grouped by income level]
+  PASS PH08: 25 rows in 10.6ms [Lowest doctor density countries 2020]
+  PASS PH09: 30 rows in 30.6ms [TB burden vs emergency response capacity]
+  PASS PH10: 50 rows in 7503.6ms [India surveilled diseases vs clinical trials]
+  PASS PH11: 25 rows in 46.6ms [Economic indicators vs reported cholera burden]
+  PASS PH12: 30 rows in 254.3ms [HIV clinical trials in African countries]
+  PASS PH13: 25 rows in 261.2ms [TB literature by journal]
+  PASS PH14: 11 rows in 32.8ms [Global disease report totals per disease]
+  PASS PH15: 76 rows in 25.0ms [Global disease reports per year]
+  PASS PH16: 50 rows in 609.6ms [Water stress vs undernutrition per country]
+  PASS PH17: 50 rows in 0.2ms [Nigeria vaccine coverage trend by antigen]
+  PASS PH18: 44 rows in 59.8ms [African TB federated profile across Surveillance HealthSystems and Determinants]
+  PASS SDH01: 5 rows in 5.6ms [India poverty rate trend]
+  PASS SDH02: 11 rows in 3.8ms [India all indicators for 2022]
+  PASS SDH03: 10 rows in 29.2ms [Poverty vs life expectancy (cross-indicator)]
+  PASS SDH04: 13 rows in 21.8ms [Regional average GNI per capita]
+  PASS SDH05: 10 rows in 12.6ms [Health Determinants: Gini inequality top 10]
+  PASS SYS01: 10 rows in 10.8ms [Top 10 countries by surveillance capacity]
+  PASS SYS02: 3 rows in 0.2ms [India SPAR trend over years]
+  PASS SYS03: 10 rows in 10.5ms [Capacity gap: risk communication below 40]
+  PASS SYS04: 10 rows in 10.6ms [Health Systems: workforce density top physicians]
+  PASS SC01: 10 rows in 248.1ms [ClinVar pathogenic variant to CellKG baseline expression]
+  PASS SC02: 10 rows in 117.4ms [Translational chain from CellGemma primer to active AACT clinical trials]
+  PASS SC03: 2 rows in 0.7ms [Cross-KG sensitizer safety check against DrugInteractions side effects]
+  PASS SC04: 10 rows in 120.3ms [Disease to HPO phenotype to CellKG therapeutic candidate bridge]
+  PASS SC05: 4 rows in 5.1ms [Central-dogma Gene ENCODES Protein to UniProt & CellKG perturbation]
+  PASS SC06: 7 rows in 23.1ms [Stage-A 2-hop graph prior pruning for oncology surface antigens]
+  PASS SC07: 15 rows in 10.2ms [Oncology therapeutic window with NOT EXISTS ABCB1 multidrug-efflux guard]
+  PASS SC08: 11 rows in 0.3ms [Paired Tahoe carcinoma vs RPE1 healthy epithelial bystander selectivity]
+  PASS SC09: 15 rows in 4.9ms [CRISPRi knockdown and PBMC cytokine perturbation response ranking]
+  PASS SC10: 10 rows in 5.1ms [OBO Cell Ontology IS_A lineage roll-up across single-cell states]
+  PASS SC11: 8 rows in 38.6ms [NCI CTCAE v5.0 organ-system adverse-event SUBCLASS_OF roll-up]
+  PASS SC12: 10 rows in 3155.0ms [NLM MeSH 2026 IS_A hierarchy roll-up across biomedical descriptors]
+  PASS SC13: 6 rows in 0.2ms [55d HNSW vector k-NN similarity search over single-cell transcriptomic states]
+  PASS SC14: 3 rows in 5.3ms [Lineage-filtered HNSW vector search excluding malignant states]
+  PASS SC15: 5 rows in 9.9ms [TRUST-05 provenance isolation separating public-primary facts from CellGemma in-silico edges]
+  PASS SC16: 10 rows in 16.7ms [Cross-source SIDER and DrugInteractions harmonized UMLS CUI adverse-event overlap]
+  PASS Q01: 1 rows in 0.1ms [Article by pmid 1]
+  PASS Q02: 1 rows in 0.1ms [Article by pmid 1000000]
+  PASS Q03: 1 rows in 0.0ms [Article by pmid 22893372]
+  PASS Q04: 1 rows in 0.0ms [Count articles]
+  PASS Q05: 1 rows in 0.0ms [Count authors]
+  PASS Q06: 1 rows in 0.0ms [Count MeSH terms]
+  PASS Q07: 1 rows in 0.0ms [Count chemicals]
+  PASS Q08: 1 rows in 0.0ms [Count CITES edges]
+  PASS Q09: 1 rows in 0.0ms [Count ANNOTATED_WITH edges]
+  PASS Q10: 3 rows in 0.0ms [Authors of pmid 1000000]
+  PASS Q11: 11 rows in 0.0ms [MeSH of pmid 1000000]
+  PASS Q12: 1 rows in 0.0ms [Chemicals of pmid 22893372]
+  PASS Q13: 19 rows in 0.1ms [Citations from pmid 28092007]
+  PASS Q14: 20 rows in 0.1ms [Co-authored articles via shared author]
+  PASS Q15: 20 rows in 162.8ms [Co-annotated articles via MeSH]
+  PASS Q16: 10 rows in 16.0ms [Article count per journal]
+  PASS Q17: 10 rows in 4017.3ms [Top MeSH by article count]
+  PASS Q18: 10 rows in 145.3ms [Top chemicals mentioned]
+  PASS Q19: 10 rows in 13141.1ms [Most-cited articles]
+  PASS Q20: 10 rows in 13975.4ms [Most prolific authors]
+  PASS Q21: 20 rows in 0.3ms [2-hop citation chain to pmid 20000334]
+  PASS Q22: 1 rows in 0.1ms [Count ClinicalTrial nodes]
+  PASS Q23: 1 rows in 0.0ms [Count Protein nodes]
+  PASS Q24: 1 rows in 256.4ms [Article-ClinicalTrial links]
+  PASS Q25: 1 rows in 3183.8ms [Grant-funded articles count]
+
+========================================
+Results: 215/216 pass (215 full + 0 data_gap), 0 empty, 0 fail_count, 1 error
+Total time: 5875.1s
+========================================
+	Command being timed: "./target/release/examples/unified_benchmark --pubmed-snap /home/ubuntu/snaps/pubmed-v3.sgsnap --omop-snap /home/ubuntu/snaps/omop-180k.sgsnap --ct-snap /home/ubuntu/snaps_harm/clinical-trials.sgsnap --faers-snap /home/ubuntu/snaps_harm/faers-full.sgsnap --clinvar-snap /home/ubuntu/snaps_harm/clinvar_dbsnp.sgsnap --chembl-snap /home/ubuntu/snaps_harm/chembl.sgsnap --opentargets-snap /home/ubuntu/snaps_harm/opentargets.sgsnap --uniprot-snap /home/ubuntu/snaps_harm/uniprot.sgsnap --hpo-snap /home/ubuntu/snaps_harm/hpo.sgsnap --mondo-snap /home/ubuntu/snaps_harm/mondo.sgsnap --pw-snap /home/ubuntu/snaps_harm/pathways-hf.sgsnap --di-snap /home/ubuntu/snaps_harm/druginteractions.sgsnap --surv-snap /home/ubuntu/snaps_harm/surveillance.sgsnap --hd-snap /home/ubuntu/snaps_harm/health-determinants.sgsnap --hs-snap /home/ubuntu/snaps_harm/health-systems.sgsnap --extra-snap EdTech=/home/ubuntu/snaps_harm/edtech-hf.sgsnap --extra-snap EdgeAI=/home/ubuntu/snaps_harm/edge-ai-hf.sgsnap --extra-snap RegulatoryAffairs=/home/ubuntu/snaps_harm/regulatory-affairs.sgsnap --extra-snap SIDER=/home/ubuntu/snaps_harm/sider.sgsnap --extra-snap GO-GOA=/home/ubuntu/snaps_harm/go_goa.sgsnap --extra-snap MentalHealth=/home/ubuntu/snaps_harm/mental-health-full.sgsnap --extra-snap CellKG=/home/ubuntu/snaps_harm/cell-kg-perturbed.sgsnap --extra-snap RosettaBridges=/home/ubuntu/snaps_harm/rosetta-bridges.sgsnap --extra-snap UMLS=/home/ubuntu/snaps/umls.sgsnap --extra-snap OMOP-115k=/home/ubuntu/snaps/omop-115k.sgsnap --dedup-keys GOTerm.go_id,Protein.uniprot_id=accession|uniprot_accession,Drug.drugbank_id,Drug.chembl_id,Disease.mondo_id,Gene.symbol,Gene.ncbi_gene_id=gene_id,SideEffect.umls_cui=meddra_id,Pathway.reactome_id,Country.iso_code,_sgaf_id --study-refs /home/ubuntu/study_references.txt --mesh-tree /home/ubuntu/mesh_tree_2026.tsv --queries /home/ubuntu/bench/benchmarks/large-scale/queries --queries /home/ubuntu/bench/benchmarks/large-scale/federation-queries.csv --oracle /home/ubuntu/bench/benchmarks/large-scale/expected_rows.yaml"
+	User time (seconds): 6362.94
+	System time (seconds): 574.69
+	Percent of CPU this job got: 116%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38:53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 366917024
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 188279410
+	Voluntary context switches: 231398
+	Involuntary context switches: 37868
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 352
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

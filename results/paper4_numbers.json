@@ -1,0 +1,305 @@
+{
+  "run": "Run 10 (2026-12-05)",
+  "engine_version": "v1.18.0-1-g7d365a62",
+  "domain_kgs": 23,
+  "omop_cohorts": 2,
+  "total_nodes": 328154929,
+  "imported_edges": 1441100570,
+  "referenced_in_edges": 747505,
+  "mesh_isa_edges": 42519,
+  "total_edges": 1441890594,
+  "domain_kg_merges": 224619,
+  "rosetta_anchor_merges": 62605,
+  "total_merges_all": 287224,
+  "rosetta_bridge_edges": 284823,
+  "mesh_nodes_tagged": 40268,
+  "load_seconds": 5338.9,
+  "total_seconds": 5875.1,
+  "peak_rss_kb": 366917024,
+  "peak_rss_gib": 349.9,
+  "peak_rss_gb_decimal": 366.9,
+  "bytes_per_edge": 260.6,
+  "queries_total": 216,
+  "queries_pass": 215,
+  "queries_pass_pct": 99.54,
+  "sc_queries_total": 16,
+  "sc_queries_pass": 16,
+  "frozen_81_total": 81,
+  "frozen_81_pass": 80,
+  "frozen_81_nonempty": 79,
+  "frozen_81_zero_expected": 1,
+  "biomedqa_mcp_pct": 97.5,
+  "biomedqa_mcp_rounded_pct": 98,
+  "biomedqa_t2c_pct": 85,
+  "biomedqa_gpt4o_pct": 75,
+  "cell_bench_nodes": 9336,
+  "cell_bench_edges": 69957,
+  "cell_bench_speedup_vs_neo4j": 12.22,
+  "cell_bench_speedup_vs_falkordb": 1.18,
+  "cell_bench_ingest_speedup_vs_neo4j": 15.6,
+  "sgaf_ceiling": 235373,
+  "sgaf_arm0_crr_pct": 55.76,
+  "sgaf_arm1_crr_pct": 84.88,
+  "sgaf_arm2_crr_pct": 95.4,
+  "per_snapshot_merges": {
+    "HPO": {
+      "new_nodes": 19389,
+      "edges": 23677,
+      "merged": 0,
+      "sec": 0.1
+    },
+    "MONDO": {
+      "new_nodes": 52611,
+      "edges": 42566,
+      "merged": 0,
+      "sec": 0.2
+    },
+    "Health Systems": {
+      "new_nodes": 19661,
+      "edges": 19428,
+      "merged": 0,
+      "sec": 0.1
+    },
+    "Pathways": {
+      "new_nodes": 138725,
+      "edges": 601322,
+      "merged": 0,
+      "sec": 1.4
+    },
+    "Health Determinants": {
+      "new_nodes": 239592,
+      "edges": 239795,
+      "merged": 210,
+      "sec": 0.7
+    },
+    "Surveillance": {
+      "new_nodes": 216320,
+      "edges": 241084,
+      "merged": 233,
+      "sec": 0.7
+    },
+    "Drug Interactions": {
+      "new_nodes": 228954,
+      "edges": 387577,
+      "merged": 15829,
+      "sec": 1.5
+    },
+    "UniProt": {
+      "new_nodes": 569099,
+      "edges": 3932727,
+      "merged": 48994,
+      "sec": 5.8
+    },
+    "OpenTargets": {
+      "new_nodes": 2791438,
+      "edges": 8205779,
+      "merged": 43352,
+      "sec": 11.9
+    },
+    "ChEMBL": {
+      "new_nodes": 5209097,
+      "edges": 5634141,
+      "merged": 31135,
+      "sec": 23.5
+    },
+    "Clinical Trials": {
+      "new_nodes": 7774444,
+      "edges": 26980360,
+      "merged": 5258,
+      "sec": 86.6
+    },
+    "FAERS": {
+      "new_nodes": 10365423,
+      "edges": 89908096,
+      "merged": 0,
+      "sec": 245.0
+    },
+    "ClinVar": {
+      "new_nodes": 31740841,
+      "edges": 26347673,
+      "merged": 13486,
+      "sec": 110.3
+    },
+    "EdTech": {
+      "new_nodes": 1098,
+      "edges": 1287,
+      "merged": 0,
+      "sec": 0.0
+    },
+    "EdgeAI": {
+      "new_nodes": 25152,
+      "edges": 76306,
+      "merged": 0,
+      "sec": 0.6
+    },
+    "RegulatoryAffairs": {
+      "new_nodes": 28664,
+      "edges": 25467,
+      "merged": 0,
+      "sec": 0.2
+    },
+    "SIDER": {
+      "new_nodes": 736,
+      "edges": 79538,
+      "merged": 6562,
+      "sec": 4.6
+    },
+    "GO-GOA": {
+      "new_nodes": 19560,
+      "edges": 341083,
+      "merged": 57919,
+      "sec": 2.3
+    },
+    "MentalHealth": {
+      "new_nodes": 113710,
+      "edges": 1665153,
+      "merged": 0,
+      "sec": 1.5
+    },
+    "CellKG": {
+      "new_nodes": 170,
+      "edges": 8916,
+      "merged": 1641,
+      "sec": 5.5
+    },
+    "RosettaBridges": {
+      "new_nodes": 223,
+      "edges": 284823,
+      "merged": 62605,
+      "sec": 1.9
+    },
+    "UMLS": {
+      "new_nodes": 9814998,
+      "edges": 30883429,
+      "merged": 0,
+      "sec": 46.1
+    },
+    "OMOP-115k": {
+      "new_nodes": 51902974,
+      "edges": 54492437,
+      "merged": 0,
+      "sec": 176.8
+    }
+  },
+  "sc_queries": {
+    "SC01": {
+      "ms": 248.1,
+      "rows": 10,
+      "sample": "[\"COL1A1\"; 247; 3; 0.08056666666666655]"
+    },
+    "SC02": {
+      "ms": 117.4,
+      "rows": 10,
+      "sample": "[\"Abemaciclib\"; \"FBXO32\"; 0.4655; 184]"
+    },
+    "SC03": {
+      "ms": 0.7,
+      "rows": 2,
+      "sample": "[\"Trametinib\"; 3; 142; [\"Abdominal discomfort\",\"Abdominal pain\",\"Abdominal pain lower\"]]"
+    },
+    "SC04": {
+      "ms": 120.3,
+      "rows": 10,
+      "sample": "[\"Abemaciclib\"; \"neurofibromatosis type 1\"; 114; 3]"
+    },
+    "SC05": {
+      "ms": 5.1,
+      "rows": 4,
+      "sample": "[\"TMSB10\"; \"P63313\"; 2; 1.3497]"
+    },
+    "SC06": {
+      "ms": 23.1,
+      "rows": 7,
+      "sample": "[\"Abemaciclib\"; 4; 1]"
+    },
+    "SC07": {
+      "ms": 10.2,
+      "rows": 15,
+      "sample": "[\"CHLOROPROCAINE HYDROCHLORIDE\"; \"MYH9\"; 0.29835]"
+    },
+    "SC08": {
+      "ms": 0.3,
+      "rows": 11,
+      "sample": "[\"CHLOROPROCAINE HYDROCHLORIDE\"; 62.5; 53.0; 9.5]"
+    },
+    "SC09": {
+      "ms": 4.9,
+      "rows": 15,
+      "sample": "[\"crispr_knockdown\"; \"EZH2\"; \"MDK\"; 0.1909]"
+    },
+    "SC10": {
+      "ms": 5.1,
+      "rows": 10,
+      "sample": "[\"CL:0000000\"; \"cell\"; 55]"
+    },
+    "SC11": {
+      "ms": 38.6,
+      "rows": 8,
+      "sample": "[\"Cardiac disorders\"; 18; 2; 0.9]"
+    },
+    "SC12": {
+      "ms": 3155.0,
+      "rows": 10,
+      "sample": "[\"D008919\"; \"Investigative Techniques\"; 105]"
+    },
+    "SC13": {
+      "ms": 0.2,
+      "rows": 6,
+      "sample": "[\"tahoe_00_95_006_105-lib_1873\"; \"tahoe\"; \"Solid-Tumor Carcinoma\"; 1.0]"
+    },
+    "SC14": {
+      "ms": 5.3,
+      "rows": 3,
+      "sample": "[\"rpe1_bystander_00\"; \"rpe1\"; \"retinal pigment epithelial cell\"; 1.0]"
+    },
+    "SC15": {
+      "ms": 9.9,
+      "rows": 5,
+      "sample": "[\"tahoe\"; 36; 22]"
+    },
+    "SC16": {
+      "ms": 16.7,
+      "rows": 10,
+      "sample": "[\"C0027497\"; \"Nausea\"; 1695]"
+    }
+  },
+  "queries_216_pass_pct_1dp": 99.5,
+  "frozen_81_pass_pct": 98.8,
+  "sc_16_pass_pct": 100.0,
+  "sgaf_arm0_crr_pct_1dp": 55.8,
+  "sgaf_arm1_crr_pct_1dp": 84.9,
+  "sgaf_gain_vs_run6_pct": 68.9,
+  "sgaf_gain_vs_run5_pct": 69.5,
+  "cellkg_nodes": 1811,
+  "cellkg_edges": 8916,
+  "cellkg_merged": 1641,
+  "cellkg_merge_pct": 90.6,
+  "cellkg_generated_runs": 39,
+  "cellkg_empirical_runs": 25,
+  "cellkg_total_runs": 64,
+  "cellkg_state_vec_dim": 55,
+  "sider_merge_pct": 89.9,
+  "sider_side_effects_repaired": 5868,
+  "sider_sdr05_joined_run10": 5121,
+  "sider_sdr05_pct_run10": 87.3,
+  "sider_sdr05_ms_run10": 1548.9,
+  "reg05_ms_run10": 27.9,
+  "q16_ms_run10": 16.0,
+  "em01_ms_run10": 12141.9,
+  "em06_ms_run10": 1383.1,
+  "lit08_ms_run10": 241.5,
+  "pln04_ms_run10": 6.2,
+  "pth05_ms_run10": 0.4,
+  "om07_ms_run10": 10241.1,
+  "gogoa_merge_pct": 74.8,
+  "uniprot_orthologue_collapse_pct": 76.9,
+  "cell_bench_cp08_speedup_vs_falkordb": 2.47,
+  "cell_bench_samyama_ingest_ms": 1918.4,
+  "cell_bench_neo4j_ingest_ms": 29998.7,
+  "run5_bound_a_pct": 87.8,
+  "run6_bound_a_pct": 88.1,
+  "run5_oracle_200_pct": 97.5,
+  "run5_sdr05_pct": 84.6,
+  "q16_degree_map_speedup": 79.3,
+  "q17_degree_map_speedup": 95.3
+}
