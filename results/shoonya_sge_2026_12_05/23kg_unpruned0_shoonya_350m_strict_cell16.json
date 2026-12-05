@@ -1,0 +1,322 @@
+[
+  {
+    "id": "sc_nlq_001",
+    "category": "single_cell_perturbation",
+    "question": "Which drugs drive perturbation runs in the single-cell knowledge graph?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 264.6,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_002",
+    "category": "single_cell_perturbation",
+    "question": "How many perturbation runs are generated in-silico predictions (_generated = true)?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 275.3,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_003",
+    "category": "single_cell_perturbation",
+    "question": "How many CellState nodes belong to the tahoe dataset?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 266.6,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_004",
+    "category": "single_cell_perturbation",
+    "question": "Which CellType names have is_healthy_lineage equal to true?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 276.2,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_005",
+    "category": "single_cell_perturbation",
+    "question": "Which genes knock down perturbation runs via KNOCKS_DOWN?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 269.8,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_006",
+    "category": "single_cell_perturbation",
+    "question": "Which genes are upregulated by PerturbationRun nodes where intervention_kind is small_molecule?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 269.1,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_007",
+    "category": "single_cell_perturbation",
+    "question": "Which genes are downregulated by PerturbationRun runs?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 268.3,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_008",
+    "category": "single_cell_perturbation",
+    "question": "Which genes have BASELINE_EXPRESSES edges from CellState nodes in the rpe1 dataset?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 262.9,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_009",
+    "category": "single_cell_perturbation",
+    "question": "Which AdverseEvent names are subclasses of AdverseEvent nodes with level SOC?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 266.0,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_010",
+    "category": "single_cell_perturbation",
+    "question": "Which drugs target genes where is_surface_antigen is true?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 278.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_011",
+    "category": "single_cell_perturbation",
+    "question": "Find distinct ancestor CellType names reachable in 1 to 3 IS_A hops from CellType nodes linked to CellState nodes.",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 263.4,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_012",
+    "category": "single_cell_perturbation",
+    "question": "For drugs that drive PerturbationRun screens, what SideEffect names do those drugs have?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 271.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_013",
+    "category": "single_cell_perturbation",
+    "question": "For diseases that drugs are indicated for via INDICATED_FOR, what Phenotype nodes are associated via HAS_PHENOTYPE?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 276.1,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_014",
+    "category": "single_cell_perturbation",
+    "question": "Which Protein uniprot_id values are encoded by genes upregulated by PerturbationRun runs?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 268.3,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_015",
+    "category": "single_cell_perturbation",
+    "question": "Which Pathway names do genes upregulated by PerturbationRun screens participate in?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 262.6,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_016",
+    "category": "single_cell_perturbation",
+    "question": "Which cytokine signaling genes drive PerturbationRun runs via SIGNAL_DRIVES?",
+    "approach": "shoonya-350m-strict-23kg_unpruned0-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 265.4,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  }
+]

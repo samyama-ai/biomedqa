@@ -201,6 +201,27 @@ Across the 216-query oracle suite (`scenarios/federation_216q/expected_rows.yaml
 EMR-to-trial-to-omics joins can be published and rerun without PHI. The FAERS
 adverse-event reports beside them are real; the two are not interchangeable.
 
+## Local Air-Gapped SLM Text-to-Cypher (`Shoonya` on Samyama Graph Enterprise)
+
+To test how zero-prompt, air-gapped in-database / sidecar small language models (`Shoonya-Cypher-1.3B-v2.6` and `Shoonya-Cypher-350M-v1.7`, `100%` Apache-2.0) behave as biomedical schemas scale from `3` KGs (`20` labels) to `4` KGs + Rosetta `SGAF` (`24` labels, adding `cell-kg`) and the full `23`-KG + `2`-cohort federated schema (`75+` labels), we extended `baseline_runner.py` (`--mode sge-nlq --suite {biomedqa40,cell16,all56}`) and added 16 single-cell NLQ scenarios (`scenarios/single_cell_perturbation.json`). Full run logs are committed in `results/shoonya_sge_2026_12_05/`:
+
+| Engine / Schema Regime | Suite | Legacy Pass | Strict Oracle Pass | `HTTP 422` Abstain | Syntax / Exec Errors | `p50` Latency |
+|---|---|---:|---:|---:|---:|---:|
+| **Typed MCP Tools (`GPT-4o`)** — `3-KG` | `BiomedQA-40` | **`39/40` (`97.5%`)** | **`39/40` (`97.5%`)** | `0` | **`0/40` (`0.0%`)** | `920 ms` |
+| **Schema-Aware Text-to-Cypher (`GPT-4o`, 60-line prompt)** — `3-KG` | `BiomedQA-40` | `34/40` (`85.0%`) | `35/40` (`87.5%`, `pr_004` `0`-row) | `0` | `2/40` syntax/topo | `1,846 ms` |
+| **`Shoonya-1.3B-v2.6` (`POST /api/nlq`, Steiner-6)** — `3-KG` (`20` labels) | `BiomedQA-40` | `15/40` (`37.5%`) | `9/40` (`22.5%`) | `0/40` | **`0/40` (`0.0%`)** | `3,978 ms` |
+| **`Shoonya-350M-v1.7` (`POST /api/nlq`, Steiner-6)** — `3-KG` (`20` labels) | `BiomedQA-40` | `11/40` (`27.5%`) | `4/40` (`10.0%`) | `2/40` | **`0/40` (`0.0%`)** | `2,469 ms` |
+| **`Shoonya-1.3B-v2.6` (Steiner-6)** — `4-KG + Rosetta SGAF` (`24` labels) | `BiomedQA-40` / `Cell-16` | `8/40` (`20.0%`) / `3/16` (`18.8%`) | `3/40` (`7.5%`) / `1/16` (`6.2%`) | `2/40` / `0/16` | **`0/56` (`0.0%`)** | `3,914 ms` |
+| **`Shoonya-1.3B / 350M` (Unpruned `max_labels=0`)** — `23-KG` (`75+` labels, `12.4K` tok) | `All-56` | `0/56` (`0.0%`) | `0/56` (`0.0%`) | **`56/56` (`100%`)** | **`0/56` (`0.0%`)** | `268–2,085 ms` |
+| **`Shoonya-1.3B-v2.6` (Naive-14 `max_labels=14`)** — `23-KG` (`75+` labels, `2.7K` tok) | `All-56` | `3/56` (`5.4%`) | `3/56` (`5.4%`) | `37/56` | **`0/56` (`0.0%`)** | `11,668 ms` |
+| **`Shoonya-1.3B-v2.6` (Steiner-6 `max_labels=6`)** — `23-KG` (`75+` labels, `~790` tok) | `BiomedQA-40` / `Cell-16` | `9/40` (`22.5%`) / `3/16` (`18.8%`) | `8/40` (`20.0%`) / `1/16` (`6.2%`) | `1/40` / `1/16` | **`0/56` (`0.0%`)** | `3,333 ms` |
+| **`Shoonya-350M-v1.7` (Steiner-6 `max_labels=6`)** — `23-KG` (`75+` labels, `~790` tok) | `BiomedQA-40` | `10/40` (`25.0%`) | `5/40` (`12.5%`) | `4/40` | **`0/40` (`0.0%`)** | `2,822 ms` |
+
+**Three empirical takeaways (`Samyama.ai/samyama-graph-enterprise#792`, `Samyama.ai/shoonya#122`):**
+1. **Zero syntax & write-safety leakage (`0 / 264` on `1.3B`):** Closed-vocab `Schema-Lexer v6.3` + Pest AST verification eliminates malformed Cypher syntax (such as GPT-4o's `[:INTERACTS_WITH_GENE {interaction_type}]` failure on `dc_004` and invalid `(:Indication)-[:INTERACTS_WITH_GENE]->(:Gene)` topology on `xkg_006`) and natively emits ISO/IEC 39075 GPML (`MATCH ACYCLIC` on `sc_nlq_011`).
+2. **Unpruned 23-KG schemas overflow SLM RoPE/KV budgets (`12,396 > 8,192` tokens); Steiner-6 pruning recovers `0.0% -> 22.5%`:** Without schema subgraph pruning, 75+-label federated schemas trigger `100%` fail-closed `HTTP 422` abstentions; `O(1)` B-tree index-grounded Steiner-6 subgraph pruning (`NLQ_MAX_SCHEMA_LABELS=6`) compresses prompts by `~15x` to `~790` tokens regardless of total KG count.
+3. **Homonymous federated relations explain the `97.5%` MCP advantage:** Merging `DrugInteractions`, `cell-kg`, `Rosetta`, and `ClinicalTrials` introduces overlapping biological concepts (`:SideEffect` vs. `:AdverseEvent`, `:Indication` vs. `:Disease`, `INTERACTS_WITH_GENE` vs. `TARGETS` vs. `BIOACTIVITY_TARGET`). Zero-prompt SLMs (`20%–37.5%`) frequently select a valid sibling edge or return `drugbank_id`/`cas_number` instead of `name`, confirming why typed schema-driven MCP tools (`97.5%`) remain essential for open-world multi-KG biomedical agents while Shoonya `--strict-abstain` serves as a `$0` air-gapped Tier-0 filter.
+
 ## Hardware
 
 All results verified on AWS g4dn.4xlarge (16 vCPU AMD EPYC, 62GB RAM, NVIDIA A10G) with all 3 KGs loaded (7.9M nodes, 28M edges). Results reproduced across 4 independent fresh-load runs.

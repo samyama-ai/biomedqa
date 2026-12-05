@@ -1,0 +1,802 @@
+[
+  {
+    "id": "di_001",
+    "category": "drug_interactions",
+    "question": "What genes does Acetylsalicylic acid interact with?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 4225.7,
+    "llm_latency_ms": 4056.3,
+    "tokens": 1360,
+    "cypher_generated": "MATCH (a:AdverseEvent)-[:SUBCLASS_OF]->(b:AdverseEvent) WHERE b.organ_system = \"Acetylsalicylic acid\" RETURN a.name AS gene, b.name AS b_status",
+    "row_count": 0,
+    "missing": [
+      "PTGS2"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_002",
+    "category": "drug_interactions",
+    "question": "What genes does Metformin target and what are the interaction types?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3455.2,
+    "llm_latency_ms": 3314.2,
+    "tokens": 1210,
+    "cypher_generated": "MATCH (a:Bioactivity)-[:BIOACTIVITY_TARGET]->(b:Gene) WHERE b.gene_name = \"Metformin\" RETURN a.assay_type AS chembl_type, b.name AS b_name",
+    "row_count": 0,
+    "missing": [
+      "PPARG"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_003",
+    "category": "drug_interactions",
+    "question": "Which drugs target the gene PTGS2?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 1758.8,
+    "llm_latency_ms": 1612.8,
+    "tokens": 935,
+    "cypher_generated": "MATCH (a:Bioactivity)-[:BIOACTIVITY_TARGET]->(b:Gene) WHERE b.gene_name = \"PTGS2\" RETURN a.assay_type AS chembl_value",
+    "row_count": 616,
+    "missing": [
+      "Acetylsalicylic acid",
+      "Acetaminophen"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_004",
+    "category": "drug_interactions",
+    "question": "Do Indomethacin and Acetylsalicylic acid share any gene targets?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3959.0,
+    "llm_latency_ms": 3813.6,
+    "tokens": 937,
+    "cypher_generated": "MATCH (a:Drug) WHERE a.name = \"Indomethacin\" RETURN a.name AS name, a.max_clinical_phase AS b_name",
+    "row_count": 2,
+    "missing": [
+      "PTGS2"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_005",
+    "category": "drug_interactions",
+    "question": "How many gene targets does Tamoxifen have?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 2298.3,
+    "llm_latency_ms": 2145.2,
+    "tokens": 851,
+    "cypher_generated": "MATCH (a:Bioactivity)-[:BIOACTIVITY_TARGET]->(b:Gene) WHERE b.in_cellgemma_vocab = 1 AND b.is_efflux_or_bypass = 1 RETURN count(a) AS total_count",
+    "row_count": 1,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "di_006",
+    "category": "drug_interactions",
+    "question": "What drugs target the EGFR gene?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 2103.8,
+    "llm_latency_ms": 1956.0,
+    "tokens": 938,
+    "cypher_generated": "MATCH (a:Bioactivity)-[:BIOACTIVITY_TARGET]->(b:Gene) WHERE b.gene_name = \"EGFR\" RETURN a.assay_type AS chembl_id, b.name AS b_name",
+    "row_count": 2166,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "di_007",
+    "category": "drug_interactions",
+    "question": "What are all the interaction types for Warfarin?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2856.7,
+    "llm_latency_ms": 2515.4,
+    "tokens": 906,
+    "cypher_generated": "MATCH (a:ClinicalTrial) WHERE a.brief_summary = \"Warfarin\" RETURN a.brief_summary AS bt_ssumed",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "di_008",
+    "category": "drug_interactions",
+    "question": "Which genes are targeted by both Metformin and Rosiglitazone?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 5329.2,
+    "llm_latency_ms": 5010.7,
+    "tokens": 1353,
+    "cypher_generated": "MATCH (a:ClinicalTrial) WHERE a.completion_date IN [\"Metformin\", \"Metformin\"] RETURN a.completion_date AS gene, a.completion_date.report_count AS report_count ORDER BY report_count DESC",
+    "row_count": 0,
+    "missing": [
+      "PPARG"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_001",
+    "category": "side_effects",
+    "question": "What are the known side effects of Acetylsalicylic acid?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3097.5,
+    "llm_latency_ms": 2794.8,
+    "tokens": 1094,
+    "cypher_generated": "MATCH (a:ClinicalTrial) WHERE a.enrollment CONTAINS \"Acetylsalicylic acid\" RETURN a.enrollment AS enrolment",
+    "row_count": 0,
+    "missing": [
+      "Anaemia",
+      "Asthma"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_002",
+    "category": "side_effects",
+    "question": "Which drugs have Nausea as a side effect?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3988.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_003",
+    "category": "side_effects",
+    "question": "What are the approved indications for Metformin?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 1889.0,
+    "llm_latency_ms": 1738.9,
+    "tokens": 898,
+    "cypher_generated": "MATCH (a:Drug)-[:HAS_INDICATION]->(b:Disease) WHERE a.name = \"Metformin\" RETURN a.chembl_id AS chembl_id",
+    "row_count": 11,
+    "missing": [
+      "Diabetes mellitus"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_004",
+    "category": "side_effects",
+    "question": "Do Acetylsalicylic acid and Metformin share any side effects?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 4218.5,
+    "llm_latency_ms": 4068.3,
+    "tokens": 1125,
+    "cypher_generated": "MATCH (a:AdverseEvent)-[:SUBCLASS_OF]->(b:AdverseEvent) WHERE a.name = \"Acetylsalicylic acid\" AND b.organ_system = \"Acetylsalicylic\" RETURN a.name AS type, b.name AS b_name",
+    "row_count": 0,
+    "missing": [
+      "Dizziness"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_005",
+    "category": "side_effects",
+    "question": "How many side effects does Warfarin have?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 2047.3,
+    "llm_latency_ms": 1906.0,
+    "tokens": 784,
+    "cypher_generated": "MATCH (a:AdverseEvent)-[:SUBCLASS_OF]->(b:AdverseEvent) WHERE b.organ_system = \"Warfarin\" AND a.level = \"Warfarin\" RETURN count(a) AS total_count",
+    "row_count": 1,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "se_006",
+    "category": "side_effects",
+    "question": "What are the indications for drugs that also cause Anaemia as a side effect?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2329.9,
+    "llm_latency_ms": 2189.4,
+    "tokens": 869,
+    "cypher_generated": "MATCH (a:Intervention) WHERE a.name = \"Anaemia\" AND a.name IN [\"Side effect\", \"Side effect\"] RETURN a.name AS        AS",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "pw_001",
+    "category": "pathway_membership",
+    "question": "What pathways does the TP53 protein (UniProt P04637) participate in?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 1938.0,
+    "llm_latency_ms": 1778.7,
+    "tokens": 637,
+    "cypher_generated": "MATCH (a:Pathway)-[:CHILD_OF]->(b:Pathway) WHERE b.name = \"P04637\" RETURN a.name AS protein, b.name AS b_name",
+    "row_count": 0,
+    "missing": [
+      "Apoptosis"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pw_002",
+    "category": "pathway_membership",
+    "question": "Which proteins participate in the Apoptosis pathway?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 1483.8,
+    "llm_latency_ms": 1341.3,
+    "tokens": 641,
+    "cypher_generated": "MATCH (a:Pathway)-[:CHILD_OF]->(b:Pathway) WHERE b.organism = \"Apoptosis\" RETURN a.name AS protein, b.name AS b_name",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "pw_003",
+    "category": "pathway_membership",
+    "question": "What are the protein-protein interaction partners of TP53 (UniProt Q9UQ61)?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 2412.0,
+    "llm_latency_ms": 2273.5,
+    "tokens": 846,
+    "cypher_generated": "MATCH (a:Protein) WHERE a.uniprot_id = \"Q9UQ61\" AND a.name = \"TP53\" RETURN a.name AS protein_protein",
+    "row_count": 1,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "pw_004",
+    "category": "pathway_membership",
+    "question": "Do TP53 (P04637) and BRCA1 (P38398) share any pathways?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3175.8,
+    "llm_latency_ms": 3032.7,
+    "tokens": 892,
+    "cypher_generated": "MATCH (a:Gene)-[:PARTICIPATES_IN]->(ext_v:Pathway) WHERE a.name IN [\"P04637\", \"BRCA1\"] RETURN a.name AS Gene, a.biotype AS bip6701",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "pw_005",
+    "category": "pathway_membership",
+    "question": "What pathways are connected to the Cell Cycle pathway through shared proteins?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2985.0,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pw_006",
+    "category": "pathway_membership",
+    "question": "What GO terms are associated with proteins in the Apoptosis pathway?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 814.7,
+    "llm_latency_ms": 662.8,
+    "tokens": 1180,
+    "cypher_generated": "MATCH (a:GOTerm)-[:REGULATES]->(b:GOTerm) WHERE a.name = \"Apoptosis\" RETURN a.name AS name, b.name AS b_name_name_name",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "xkg_001",
+    "category": "cross_kg_federation",
+    "question": "What clinical trials test Metformin?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": "[Samyama.ClientError.Statement.TypeError] Type error: cannot index String: it is not a list or a map",
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 4042.1,
+    "llm_latency_ms": 3899.5,
+    "tokens": 1019,
+    "cypher_generated": "MATCH (a:ClinicalTrial) RETURN a.title AS title, a.completion_date.report_count AS report_count",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_002",
+    "category": "cross_kg_federation",
+    "question": "What biological pathways do Metformin's gene targets participate in?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2117.2,
+    "llm_latency_ms": 1974.0,
+    "tokens": 1072,
+    "cypher_generated": "MATCH (a:Gene) WHERE a.gene_name = \"Metformin\" RETURN a.gene_name AS gene_name",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "xkg_003",
+    "category": "cross_kg_federation",
+    "question": "What pathways are affected by Warfarin through its gene targets?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2194.1,
+    "llm_latency_ms": 2047.4,
+    "tokens": 1069,
+    "cypher_generated": "MATCH (a:Gene) WHERE a.name = \"Warfarin\" RETURN a.gene_name AS gene_name",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "xkg_004",
+    "category": "cross_kg_federation",
+    "question": "How many clinical trials study Breast Cancer?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2083.0,
+    "llm_latency_ms": 1778.0,
+    "tokens": 519,
+    "cypher_generated": "MATCH (a:ClinicalTrial) WHERE a.title IN [\"Cancer\", \"Cancer\"] RETURN count(a) AS total_count",
+    "row_count": 1,
+    "missing": [
+      "Breast Cancer"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_005",
+    "category": "cross_kg_federation",
+    "question": "What adverse events were reported in trial NCT00835861?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": "[Samyama.ClientError.Statement.TypeError] Type error: cannot index String: it is not a list or a map",
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 4298.6,
+    "llm_latency_ms": 4158.3,
+    "tokens": 992,
+    "cypher_generated": "MATCH (a:ClinicalTrial) WHERE a.nct_id = \"NCT00835861\" AND a.completion_date.completion_date.drug_type = \"Adverse events\" RETURN a.completion_date.drug_type AS drug_tye_tye",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_006",
+    "category": "cross_kg_federation",
+    "question": "For drugs indicated for diabetes, what pathways do their gene targets participate in?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2616.9,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_007",
+    "category": "cross_kg_federation",
+    "question": "What conditions are studied in clinical trials that test Warfarin?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 623.5,
+    "llm_latency_ms": 484.2,
+    "tokens": 540,
+    "cypher_generated": "MATCH (a:ClinicalTrial)-[:STUDIES]->(ext_v:Condition) WHERE ext_v.name = \"Conditions\" RETURN a.title AS title",
+    "row_count": 5,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "xkg_008",
+    "category": "cross_kg_federation",
+    "question": "For Acetylsalicylic acid, what pathways do its gene targets participate in?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2259.7,
+    "llm_latency_ms": 2119.1,
+    "tokens": 1110,
+    "cypher_generated": "MATCH (a:Bioactivity)-[:BIOACTIVITY_TARGET]->(b:Gene) WHERE b.gene_name = \"Acetylsalicylic\" RETURN a.assay_type AS gene_type, b.name AS b_name",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "pr_001",
+    "category": "polypharmacy_risk",
+    "question": "What shared side effects do Acetylsalicylic acid and Warfarin have?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 4233.6,
+    "llm_latency_ms": 3733.9,
+    "tokens": 1104,
+    "cypher_generated": "MATCH (a:ClinicalTrial) WHERE a.completion_date <> \"Acetylsalicylic\" RETURN a.completion_date AS cz_incoou_in",
+    "row_count": 559075,
+    "missing": [
+      "Anaemia"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pr_002",
+    "category": "polypharmacy_risk",
+    "question": "Do Metformin and Rosiglitazone share gene targets?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3332.1,
+    "llm_latency_ms": 3186.5,
+    "tokens": 844,
+    "cypher_generated": "MATCH (a:Drug) WHERE a.name = \"Rosiglitazone\" RETURN a.max_clinical_phase AS max_cstiql_phase, a.chembl_id AS SxF_id",
+    "row_count": 2,
+    "missing": [
+      "PPARG"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pr_003",
+    "category": "polypharmacy_risk",
+    "question": "What is the polypharmacy risk between Ibuprofen and Naproxen \u2014 shared gene targets?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": "[Samyama.ClientError.Statement.TypeError] Type error: cannot index String: it is not a list or a map",
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 4159.3,
+    "llm_latency_ms": 3985.4,
+    "tokens": 1393,
+    "cypher_generated": "MATCH (a:AdverseEvent) WHERE a.term.name = \"Risk\" AND a.term.name = \"Polypharmacy\" RETURN a.name AS polypharmacy",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pr_004",
+    "category": "polypharmacy_risk",
+    "question": "Do Metformin and Warfarin share any gene targets?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": true,
+    "passed_legacy": false,
+    "latency_ms": 4500.1,
+    "llm_latency_ms": 4359.8,
+    "tokens": 863,
+    "cypher_generated": "MATCH (a:Bioactivity)-[:BIOACTIVITY_TARGET]->(b:Gene) WHERE b.in_cellgemma_vocab = 1 AND b.gene_name = \"Warfarin\" RETURN a.assay_type AS    assay_type, b.name AS biotype",
+    "row_count": 0,
+    "missing": [],
+    "reason": "expected_empty"
+  },
+  {
+    "id": "dc_001",
+    "category": "drug_classification",
+    "question": "What indications does Acetylsalicylic acid have?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2109.2,
+    "llm_latency_ms": 1964.7,
+    "tokens": 1002,
+    "cypher_generated": "MATCH (a:Drug)-[:INDICATED_FOR]->(b:Indication) WHERE a.name = \"Acetylsalicylic acid\" RETURN a.drug_type AS drug_type",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "dc_002",
+    "category": "drug_classification",
+    "question": "How many drugs have indications related to Diabetes?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": "[Samyama.ClientError.Statement.RuntimeError] Runtime error: Unknown function: `a.completion_date`.\n --> 1:31\n  |\n1 | MATCH (a:ClinicalTrial) WHERE a.completion_date(a) RETURN count(a) AS total_count\n  |                               ^^^^^^^^^^^^^^^^^",
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 2339.6,
+    "llm_latency_ms": 2189.8,
+    "tokens": 1297,
+    "cypher_generated": "MATCH (a:ClinicalTrial) WHERE a.completion_date(a) RETURN count(a) AS total_count",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "dc_003",
+    "category": "drug_classification",
+    "question": "What is the DrugBank ID and CAS number for Tamoxifen?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3545.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "dc_004",
+    "category": "drug_classification",
+    "question": "What is the full drug landscape for the CYP2D6 gene \u2014 all drugs and interaction types?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2615.9,
+    "llm_latency_ms": 2467.5,
+    "tokens": 786,
+    "cypher_generated": "MATCH (a:Drug) WHERE a.name IN [\"CYP2D6\", \"full\", \"CYP2D6\"] RETURN a.name AS drug, a.max_clinical_phase AS max_cstica_phase",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "ae_001",
+    "category": "adverse_events",
+    "question": "Which drugs have the most side effects in the database?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3905.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "ae_002",
+    "category": "adverse_events",
+    "question": "Compare the side effect profiles of Acetylsalicylic acid and Warfarin \u2014 what effects are shared?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3635.1,
+    "llm_latency_ms": 3434.8,
+    "tokens": 1133,
+    "cypher_generated": "MATCH (a:AdverseEvent) WHERE a.organ_system IN [\"Acetylsalicylic\", \"Warfarin\"] AND a.name IN [\"Acetylsalicylic\", \"Warfarin\"] RETURN a.level AS level, a.name AS name, a.severity_weight AS chembl_weight",
+    "row_count": 0,
+    "missing": [
+      "Anaemia"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "ae_003",
+    "category": "adverse_events",
+    "question": "Which drugs have Dizziness as a side effect?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 2296.7,
+    "llm_latency_ms": 2003.8,
+    "tokens": 1078,
+    "cypher_generated": "MATCH (a:ClinicalTrial) WHERE a.completion_date IS NULL RETURN a.completion_date AS czplstrcode",
+    "row_count": 16703,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "ae_004",
+    "category": "adverse_events",
+    "question": "For drugs targeting PTGS1, what are their most common side effects?",
+    "approach": "shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": "[Samyama.ClientError.Statement.RuntimeError] Runtime error: Unknown function: `a.completion_date`.\n --> 1:32\n  |\n1 | MATCH (a:ClinicalTrial) RETURN a.completion_date(a) AS count ORDER BY count DESC LIMIT 1\n  |                                ^^^^^^^^^^^^^^^^^",
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 2164.3,
+    "llm_latency_ms": 2011.8,
+    "tokens": 1082,
+    "cypher_generated": "MATCH (a:ClinicalTrial) RETURN a.completion_date(a) AS count ORDER BY count DESC LIMIT 1",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  }
+]

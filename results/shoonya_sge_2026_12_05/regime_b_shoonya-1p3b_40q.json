@@ -1,0 +1,803 @@
+[
+  {
+    "id": "di_001",
+    "category": "drug_interactions",
+    "question": "What genes does Acetylsalicylic acid interact with?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 18162.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_002",
+    "category": "drug_interactions",
+    "question": "What genes does Metformin target and what are the interaction types?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 17088.1,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_003",
+    "category": "drug_interactions",
+    "question": "Which drugs target the gene PTGS2?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 7485.9,
+    "llm_latency_ms": 7345.6,
+    "tokens": 5393,
+    "cypher_generated": "MATCH (a:Protein) WHERE a.name = \"PTGS2\" RETURN a.name AS dgml",
+    "row_count": 1,
+    "missing": [
+      "Acetylsalicylic acid",
+      "Acetaminophen"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_004",
+    "category": "drug_interactions",
+    "question": "Do Indomethacin and Acetylsalicylic acid share any gene targets?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 12319.4,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_005",
+    "category": "drug_interactions",
+    "question": "How many gene targets does Tamoxifen have?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 14638.6,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_006",
+    "category": "drug_interactions",
+    "question": "What drugs target the EGFR gene?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 11267.7,
+    "llm_latency_ms": 11122.9,
+    "tokens": 5391,
+    "cypher_generated": "MATCH (a:Protein) WHERE a.name = \"EGFR\" RETURN a.name AS protein_id",
+    "row_count": 1,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "di_007",
+    "category": "drug_interactions",
+    "question": "What are all the interaction types for Warfarin?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 12796.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "di_008",
+    "category": "drug_interactions",
+    "question": "Which genes are targeted by both Metformin and Rosiglitazone?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 21266.9,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_001",
+    "category": "side_effects",
+    "question": "What are the known side effects of Acetylsalicylic acid?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 20648.6,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_002",
+    "category": "side_effects",
+    "question": "Which drugs have Nausea as a side effect?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 11257.1,
+    "llm_latency_ms": 11098.2,
+    "tokens": 4500,
+    "cypher_generated": "MATCH (a:PerturbationRun) RETURN a.intervention_name AS drugs_name, a.concentration",
+    "row_count": 39,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "se_003",
+    "category": "side_effects",
+    "question": "What are the approved indications for Metformin?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 15979.0,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_004",
+    "category": "side_effects",
+    "question": "Do Acetylsalicylic acid and Metformin share any side effects?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 13530.4,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_005",
+    "category": "side_effects",
+    "question": "How many side effects does Warfarin have?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 21237.8,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "se_006",
+    "category": "side_effects",
+    "question": "What are the indications for drugs that also cause Anaemia as a side effect?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 10836.8,
+    "llm_latency_ms": 10683.6,
+    "tokens": 4473,
+    "cypher_generated": "MATCH (a:PerturbationRun) RETURN a.generator_model AS ea_id",
+    "row_count": 39,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "pw_001",
+    "category": "pathway_membership",
+    "question": "What pathways does the TP53 protein (UniProt P04637) participate in?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 18081.7,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pw_002",
+    "category": "pathway_membership",
+    "question": "Which proteins participate in the Apoptosis pathway?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 22916.6,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pw_003",
+    "category": "pathway_membership",
+    "question": "What are the protein-protein interaction partners of TP53 (UniProt Q9UQ61)?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 16677.9,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pw_004",
+    "category": "pathway_membership",
+    "question": "Do TP53 (P04637) and BRCA1 (P38398) share any pathways?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 9507.8,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pw_005",
+    "category": "pathway_membership",
+    "question": "What pathways are connected to the Cell Cycle pathway through shared proteins?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 9662.0,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pw_006",
+    "category": "pathway_membership",
+    "question": "What GO terms are associated with proteins in the Apoptosis pathway?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 19802.0,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_001",
+    "category": "cross_kg_federation",
+    "question": "What clinical trials test Metformin?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 10582.6,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_002",
+    "category": "cross_kg_federation",
+    "question": "What biological pathways do Metformin's gene targets participate in?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 14905.4,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_003",
+    "category": "cross_kg_federation",
+    "question": "What pathways are affected by Warfarin through its gene targets?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 17636.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_004",
+    "category": "cross_kg_federation",
+    "question": "How many clinical trials study Breast Cancer?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 8509.9,
+    "llm_latency_ms": 8353.0,
+    "tokens": 4416,
+    "cypher_generated": "MATCH (a:PerturbationRun) RETURN count(a) AS total_count",
+    "row_count": 1,
+    "missing": [
+      "Breast Cancer"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_005",
+    "category": "cross_kg_federation",
+    "question": "What adverse events were reported in trial NCT00835861?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 10218.0,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_006",
+    "category": "cross_kg_federation",
+    "question": "For drugs indicated for diabetes, what pathways do their gene targets participate in?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 17028.1,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_007",
+    "category": "cross_kg_federation",
+    "question": "What conditions are studied in clinical trials that test Warfarin?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 13598.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "xkg_008",
+    "category": "cross_kg_federation",
+    "question": "For Acetylsalicylic acid, what pathways do its gene targets participate in?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 8951.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pr_001",
+    "category": "polypharmacy_risk",
+    "question": "What shared side effects do Acetylsalicylic acid and Warfarin have?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 12183.9,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pr_002",
+    "category": "polypharmacy_risk",
+    "question": "Do Metformin and Rosiglitazone share gene targets?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 18147.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pr_003",
+    "category": "polypharmacy_risk",
+    "question": "What is the polypharmacy risk between Ibuprofen and Naproxen \u2014 shared gene targets?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 13249.9,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "pr_004",
+    "category": "polypharmacy_risk",
+    "question": "Do Metformin and Warfarin share any gene targets?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 20816.7,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "dc_001",
+    "category": "drug_classification",
+    "question": "What indications does Acetylsalicylic acid have?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 16844.0,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "dc_002",
+    "category": "drug_classification",
+    "question": "How many drugs have indications related to Diabetes?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 18276.4,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "dc_003",
+    "category": "drug_classification",
+    "question": "What is the DrugBank ID and CAS number for Tamoxifen?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 14007.4,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "dc_004",
+    "category": "drug_classification",
+    "question": "What is the full drug landscape for the CYP2D6 gene \u2014 all drugs and interaction types?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 7828.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "ae_001",
+    "category": "adverse_events",
+    "question": "Which drugs have the most side effects in the database?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 10656.4,
+    "llm_latency_ms": 10493.5,
+    "tokens": 4508,
+    "cypher_generated": "MATCH (a:PerturbationRun) RETURN a.intervention_name AS drugs_name, sum(a.concentration) AS total_cui",
+    "row_count": 17,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "ae_002",
+    "category": "adverse_events",
+    "question": "Compare the side effect profiles of Acetylsalicylic acid and Warfarin \u2014 what effects are shared?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 9579.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "ae_003",
+    "category": "adverse_events",
+    "question": "Which drugs have Dizziness as a side effect?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 6191.5,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "ae_004",
+    "category": "adverse_events",
+    "question": "For drugs targeting PTGS1, what are their most common side effects?",
+    "approach": "shoonya-1.3b-4kg-sgaf-40q",
+    "served_by": "shoonya-tier0",
+    "abstained_422": true,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 13784.7,
+    "llm_latency_ms": 0.0,
+    "tokens": 0,
+    "cypher_generated": "",
+    "row_count": 0,
+    "missing": [
+      "query_error"
+    ],
+    "reason": ""
+  }
+]

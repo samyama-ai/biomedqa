@@ -1,0 +1,326 @@
+[
+  {
+    "id": "sc_nlq_001",
+    "category": "single_cell_perturbation",
+    "question": "Which drugs drive perturbation runs in the single-cell knowledge graph?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3302.4,
+    "llm_latency_ms": 3125.5,
+    "tokens": 1108,
+    "cypher_generated": "MATCH (a:Drug)-[:TARGETS]->(b:Gene) WHERE a.chembl_id = \"perturbation\" RETURN a.name AS drug, a.chembl_id AS caln_id",
+    "row_count": 0,
+    "missing": [
+      "Abemaciclib",
+      "Capmatinib"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_002",
+    "category": "single_cell_perturbation",
+    "question": "How many perturbation runs are generated in-silico predictions (_generated = true)?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 4445.3,
+    "llm_latency_ms": 4272.2,
+    "tokens": 1426,
+    "cypher_generated": "MATCH (a:Drug)-[:DRIVES]->(b:PerturbationRun) WHERE b._generated = true AND a.name = \"predictions\" RETURN count(a) AS total_count",
+    "row_count": 1,
+    "missing": [
+      "39"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_003",
+    "category": "single_cell_perturbation",
+    "question": "How many CellState nodes belong to the tahoe dataset?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": true,
+    "passed_legacy": true,
+    "latency_ms": 4261.3,
+    "llm_latency_ms": 4088.3,
+    "tokens": 1278,
+    "cypher_generated": "MATCH (a:CellState) WHERE a.dataset = \"tahoe\" RETURN count(a) AS total_count",
+    "row_count": 1,
+    "missing": [],
+    "reason": "oracle_count_match"
+  },
+  {
+    "id": "sc_nlq_004",
+    "category": "single_cell_perturbation",
+    "question": "Which CellType names have is_healthy_lineage equal to true?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3916.1,
+    "llm_latency_ms": 3737.7,
+    "tokens": 531,
+    "cypher_generated": "MATCH (a:CellState)-[:HAS_CELL_TYPE]->(b:CellType) WHERE b.is_healthy_lineage = true RETURN a.cell_idx AS cell_idx",
+    "row_count": 3,
+    "missing": [
+      "T cell"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_005",
+    "category": "single_cell_perturbation",
+    "question": "Which genes knock down perturbation runs via KNOCKS_DOWN?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 7443.8,
+    "llm_latency_ms": 7142.9,
+    "tokens": 1699,
+    "cypher_generated": "MATCH (a:ClinicalTrial)-[:STUDIES]->(b:ClinicalTrial) WHERE a.completion_date = \"Genes\" RETURN b.completion_date AS perturbation_date",
+    "row_count": 0,
+    "missing": [
+      "EZH2",
+      "HDAC1",
+      "MYC",
+      "TYK2"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_006",
+    "category": "single_cell_perturbation",
+    "question": "Which genes are upregulated by PerturbationRun nodes where intervention_kind is small_molecule?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 1824.5,
+    "llm_latency_ms": 1653.3,
+    "tokens": 1433,
+    "cypher_generated": "MATCH (a:PerturbationRun)<-[:DRIVES]-(b:Drug) WHERE a.intervention_kind = \"small_molecule\" RETURN a.generator_model AS generalr_model",
+    "row_count": 33,
+    "missing": [
+      "ACTA2"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_007",
+    "category": "single_cell_perturbation",
+    "question": "Which genes are downregulated by PerturbationRun runs?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 6538.5,
+    "llm_latency_ms": 5707.4,
+    "tokens": 1669,
+    "cypher_generated": "MATCH (a:ClinicalTrial)-[:TESTS]->(b:Intervention) RETURN a.phase AS phse",
+    "row_count": 973353,
+    "missing": [
+      "ATIC"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_008",
+    "category": "single_cell_perturbation",
+    "question": "Which genes have BASELINE_EXPRESSES edges from CellState nodes in the rpe1 dataset?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 2698.5,
+    "llm_latency_ms": 2514.6,
+    "tokens": 1351,
+    "cypher_generated": "MATCH (a:CellState)-[:BASELINE_EXPRESSES]->(b:Gene) WHERE a.dataset = \"rpe1\" AND b.gene_name = \"Genes\" RETURN a.cell_id AS cell_id, b.gene_name AS gene_name",
+    "row_count": 0,
+    "missing": [
+      "ABL1",
+      "ACTA2"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_009",
+    "category": "single_cell_perturbation",
+    "question": "Which AdverseEvent names are subclasses of AdverseEvent nodes with level SOC?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 1177.3,
+    "llm_latency_ms": 1008.4,
+    "tokens": 847,
+    "cypher_generated": "MATCH (a:AdverseEvent)-[:SUBCLASS_OF]->(b:AdverseEvent) WHERE a.level = \"SOC\" RETURN b.name AS name",
+    "row_count": 8,
+    "missing": [
+      "Anemia"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_010",
+    "category": "single_cell_perturbation",
+    "question": "Which drugs target genes where is_surface_antigen is true?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 4355.8,
+    "llm_latency_ms": 4180.0,
+    "tokens": 860,
+    "cypher_generated": "MATCH (a:Drug) WHERE a.has_black_box_warning = true RETURN a.drug_type AS drug_type",
+    "row_count": 61,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "sc_nlq_011",
+    "category": "single_cell_perturbation",
+    "question": "Find distinct ancestor CellType names reachable in 1 to 3 IS_A hops from CellType nodes linked to CellState nodes.",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 3022.6,
+    "llm_latency_ms": 2851.7,
+    "tokens": 1161,
+    "cypher_generated": "MATCH ACYCLIC (a:CellType)-[:IS_A*1..3]->(b:CellType) WHERE a.cell_ontology_id = \"ancestor\" AND b.cell_ontology_id = \"ancestor\" RETURN DISTINCT b.cell_ontology_id AS cell_ontology_id ORDER BY cell_ontology_id",
+    "row_count": 0,
+    "missing": [
+      "cell"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "sc_nlq_012",
+    "category": "single_cell_perturbation",
+    "question": "For drugs that drive PerturbationRun screens, what SideEffect names do those drugs have?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 1955.6,
+    "llm_latency_ms": 1785.2,
+    "tokens": 826,
+    "cypher_generated": "MATCH (a:Drug)-[:HAS_SIDE_EFFECT]->(b:SideEffect) WHERE a.chembl_id = \"screens\" RETURN b.name AS drug_name",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "sc_nlq_013",
+    "category": "single_cell_perturbation",
+    "question": "For diseases that drugs are indicated for via INDICATED_FOR, what Phenotype nodes are associated via HAS_PHENOTYPE?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 4189.2,
+    "llm_latency_ms": 4002.8,
+    "tokens": 1035,
+    "cypher_generated": "MATCH (a:Disease) WHERE a.ontology = \"via\" AND a.umls_cui = \"via\" RETURN a.definition AS definition",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "sc_nlq_014",
+    "category": "single_cell_perturbation",
+    "question": "Which Protein uniprot_id values are encoded by genes upregulated by PerturbationRun runs?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 5477.9,
+    "llm_latency_ms": 5302.5,
+    "tokens": 1594,
+    "cypher_generated": "MATCH (x:Drug)-[:DRIVES]->(a:PerturbationRun) WHERE a._generated = \"genes\" RETURN x.name AS gene, a.generator_model AS generator_model ORDER BY generator_model",
+    "row_count": 0,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "sc_nlq_015",
+    "category": "single_cell_perturbation",
+    "question": "Which Pathway names do genes upregulated by PerturbationRun screens participate in?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": true,
+    "latency_ms": 5052.9,
+    "llm_latency_ms": 4876.9,
+    "tokens": 1656,
+    "cypher_generated": "MATCH (a:Drug) WHERE a.has_black_box_warning = true RETURN a.name AS pathway_name",
+    "row_count": 61,
+    "missing": [
+      "no overlap with oracle result"
+    ],
+    "reason": "oracle_value_overlap"
+  },
+  {
+    "id": "sc_nlq_016",
+    "category": "single_cell_perturbation",
+    "question": "Which cytokine signaling genes drive PerturbationRun runs via SIGNAL_DRIVES?",
+    "approach": "shoonya-1.3b-besteffort-23kg_steiner6-cell16",
+    "served_by": "shoonya-tier0",
+    "abstained_422": false,
+    "query_error": null,
+    "passed": false,
+    "passed_legacy": false,
+    "latency_ms": 4664.4,
+    "llm_latency_ms": 4493.9,
+    "tokens": 1750,
+    "cypher_generated": "MATCH (a:Disease)-[:IS_A*1..6]->(b:Disease) WHERE a.name = \"Cytokine\" RETURN b.name AS perturbation, a.mondo_id AS mno_id",
+    "row_count": 0,
+    "missing": [
+      "IFNG",
+      "TGFB1"
+    ],
+    "reason": ""
+  }
+]

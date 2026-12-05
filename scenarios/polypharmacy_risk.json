@@ -43,6 +43,7 @@
     "expected_tool_args": {"drug1": "Metformin", "drug2": "Warfarin"},
     "cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH g MATCH (d2:Drug {name: 'Warfarin'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name",
     "expected_output_contains": [],
+    "expected_empty": true,
     "answer_type": "list",
     "kgs_required": ["druginteractions"],
     "difficulty": "medium"
