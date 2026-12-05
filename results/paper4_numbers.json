@@ -275,8 +275,6 @@
   "cellkg_merged": 1641,
   "cellkg_merge_pct": 90.6,
   "cellkg_generated_runs": 39,
-  "cellkg_empirical_runs": 25,
-  "cellkg_total_runs": 64,
   "cellkg_state_vec_dim": 55,
   "sider_merge_pct": 89.9,
   "sider_side_effects_repaired": 5868,
@@ -302,7 +300,11 @@
   "run5_sdr05_pct": 84.6,
   "q16_degree_map_speedup": 79.3,
   "q17_degree_map_speedup": 95.3,
-  "cellkg_gene_merge_pct": 99.9,
-  "cellkg_ae_merge_pct": 83.6,
-  "pubmed_edges_billions": 1.044
+  "pubmed_edges_billions": 1.044,
+  "cellkg_base_nodes": 1772,
+  "cellkg_base_edges": 8622,
+  "cellkg_generated_edges": 294,
+  "cellkg_drug_merge_pct": 97.4,
+  "cellkg_disease_merge_pct": 86.4,
+  "cell_bench_falkordb_ingest_ms": 3088.7
 }
