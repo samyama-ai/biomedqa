@@ -1,0 +1,168 @@
+Importing HPO snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on 19389 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+19389 nodes, 23677 edges, 0 MERGED in 0.1s
+Importing MONDO snapshot (dedup: 2 active rules)... [dedup] keys that merged nothing: Disease.mondo_id (on 52593 incoming nodes, none matched), _sgaf_id (on 26709 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+52611 nodes, 42566 edges, 0 MERGED in 0.2s
+Importing Health Systems snapshot (dedup: 2 active rules)... [dedup] keys that merged nothing: Country.iso_code (on 233 incoming nodes, none matched), _sgaf_id (on 216 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+19661 nodes, 19428 edges, 0 MERGED in 0.1s
+Importing Pathways snapshot (dedup: 9 active rules)... [dedup] keys that merged nothing: GOTerm.go_id (on 38092 incoming nodes, none matched), Protein.uniprot_id=accession|uniprot_accession (on 46122 incoming nodes, none matched), Drug.drugbank_id (on 8486 incoming nodes, none matched), Drug.chembl_id (on no incoming node), Disease.mondo_id (on no incoming node), Gene.symbol (on 19086 incoming nodes, none matched), Gene.ncbi_gene_id=gene_id (on 19086 incoming nodes, none matched), Pathway.reactome_id (on 2883 incoming nodes, none matched), _sgaf_id (on 113682 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+3 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+138725 nodes, 601322 edges, 0 MERGED in 1.4s
+Importing Health Determinants snapshot (dedup: 2 active rules)... [dedup] keys that merged nothing: _sgaf_id (on 211 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 210 of 239802 incoming nodes (0.1%)              into 210 group(s); largest group 2; by key: Country.iso_code=210
+[dedup] property conflicts (existing value kept, incoming dropped): name=30 income_level=8
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=210, largest_group=2)
+  merges_by_key: Country.iso_code:210
+239592 nodes, 239795 edges, 210 MERGED in 0.7s
+Importing Surveillance snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: Disease.mondo_id (on no incoming node), _sgaf_id (on 216 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 233 of 216553 incoming nodes (0.1%)              into 233 group(s); largest group 2; by key: Country.iso_code=233
+[dedup] property conflicts (existing value kept, incoming dropped): name=2
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=233, largest_group=2)
+  merges_by_key: Country.iso_code:233
+216320 nodes, 241084 edges, 233 MERGED in 0.7s
+Importing Drug Interactions snapshot (dedup: 7 active rules)... [dedup] keys that merged nothing: Drug.chembl_id (on no incoming node), Gene.ncbi_gene_id=gene_id (on no incoming node), SideEffect.umls_cui=meddra_id (on 5858 incoming nodes, none matched), _sgaf_id (on 33353 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 15829 of 244783 incoming nodes (6.5%)              into 15829 group(s); largest group 2; by key: Drug.drugbank_id=8486 Gene.symbol=6141 Disease.mondo_id=1202
+[dedup] property conflicts (existing value kept, incoming dropped): name=553
+0 edges deduplicated, 0 parallel edges kept
+40 candidate merges refused for conflicting identifiers (groups=15829, largest_group=2)
+  merges_by_key: Drug.drugbank_id:8486, Gene.symbol:6141, Disease.mondo_id:1202
+228954 nodes, 387577 edges, 15829 MERGED in 1.5s
+Importing UniProt snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: _sgaf_id (on 603247 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 48994 of 618093 incoming nodes (7.9%)              into 48994 group(s); largest group 2; by key: GOTerm.go_id=28138 Protein.uniprot_id=accession|uniprot_accession=20856
+[dedup] property conflicts (existing value kept, incoming dropped): name=1305 gene_name=10 sequence_length=8
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=48994, largest_group=2)
+  merges_by_key: GOTerm.go_id:28138, Protein.uniprot_id=accession|uniprot_accession:20856
+569099 nodes, 3932727 edges, 48994 MERGED in 5.9s
+Importing OpenTargets snapshot (dedup: 6 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node), Drug.chembl_id (on 18041 incoming nodes, none matched), Gene.ncbi_gene_id=gene_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 43352 of 2834790 incoming nodes (1.5%)              into 41848 group(s); largest group 27; by key: Gene.symbol=19590 Disease.mondo_id=15309 _sgaf_id=8453
+[dedup] property conflicts (existing value kept, incoming dropped): name=3866 efo_id=1403 ensembl_id=519 biotype=385 chromosome=101
+[dedup] note: largest group collapsed 27 records into one                  node. An entity identifier normally merges pairs; a group this size means one                  value is shared by 27 records.
+45663 edges deduplicated, 0 parallel edges kept
+1380 candidate merges refused for conflicting identifiers (groups=41848, largest_group=27)
+  merges_by_key: Gene.symbol:19590, Disease.mondo_id:15309, _sgaf_id:8453
+2791438 nodes, 8205779 edges, 43352 MERGED in 12.2s
+Importing ChEMBL snapshot (dedup: 5 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 31135 of 5240232 incoming nodes (0.6%)              into 30356 group(s); largest group 43; by key: Drug.chembl_id=18041 Protein.uniprot_id=accession|uniprot_accession=8695 _sgaf_id=2538 Disease.mondo_id=1861
+[dedup] property conflicts (existing value kept, incoming dropped): organism=8129 efo_id=1741 name=578 chembl_target_id=430 pref_name=428 target_type=418 max_phase=219 mesh_heading=2 mesh_id=2
+[dedup] note: largest group collapsed 43 records into one                  node. An entity identifier normally merges pairs; a group this size means one                  value is shared by 43 records.
+3571 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=30356, largest_group=43)
+  merges_by_key: Drug.chembl_id:18041, Protein.uniprot_id=accession|uniprot_accession:8695, _sgaf_id:2538, Disease.mondo_id:1861
+5209097 nodes, 5634141 edges, 31135 MERGED in 23.7s
+Importing Clinical Trials snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: Drug.chembl_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 5258 of 7779702 incoming nodes (0.1%)              into 5258 group(s); largest group 2; by key: Drug.drugbank_id=5256 _sgaf_id=2
+[dedup] property conflicts (existing value kept, incoming dropped): name=127
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=5258, largest_group=2)
+  merges_by_key: Drug.drugbank_id:5256, _sgaf_id:2
+7774444 nodes, 26980360 edges, 5258 MERGED in 87.8s
+Importing FAERS snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node), Drug.chembl_id (on no incoming node), _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+10365423 nodes, 89908096 edges, 0 MERGED in 251.7s
+Importing ClinVar snapshot (dedup: 4 active rules)... [dedup] keys that merged nothing: Gene.ncbi_gene_id=gene_id (on 33377 incoming nodes, none matched), _sgaf_id (on 41947 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 13486 of 31754327 incoming nodes (0.0%)              into 13486 group(s); largest group 2; by key: Disease.mondo_id=8570 Gene.symbol=4916
+[dedup] property conflicts (existing value kept, incoming dropped): name=3984
+0 edges deduplicated, 0 parallel edges kept
+19195 candidate merges refused for conflicting identifiers (groups=13486, largest_group=2)
+  merges_by_key: Disease.mondo_id:8570, Gene.symbol:4916
+31740841 nodes, 26347673 edges, 13486 MERGED in 110.7s
+Importing EdTech snapshot (dedup: 2 active rules)... [dedup] keys that merged nothing: Pathway.reactome_id (on no incoming node), _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+1098 nodes, 1287 edges, 0 MERGED in 0.0s
+Importing EdgeAI snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+25152 nodes, 76306 edges, 0 MERGED in 0.7s
+Importing RegulatoryAffairs snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+28664 nodes, 25467 edges, 0 MERGED in 0.2s
+Importing SIDER snapshot (dedup: 4 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node), Drug.chembl_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 6562 of 7298 incoming nodes (89.9%)              into 6562 group(s); largest group 2; by key: SideEffect.umls_cui=meddra_id=5610 _sgaf_id=952
+[dedup] WARNING: 89.9% of this source merged away, above the                  20% a well-identified corpus would show. Most merges                  came from 'SideEffect.umls_cui=meddra_id' (5610 merges). If that key is not an entity identifier -- a gene symbol, a                  display name -- it is collapsing distinct entities, and a larger merge count is                  the symptom, not the result. Re-run with identifier keys only to compare.
+60218 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=6562, largest_group=2)
+  merges_by_key: SideEffect.umls_cui=meddra_id:5610, _sgaf_id:952
+736 nodes, 79538 edges, 6562 MERGED in 4.7s
+Importing GO-GOA snapshot (dedup: 3 active rules)... [dedup] keys that merged nothing: _sgaf_id (on 77479 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 57919 of 77479 incoming nodes (74.8%)              into 57919 group(s); largest group 2; by key: GOTerm.go_id=38236 Protein.uniprot_id=accession|uniprot_accession=19683
+[dedup] WARNING: 74.8% of this source merged away, above the                  20% a well-identified corpus would show. Most merges                  came from 'GOTerm.go_id' (38236 merges). If that key is not an entity identifier -- a gene symbol, a                  display name -- it is collapsing distinct entities, and a larger merge count is                  the symptom, not the result. Re-run with identifier keys only to compare.
+[dedup] property conflicts (existing value kept, incoming dropped): name=16628 definition=1211
+605468 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=57919, largest_group=2)
+  merges_by_key: GOTerm.go_id:38236, Protein.uniprot_id=accession|uniprot_accession:19683
+19560 nodes, 341083 edges, 57919 MERGED in 2.3s
+Importing MentalHealth snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+113710 nodes, 1665153 edges, 0 MERGED in 1.6s
+Importing CellKG snapshot (dedup: 8 active rules)... [dedup] keys that merged nothing: Drug.drugbank_id (on no incoming node), Gene.ncbi_gene_id=gene_id (on no incoming node), _sgaf_id (on 1650 incoming nodes, none matched). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 1641 of 1811 incoming nodes (90.6%)              into 1641 group(s); largest group 2; by key: Gene.symbol=623 Drug.chembl_id=340 Pathway.reactome_id=249 GOTerm.go_id=220 Disease.mondo_id=209
+[dedup] WARNING: 90.6% of this source merged away, above the                  20% a well-identified corpus would show. Most merges                  came from 'Gene.symbol' (623 merges). If that key is not an entity identifier -- a gene symbol, a                  display name -- it is collapsing distinct entities, and a larger merge count is                  the symptom, not the result. Re-run with identifier keys only to compare.
+[dedup] property conflicts (existing value kept, incoming dropped): source=421 efo_id=141 name=28 ensembl_id=15 biotype=5
+0 edges deduplicated, 506 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=1641, largest_group=2)
+  merges_by_key: Gene.symbol:623, Drug.chembl_id:340, Pathway.reactome_id:249, GOTerm.go_id:220, Disease.mondo_id:209
+170 nodes, 8916 edges, 1641 MERGED in 5.6s
+Importing RosettaBridges snapshot (dedup: 5 active rules)... [dedup] keys that merged nothing: Gene.ncbi_gene_id=gene_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+[dedup] merged 62605 of 62828 incoming nodes (99.6%)              into 62605 group(s); largest group 2; by key: Protein.uniprot_id=accession|uniprot_accession=20253 Gene.symbol=20163 _sgaf_id=11616 Disease.mondo_id=10573
+[dedup] WARNING: 99.6% of this source merged away, above the                  20% a well-identified corpus would show. Most merges                  came from 'Protein.uniprot_id=accession|uniprot_accession' (20253 merges). If that key is not an entity identifier -- a gene symbol, a                  display name -- it is collapsing distinct entities, and a larger merge count is                  the symptom, not the result. Re-run with identifier keys only to compare.
+[dedup] property conflicts (existing value kept, incoming dropped): provenance=680
+446 edges deduplicated, 0 parallel edges kept
+70 candidate merges refused for conflicting identifiers (groups=62605, largest_group=2)
+  merges_by_key: Protein.uniprot_id=accession|uniprot_accession:20253, Gene.symbol:20163, _sgaf_id:11616, Disease.mondo_id:10573
+223 nodes, 284823 edges, 62605 MERGED in 2.0s
+Importing UMLS snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+9814998 nodes, 30883429 edges, 0 MERGED in 45.8s
+Importing OMOP-115k snapshot (dedup: 1 active rules)... [dedup] keys that merged nothing: _sgaf_id (on no incoming node). A key on no incoming node is a typo, an absent property or a label the rule does not name; one that never matched may be spelled differently in the existing data (alias it: `cui=umls_cui`).
+0 edges deduplicated, 0 parallel edges kept
+0 candidate merges refused for conflicting identifiers (groups=0, largest_group=0)
+51902974 nodes, 54492437 edges, 0 MERGED in 179.5s
+
+── Dedup Rule Ledger across 23 snapshots (#221) ──
+  rule GOTerm.go_id                               merges=   66594  carriers>=   104686
+  rule Protein.uniprot_id=accession|uniprot_accession merges=   69487  carriers>=   115609
+  rule Drug.drugbank_id                           merges=   13742  carriers>=    22228
+  rule Drug.chembl_id                             merges=   18381  carriers>=    36422
+  rule Disease.mondo_id                           merges=   37724  carriers>=    90317
+  rule Gene.symbol                                merges=   51433  carriers>=    70519
+  rule Gene.ncbi_gene_id=gene_id                  merges=       0  carriers>=    52463
+  rule SideEffect.umls_cui=meddra_id              merges=    5610  carriers>=    11468
+  rule Pathway.reactome_id                        merges=     249  carriers>=     3132
+  rule Country.iso_code                           merges=     443  carriers>=      676
+  rule _sgaf_id                                   merges=   23561  carriers>=   941660
+
+Importing PubMed snapshot... 66160185 nodes, 1043607780 edges in 924.8s
+Importing OMOP snapshot... 140721864 nodes, 147070126 edges in 3596.9s
+Finishing deferred bulk load... [compact] Frozen: 1441100570 edges (1 segments, 328154929 nodes). Buffer: 0 edges.
+113.6s
+
+All data loaded in 5374.2s
+Setting nct_id on Articles from study_references.txt...
+  39994988 Articles with pmid indexed
+  1018483 articles tagged with nct_id in 12.1s
+Building NCT bridge (Article → ClinicalTrial)...
+  575778 ClinicalTrial nodes with nct_id
+  747505 REFERENCED_IN edges created in 3.3s
+Wiring NLM MeSH hierarchy & descriptor IDs from "/home/ubuntu/mesh_tree_2026.tsv"...
+  40268 existing MeSH nodes tagged, 42519 MeSH IS_A hierarchy edges wired in 0.1s
+Creating indexes...
+  59 indexes created in 155.6s
+
+Exporting combined snapshot to /home/ubuntu/mcp_216q_out/federation-328m-v1.18.0-unified.sgsnap ...
+Combined snapshot exported in 1545.5s
+--skip-queries set; skipping query phase.
+Serving full federated store (328155252 nodes, 1441890594 edges) over HTTP at http://127.0.0.1:8080 ...

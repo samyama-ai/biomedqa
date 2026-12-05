@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-05T23:05:52Z",
+  "engine_url": "http://127.0.0.1:8080",
+  "engine_version": "1.18.0",
+  "mcp_tools": [
+    "federation_vital_signs",
+    "schema_info",
+    "cypher_query",
+    "inspect_cross_kg_entity",
+    "run_federation_query"
+  ],
+  "pre_nodes": 328155252,
+  "post_nodes": 328155252,
+  "pre_edges": 1441890594,
+  "post_edges": 1441890594,
+  "all_nodes_preserved": true,
+  "total_queries": 216,
+  "passed_total": 215,
+  "pass_strict": 215,
+  "pass_data_gap": 0,
+  "empty": 0,
+  "fail_count": 0,
+  "errors": 1,
+  "elapsed_s": 382.36,
+  "suites": [
+    {
+      "suite": "clinical-trials-aact-queries.csv",
+      "queries": 5,
+      "passed": 5,
+      "errors": 0,
+      "elapsed_ms": 1677.2
+    },
+    {
+      "suite": "cross-kg-bridge-queries.csv",
+      "queries": 3,
+      "passed": 3,
+      "errors": 0,
+      "elapsed_ms": 685.9
+    },
+    {
+      "suite": "drug-interaction-queries.csv",
+      "queries": 5,
+      "passed": 5,
+      "errors": 0,
+      "elapsed_ms": 1019.9
+    },
+    {
+      "suite": "ehr-omop-queries.csv",
+      "queries": 8,
+      "passed": 8,
+      "errors": 0,
+      "elapsed_ms": 45834.7
+    },
+    {
+      "suite": "emr-clinical-complex-queries.csv",
+      "queries": 20,
+      "passed": 20,
+      "errors": 0,
+      "elapsed_ms": 87483.6
+    },
+    {
+      "suite": "literature-complex-queries.csv",
+      "queries": 10,
+      "passed": 10,
+      "errors": 0,
+      "elapsed_ms": 11395.7
+    },
+    {
+      "suite": "new-kg-queries.csv",
+      "queries": 35,
+      "passed": 35,
+      "errors": 0,
+      "elapsed_ms": 13528.8
+    },
+    {
+      "suite": "omics-complex-queries.csv",
+      "queries": 18,
+      "passed": 17,
+      "errors": 1,
+      "elapsed_ms": 20082.0
+    },
+    {
+      "suite": "pharmacovigilance-queries.csv",
+      "queries": 8,
+      "passed": 8,
+      "errors": 0,
+      "elapsed_ms": 45110.2
+    },
+    {
+      "suite": "planner-stress-queries.csv",
+      "queries": 24,
+      "passed": 24,
+      "errors": 0,
+      "elapsed_ms": 99462.4
+    },
+    {
+      "suite": "proteins-pathways-queries.csv",
+      "queries": 12,
+      "passed": 12,
+      "errors": 0,
+      "elapsed_ms": 4423.6
+    },
+    {
+      "suite": "public-health-complex-queries.csv",
+      "queries": 18,
+      "passed": 18,
+      "errors": 0,
+      "elapsed_ms": 9148.0
+    },
+    {
+      "suite": "public-health-determinants-queries.csv",
+      "queries": 9,
+      "passed": 9,
+      "errors": 0,
+      "elapsed_ms": 171.7
+    },
+    {
+      "suite": "single-cell-perturbation-queries.csv",
+      "queries": 16,
+      "passed": 16,
+      "errors": 0,
+      "elapsed_ms": 3863.2
+    },
+    {
+      "suite": "federation-queries.csv",
+      "queries": 25,
+      "passed": 25,
+      "errors": 0,
+      "elapsed_ms": 34368.4
+    }
+  ]
+}

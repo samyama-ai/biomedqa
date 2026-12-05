@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "samyama-federation-328m": {
+      "command": "python3",
+      "args": ["mcp_federation_216q_server.py"],
+      "env": {
+        "ENGINE_URL": "http://127.0.0.1:8080",
+        "SAMYAMA_GRAPH": "default"
+      }
+    }
+  }
+}

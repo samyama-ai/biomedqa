@@ -1,0 +1,167 @@
+[
+  {
+    "source": "cell-kg-perturbed",
+    "nodes": 1811,
+    "edges": 8916,
+    "out_bytes": 289046,
+    "drug_sgaf_assigned": 349,
+    "gene_sgaf_assigned": 623,
+    "disease_sgaf_assigned": 209,
+    "pathway_sgaf_assigned": 249
+  },
+  {
+    "source": "chembl",
+    "nodes": 5240232,
+    "edges": 5637712,
+    "out_bytes": 116703623,
+    "drug_sgaf_assigned": 2431025,
+    "protein_sgaf_assigned": 9683,
+    "disease_sgaf_assigned": 1881
+  },
+  {
+    "source": "clinical-trials",
+    "nodes": 7779702,
+    "edges": 26980360,
+    "out_bytes": 877081927,
+    "drug_sgaf_assigned": 5256,
+    "aact_mesh_backfilled": 4758
+  },
+  {
+    "source": "clinvar_dbsnp",
+    "nodes": 31754327,
+    "edges": 26347673,
+    "out_bytes": 902004588,
+    "gene_sgaf_assigned": 33377,
+    "disease_sgaf_assigned": 8570
+  },
+  {
+    "source": "druginteractions",
+    "nodes": 244783,
+    "edges": 387577,
+    "out_bytes": 10743889,
+    "drug_sgaf_assigned": 19842,
+    "gene_sgaf_assigned": 6449,
+    "disease_sgaf_assigned": 1204,
+    "sideeffect_sgaf_assigned": 5858
+  },
+  {
+    "source": "edge-ai-hf",
+    "nodes": 25152,
+    "edges": 76306,
+    "out_bytes": 1214910
+  },
+  {
+    "source": "edtech-hf",
+    "nodes": 1098,
+    "edges": 1287,
+    "out_bytes": 48005
+  },
+  {
+    "source": "faers-full",
+    "nodes": 10365423,
+    "edges": 89908096,
+    "out_bytes": 960693370
+  },
+  {
+    "source": "go_goa",
+    "nodes": 77479,
+    "edges": 946551,
+    "out_bytes": 9937122,
+    "protein_sgaf_assigned": 38919
+  },
+  {
+    "source": "health-determinants",
+    "nodes": 239802,
+    "edges": 239795,
+    "out_bytes": 7050614,
+    "country_sgaf_assigned": 211
+  },
+  {
+    "source": "health-systems",
+    "nodes": 19661,
+    "edges": 19428,
+    "out_bytes": 632855,
+    "country_sgaf_assigned": 216,
+    "country_meta_repaired": 216
+  },
+  {
+    "source": "hpo",
+    "nodes": 19389,
+    "edges": 23677,
+    "out_bytes": 1838355,
+    "hpo_sgaf_assigned": 19389
+  },
+  {
+    "source": "mental-health-full",
+    "nodes": 113710,
+    "edges": 1665153,
+    "out_bytes": 17882632
+  },
+  {
+    "source": "mondo",
+    "nodes": 52611,
+    "edges": 42566,
+    "out_bytes": 5519735,
+    "disease_sgaf_assigned": 26709,
+    "mondo_bfo_stripped": 18
+  },
+  {
+    "source": "opentargets",
+    "nodes": 2834790,
+    "edges": 8251442,
+    "out_bytes": 122017782,
+    "drug_sgaf_assigned": 18041,
+    "gene_sgaf_assigned": 63121,
+    "disease_sgaf_assigned": 15825
+  },
+  {
+    "source": "pathways-hf",
+    "nodes": 138725,
+    "edges": 601322,
+    "out_bytes": 16612708,
+    "drug_sgaf_assigned": 8486,
+    "protein_sgaf_assigned": 45135,
+    "gene_sgaf_assigned": 19086,
+    "pathway_sgaf_assigned": 2883
+  },
+  {
+    "source": "regulatory-affairs",
+    "nodes": 28664,
+    "edges": 25467,
+    "out_bytes": 2525193
+  },
+  {
+    "source": "rosetta-bridges",
+    "nodes": 62828,
+    "edges": 285269,
+    "out_bytes": 3108988,
+    "protein_sgaf_assigned": 20253,
+    "disease_sgaf_assigned": 10654,
+    "hpo_sgaf_assigned": 11631
+  },
+  {
+    "source": "sider",
+    "nodes": 7298,
+    "edges": 139756,
+    "out_bytes": 1184055,
+    "drug_sgaf_assigned": 1430,
+    "sideeffect_sgaf_assigned": 5868,
+    "sider_names_repaired": 5868,
+    "sider_pubchem_parsed": 1430
+  },
+  {
+    "source": "surveillance",
+    "nodes": 216553,
+    "edges": 241084,
+    "out_bytes": 7449314,
+    "country_sgaf_assigned": 216,
+    "country_meta_repaired": 216
+  },
+  {
+    "source": "uniprot",
+    "nodes": 618093,
+    "edges": 3932727,
+    "out_bytes": 75872291,
+    "protein_sgaf_assigned": 574627
+  }
+]

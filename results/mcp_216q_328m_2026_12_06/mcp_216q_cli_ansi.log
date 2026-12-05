@@ -1,0 +1,281 @@
+
+[1m[38;5;45m╔══════════════════════════════════════════════════════════════════════════════════════════╗[0m
+[1m[38;5;45m║  SAMYAMA GRAPH · MODEL CONTEXT PROTOCOL (MCP) COMMAND-LINE FEDERATION SUITE              ║[0m
+[1m[38;5;45m║  Config: .mcp.json           Transport: stdio JSON-RPC 2.0   Endpoint: http://127.0.0.1:8080 ║[0m
+[1m[38;5;45m╚══════════════════════════════════════════════════════════════════════════════════════════╝[0m
+
+[38;5;83m● MCP Handshake OK[0m  [2m│[0m  Tools (5): [1mfederation_vital_signs, schema_info, cypher_query, inspect_cross_kg_entity, run_federation_query[0m
+[38;5;83m● Store Vital Signs[0m [2m│[0m  Engine [1mv1.18.0[0m  Nodes: [1m[38;5;45m328,155,252[0m  Edges: [1m[38;5;45m1,441,890,594[0m  Labels: [1m95[0m  Edge Types: [1m115[0m
+
+[1m[38;5;177m── Phase 1 · Interactive CLI MCP Tool Calls (Cross-KG Concordance & Schema) ──[0m
+  [38;5;75mmcp.call[0m([1minspect_cross_kg_entity[0m, Gene.symbol='STAT1') -> 2 match(es) in 11.9ms [2m[{"sgaf_id": "gene:hgnc:HGNC:11362", "source_kg": null, "prop_keys": ["_sgaf_id", "biotype", "chromosome", "en[0m
+  [38;5;75mmcp.call[0m([1minspect_cross_kg_entity[0m, Drug.name='Metformin') -> 1 match(es) in 3.3ms [2m[{"sgaf_id": "drug:chembl:CHEMBL1431", "source_kg": null, "prop_keys": ["_sgaf_id", "cas_number", "chembl_id",[0m
+
+[1m[38;5;177m── Phase 2 · Full 216-Query Federation Execution Over MCP (15 Suites) ──[0m
+
+[1m[38;5;75m[Suite 01/15] clinical-trials-aact-queries.csv[0m [2m(5 queries · 328,155,252 nodes preserved)[0m
+  [001/216] [38;5;83mPASS [0m [1mTRI01   [0m    532.5 ms │        15 rows │ Trials per country                 [2m{"s.country": "United States", "trials": 190879}[0m
+  [002/216] [38;5;83mPASS [0m [1mTRI02   [0m     40.5 ms │        10 rows │ Top sponsors                       [2m{"sp.name": "Assiut University", "trials": 4547}[0m
+  [003/216] [38;5;83mPASS [0m [1mTRI03   [0m    675.2 ms │        10 rows │ Sites running the most trials      [2m{"s.facility": null, "trials": 89251}[0m
+  [004/216] [38;5;83mPASS [0m [1mTRI04   [0m    184.9 ms │        10 rows │ Condition → Intervention → AE chai [2m{"i.name": "Placebo", "ae.term": "Headache", "trials": 10}[0m
+  [005/216] [38;5;83mPASS [0m [1mTRI05   [0m    226.9 ms │        10 rows │ Multi-arm trials with adverse even [2m{"t.nct_id": "NCT00042289", "arms": 49, "ae.term": "Anxiety"}[0m
+  [2m└─ Suite 01 summary: 5/5 passed in 1.68s[0m
+
+[1m[38;5;75m[Suite 02/15] cross-kg-bridge-queries.csv[0m [2m(3 queries · 328,155,252 nodes preserved)[0m
+  [006/216] [38;5;83mPASS [0m [1mXKG01   [0m    135.9 ms │        10 rows │ Chemical → Article → Trial → Spons [2m{"sp.name": "National Cancer Institute (NCI)", "trials": 58}[0m
+  [007/216] [38;5;83mPASS [0m [1mXKG02   [0m    498.8 ms │        10 rows │ MeSH → Article → Trial → Outcome   [2m{"o.measure": "Overall survival", "trials": 191}[0m
+  [008/216] [38;5;83mPASS [0m [1mXKG03   [0m     41.4 ms │         4 rows │ 6KG: poverty → disease burden corr [2m{"name": "Mozambique", "poverty": 81.6, "disease_reports": 5}[0m
+  [2m└─ Suite 02 summary: 3/3 passed in 0.69s[0m
+
+[1m[38;5;75m[Suite 03/15] drug-interaction-queries.csv[0m [2m(5 queries · 328,155,252 nodes preserved)[0m
+  [009/216] [38;5;83mPASS [0m [1mDDI01   [0m    885.6 ms │        10 rows │ Drugs with most side effects       [2m{"d.name": null, "side_effects": 66716}[0m
+  [010/216] [38;5;83mPASS [0m [1mDDI02   [0m      6.9 ms │        10 rows │ Drugs sharing a gene target        [2m{"d1.name": "Hydrocodone", "d2.name": "Oxycodone", "g.gene_nam[0m
+  [011/216] [38;5;83mPASS [0m [1mDDI03   [0m      1.5 ms │        10 rows │ Side effects shared between two dr [2m{"d2.name": "Ziprasidone", "se.name": "Abdominal pain"}[0m
+  [012/216] [38;5;83mPASS [0m [1mDDI04   [0m     84.0 ms │        10 rows │ Genes targeted by most drugs       [2m{"g.gene_name": "CYP3A4", "drugs": 442}[0m
+  [013/216] [38;5;83mPASS [0m [1mDDI05   [0m     27.2 ms │        10 rows │ Drugs with both gene targets and a [2m{"d.name": "Capecitabine", "g.gene_name": "TMEM131L", "ae.term[0m
+  [2m└─ Suite 03 summary: 5/5 passed in 1.02s[0m
+
+[1m[38;5;75m[Suite 04/15] ehr-omop-queries.csv[0m [2m(8 queries · 328,155,252 nodes preserved)[0m
+  [014/216] [38;5;83mPASS [0m [1mEHR01   [0m    203.1 ms │         2 rows │ Gender distribution                [2m{"p.gender": "F", "cnt": 149925}[0m
+  [015/216] [38;5;83mPASS [0m [1mEHR02   [0m    184.2 ms │         2 rows │ State distribution                 [2m{"p.state": "Massachusetts", "cnt": 296987}[0m
+  [016/216] [38;5;83mPASS [0m [1mEHR03   [0m  13400.8 ms │        15 rows │ Visit class distribution           [2m{"v.encounter_class": "ambulatory", "cnt": 8073507}[0m
+  [017/216] [38;5;83mPASS [0m [1mEHR04   [0m   3708.4 ms │         1 rows │ Comorbidity pairs                  [2m{"comorbid_patients": 0}[0m
+  [018/216] [38;5;83mPASS [0m [1mEHR05   [0m   4819.9 ms │        10 rows │ Expensive visits                   [2m{"v.encounter_class": "inpatient", "v.cost": 690386.18, "v.des[0m
+  [019/216] [38;5;83mPASS [0m [1mEHR06   [0m   3123.6 ms │         1 rows │ Patient journey length             [2m{"avg_visits_per_patient": 49.86016331341022}[0m
+  [020/216] [38;5;83mPASS [0m [1mEHR07   [0m  12085.2 ms │         3 rows │ Ambulatory vs inpatient            [2m{"v.encounter_class": "ambulatory", "cnt": 8073507}[0m
+  [021/216] [38;5;83mPASS [0m [1mEHR08   [0m   8282.1 ms │         1 rows │ Polypharmacy patients (5+ drugs)   [2m{"polypharmacy_patients": 166477}[0m
+  [2m└─ Suite 04 summary: 8/8 passed in 45.83s[0m
+
+[1m[38;5;75m[Suite 05/15] emr-clinical-complex-queries.csv[0m [2m(20 queries · 328,155,252 nodes preserved)[0m
+  [022/216] [38;5;83mPASS [0m [1mEM01    [0m  12149.4 ms │         1 rows │ Diabetes+Metformin+HbA1c cohort    [2m{"patients": 11816}[0m
+  [023/216] [38;5;83mPASS [0m [1mEM02    [0m   6343.8 ms │        20 rows │ Inpatient condition care pathway   [2m{"condition": "History of tubal ligation (situation)", "patien[0m
+  [024/216] [38;5;83mPASS [0m [1mEM03    [0m   6688.1 ms │         5 rows │ Drug prescribed for diagnosed cond [2m{"drug": "24 HR Metformin hydrochloride 500 MG Extended Releas[0m
+  [025/216] [38;5;83mPASS [0m [1mEM04    [0m   4807.3 ms │        25 rows │ Top conditions by patient count    [2m{"condition": "Medication review due (situation)", "patient_co[0m
+  [026/216] [38;5;83mPASS [0m [1mEM05    [0m   4063.5 ms │         1 rows │ Diabetes-hypertension-CKD triple c [2m{"triple_comorbid_patients": 0}[0m
+  [027/216] [38;5;83mPASS [0m [1mEM06    [0m   1351.4 ms │        25 rows │ Global co-prescription drug pairs  [2m{"drug_a": "Acetaminophen 325 MG Oral Tablet", "drug_b": "sodi[0m
+  [028/216] [38;5;83mPASS [0m [1mEM07    [0m  26744.2 ms │         1 rows │ Uncontrolled diabetics by lab valu [2m{"uncontrolled_diabetics": 5819, "avg_hba1c": 7.42499415040536[0m
+  [029/216] [38;5;83mPASS [0m [1mEM08    [0m   3792.1 ms │         1 rows │ Treatment started after diagnosis  [2m{"treated_after_diagnosis": 0, "post_diagnosis_scripts": 0}[0m
+  [030/216] [38;5;83mPASS [0m [1mCT01    [0m    165.8 ms │        11 rows │ Diabetes trials by phase           [2m{"phase": "NA", "trials": 7561}[0m
+  [031/216] [38;5;83mPASS [0m [1mCT02    [0m    116.6 ms │        20 rows │ Drug interventions by trial count  [2m{"intervention": "Metformin", "trials": 568}[0m
+  [032/216] [38;5;83mPASS [0m [1mCT03    [0m    292.3 ms │        20 rows │ Industry phase-3 diabetes sponsors [2m{"sponsor": "Novo Nordisk A/S", "phase3_trials": 225}[0m
+  [033/216] [38;5;83mPASS [0m [1mCT04    [0m    325.0 ms │        20 rows │ Arm-intervention-drug pathway      [2m{"drug": "Metformin", "trials": 536, "arms": 1061}[0m
+  [034/216] [38;5;83mPASS [0m [1mCT05    [0m    226.2 ms │        20 rows │ Terminated trials with adverse eve [2m{"trial": "NCT01687998", "reason": "Study termination due to i[0m
+  [035/216] [38;5;83mPASS [0m [1mCT06    [0m    111.9 ms │        30 rows │ Most-studied conditions globally   [2m{"condition": "Healthy", "trials": 10898}[0m
+  [036/216] [38;5;83mPASS [0m [1mCX01    [0m   4028.9 ms │         1 rows │ EMR condition prevalence vs trial  [2m{"emr_patients": 22442, "diabetes_trials": 18337}[0m
+  [037/216] [38;5;83mPASS [0m [1mCX02    [0m    892.2 ms │        20 rows │ Trial drugs by PubMed evidence     [2m{"drug": "Metformin", "trials": 248, "articles": 934}[0m
+  [038/216] [38;5;83mPASS [0m [1mCX03    [0m   5162.8 ms │        20 rows │ Patient drug exposure vs FAERS eve [2m{"exposed_patients": 11817, "adverse_event": "DRUG INTERACTION[0m
+  [039/216] [38;5;83mPASS [0m [1mCX04    [0m   3953.6 ms │        20 rows │ EMR condition to trial drug to FAE [2m{"drug": "Estradiol valerate", "emr_patients": 22442, "trials"[0m
+  [040/216] [38;5;83mPASS [0m [1mCX05    [0m    224.2 ms │        25 rows │ Trials to PubMed MeSH co-occurrenc [2m{"mesh_term": "Humans", "articles": 24290}[0m
+  [041/216] [38;5;83mPASS [0m [1mCX06    [0m   5975.2 ms │         1 rows │ EMR drug to trial to PubMed eviden [2m{"exposed_patients": 11817, "trials": 659, "articles": 2937}[0m
+  [2m└─ Suite 05 summary: 20/20 passed in 87.48s[0m
+
+[1m[38;5;75m[Suite 06/15] literature-complex-queries.csv[0m [2m(10 queries · 328,155,252 nodes preserved)[0m
+  [042/216] [38;5;83mPASS [0m [1mLIT01   [0m   2532.6 ms │        10 rows │ Articles by year                   [2m{"a.pmid": "19555362", "a.title": "Factors associated with rem[0m
+  [043/216] [38;5;83mPASS [0m [1mLIT02   [0m      1.9 ms │        10 rows │ Citation chain (who cites my citer [2m{"b.pmid": "20600784", "c.pmid": "21298800"}[0m
+  [044/216] [38;5;83mPASS [0m [1mLIT03   [0m   1487.4 ms │        10 rows │ MeSH co-occurrence (Neoplasms)     [2m{"m2.name": "Humans", "cnt": 513845}[0m
+  [045/216] [38;5;83mPASS [0m [1mLIT04   [0m      1.5 ms │        10 rows │ Author collaboration network       [2m{"au2.name": "Jan Talmon", "papers": 10}[0m
+  [046/216] [38;5;83mPASS [0m [1mLIT05   [0m     33.4 ms │        18 rows │ Publication trend by year for a Me [2m{"a.pub_year": null, "articles": 1191}[0m
+  [047/216] [38;5;83mPASS [0m [1mLIT06   [0m     10.7 ms │        10 rows │ Articles with both MeSH and Chemic [2m{"a.pmid": "22893372", "c.name": "Biomarkers, Tumor"}[0m
+  [048/216] [38;5;83mPASS [0m [1mLIT07   [0m   6880.3 ms │        10 rows │ MeSH terms for NIH-funded articles [2m{"m.name": "Humans", "papers": 438053}[0m
+  [049/216] [38;5;83mPASS [0m [1mLIT08   [0m    247.3 ms │        10 rows │ Multi-MeSH article (articles with  [2m{"a.pmid": "24154", "mesh_count": 35}[0m
+  [050/216] [38;5;83mPASS [0m [1mLIT09   [0m    142.0 ms │         5 rows │ Author collaboration (multi-author [2m{"a.pmid": "37582", "a.title": "[Study of the nutrition of stu[0m
+  [051/216] [38;5;83mPASS [0m [1mLIT10   [0m     27.5 ms │        10 rows │ Chemical → Journal pathway         [2m{"j.title": "Diabetes, obesity & metabolism", "articles": 616}[0m
+  [2m└─ Suite 06 summary: 10/10 passed in 11.40s[0m
+
+[1m[38;5;75m[Suite 07/15] new-kg-queries.csv[0m [2m(35 queries · 328,155,252 nodes preserved)[0m
+  [052/216] [38;5;83mPASS [0m [1mUML01   [0m    805.1 ms │         1 rows │ UMLS concept by CUI                [2m{"c.cui": "C0011849", "c.preferred_name": "DIABETES MELLITUS/S[0m
+  [053/216] [38;5;83mPASS [0m [1mUML02   [0m      1.5 ms │        20 rows │ UMLS semantic type distribution    [2m{"semantic_type": "Eukaryote", "concepts": 328848}[0m
+  [054/216] [38;5;83mPASS [0m [1mUML03   [0m   5613.8 ms │        25 rows │ UMLS atoms per source vocabulary   [2m{"vocabulary": "NCBI", "atoms": 1100193}[0m
+  [055/216] [38;5;83mPASS [0m [1mUML04   [0m   3818.4 ms │        10 rows │ UMLS concepts with the most distin [2m{"cui": "C1612374", "synonyms": 1914}[0m
+  [056/216] [38;5;83mPASS [0m [1mUML05   [0m    749.9 ms │         1 rows │ UMLS related-concept degree (undir [2m{"related_concepts": 425}[0m
+  [057/216] [38;5;83mPASS [0m [1mSDR01   [0m    227.9 ms │         1 rows │ SIDER drug count by stitch_id      [2m{"sider_drugs": 1430}[0m
+  [058/216] [38;5;83mPASS [0m [1mSDR02   [0m    216.7 ms │        15 rows │ SIDER drugs with the most side eff [2m{"drug": "CID100060795", "side_effects": 829}[0m
+  [059/216] [38;5;83mPASS [0m [1mSDR03   [0m      6.1 ms │        20 rows │ SIDER side effects carrying a UMLS [2m{"side_effect": "Abdominal pain", "umls_cui": "C0000729"}[0m
+  [060/216] [38;5;83mPASS [0m [1mSDR04   [0m     15.8 ms │        15 rows │ SIDER commonest side effects acros [2m{"side_effect": "Nausea", "drugs": 1695}[0m
+  [061/216] [38;5;83mPASS [0m [1mSDR05   [0m   1553.3 ms │         1 rows │ SIDER side effect to UMLS concept  [2m{"bridged_side_effects": 5121}[0m
+  [062/216] [38;5;83mPASS [0m [1mGOA01   [0m      1.8 ms │         1 rows │ GO term by GO id                   [2m{"g.go_id": "GO:0006281", "g.name": "DNA repair", "g.namespace[0m
+  [063/216] [38;5;83mPASS [0m [1mGOA02   [0m     27.2 ms │         3 rows │ GO namespace distribution          [2m{"namespace": "biological_process", "terms": 24456}[0m
+  [064/216] [38;5;83mPASS [0m [1mGOA03   [0m     56.8 ms │        20 rows │ GOA most-annotated GO terms        [2m{"go_term": "protein binding", "proteins": 13921}[0m
+  [065/216] [38;5;83mPASS [0m [1mGOA04   [0m      1.1 ms │         0 rows │ GO PART_OF ancestors, variable len [2m[0m
+  [066/216] [38;5;83mPASS [0m [1mGOA05   [0m     72.2 ms │        10 rows │ GOA proteins by molecular-function [2m{"protein": "Q09472", "mf_terms": 42}[0m
+  [067/216] [38;5;83mPASS [0m [1mMNH01   [0m      1.1 ms │         1 rows │ Mental-health facility count       [2m{"facilities": 17254}[0m
+  [068/216] [38;5;83mPASS [0m [1mMNH02   [0m     31.0 ms │         0 rows │ California mental-health providers [2m[0m
+  [069/216] [38;5;83mPASS [0m [1mMNH03   [0m     14.1 ms │        25 rows │ Worst HPSA shortage areas by score [2m{"hpsa_id": "7219992144", "area": "Cumberland Family Medical C[0m
+  [070/216] [38;5;83mPASS [0m [1mMNH04   [0m     24.2 ms │        20 rows │ Mental-health facilities per state [2m{"state": "CA", "facilities": 1493}[0m
+  [071/216] [38;5;83mPASS [0m [1mMNH05   [0m     12.5 ms │         2 rows │ Elderly mental-health cohort by ge [2m{"gender": "M", "elderly_patients": 271}[0m
+  [072/216] [38;5;83mPASS [0m [1mREG01   [0m      1.1 ms │         1 rows │ FDA 510(k) submission count        [2m{"submissions": 19263}[0m
+  [073/216] [38;5;83mPASS [0m [1mREG02   [0m     19.8 ms │        11 rows │ Submissions by decision code       [2m{"decision": "SESE", "submissions": 18957}[0m
+  [074/216] [38;5;83mPASS [0m [1mREG03   [0m     12.3 ms │         6 rows │ Product codes by device class      [2m{"device_class": "2", "product_codes": 3652}[0m
+  [075/216] [38;5;83mPASS [0m [1mREG04   [0m     13.3 ms │        15 rows │ CFR sections per regulation part   [2m{"cfr_part": "866", "sections": 275}[0m
+  [076/216] [38;5;83mPASS [0m [1mREG05   [0m     28.7 ms │         1 rows │ Submission to product code value j [2m{"matched_submissions": 5}[0m
+  [077/216] [38;5;83mPASS [0m [1mEAI01   [0m     10.8 ms │        20 rows │ Edge boards above 256 KB RAM       [2m{"board": "AKV-211", "ram_kb": 16384, "price_usd": 256.1}[0m
+  [078/216] [38;5;83mPASS [0m [1mEAI02   [0m     11.2 ms │        15 rows │ Deployments per board with mean la [2m{"board": "SUK-213", "deployments": 23, "avg_latency_ms": 11.4[0m
+  [079/216] [38;5;83mPASS [0m [1mEAI03   [0m     11.6 ms │        20 rows │ Kernels implementing each ONNX ope [2m{"operator": "Abs", "kernels": 159}[0m
+  [080/216] [38;5;83mPASS [0m [1mEAI04   [0m     11.3 ms │        14 rows │ Signal-stage pipeline reachability [2m{"from_stage": "Windowing (Hann)", "reachable_stages": 15}[0m
+  [081/216] [38;5;83mPASS [0m [1mEAI05   [0m     16.6 ms │        50 rows │ Board SoC with optional accelerato [2m{"board": "CON-253", "soc": "TES-S100", "accelerator": null}[0m
+  [082/216] [38;5;83mPASS [0m [1mEDU01   [0m      1.1 ms │        20 rows │ Courses per subject                [2m{"subject": "Trade and Industrial Education", "courses": 42}[0m
+  [083/216] [38;5;83mPASS [0m [1mEDU02   [0m     11.2 ms │        15 rows │ Courses with the most prerequisite [2m{"course": "Practical Nursing 3", "prerequisites": 2}[0m
+  [084/216] [38;5;83mPASS [0m [1mEDU03   [0m      5.8 ms │        10 rows │ Transitive prerequisite closure, v [2m{"course": "https://catalog.pwcs.edu/visual-arts-electives/stu[0m
+  [085/216] [38;5;83mPASS [0m [1mEDU04   [0m      8.4 ms │        20 rows │ Courses included in each pathway   [2m{"pathway": "Information Technology Program", "kind": "special[0m
+  [086/216] [38;5;83mPASS [0m [1mEDU05   [0m     17.1 ms │        20 rows │ Subjects with optional course requ [2m{"subject": "Trade and Industrial Education", "courses": 42, "[0m
+  [2m└─ Suite 07 summary: 35/35 passed in 13.53s[0m
+
+[1m[38;5;75m[Suite 08/15] omics-complex-queries.csv[0m [2m(18 queries · 328,155,252 nodes preserved)[0m
+  [087/216] [38;5;83mPASS [0m [1mOM01    [0m      2.1 ms │        18 rows │ TP53 interactome to pathways       [2m{"q.uniprot_id": "O75874", "pw.name": "Abnormal conversion of [0m
+  [088/216] [38;5;83mPASS [0m [1mOM02    [0m   1747.7 ms │        50 rows │ Potent compound bioactivities on C [2m{"c.chembl_id": "CHEMBL257765", "ct.pref_name": "A498", "a.sta[0m
+  [089/216] [38;5;83mPASS [0m [1mOM03    [0m    137.2 ms │        50 rows │ Pathogenic BRCA1 variants and dise [2m{"v.rs_id": "rs1799949", "d.name": "breast-ovarian cancer, fam[0m
+  [090/216] [38;5;83mPASS [0m [1mOM04    [0m      6.2 ms │        50 rows │ Pathway proteins and GO annotation [2m{"p.uniprot_id": "Q6NVY1", "pw.name": "3-hydroxyisobutyryl-CoA[0m
+  [091/216] [38;5;83mPASS [0m [1mOM05    [0m    458.2 ms │         2 rows │ ChEMBL compound vs OpenTargets dru [2m{"c.name": "Acetylsalicylic acid", "t.symbol": "PTGS1", "t.ens[0m
+  [092/216] [38;5;83mPASS [0m [1mOM06    [0m   2467.6 ms │        50 rows │ Bioactive ChEMBL target GO annotat [2m{"ct.pref_name": "Ubiquitin-like modifier-activating enzyme 6"[0m
+  [093/216] [38;5;203mGUARD[0m [1mOM07    [0m   9838.9 ms │         0 rows │ Pathogenic variant genes to target [2m[Samyama.ClientError.Statement.RowBudgetExceeded] operator Car[0m
+  [094/216] [38;5;83mPASS [0m [1mOM08    [0m      7.7 ms │        50 rows │ Variant and target evidence conver [2m{"v.rs_id": "rs1131691058", "d.name": "paraganglioma", "t.symb[0m
+  [095/216] [38;5;83mPASS [0m [1mOM09    [0m    367.2 ms │        50 rows │ Druggable EGFR variant genes       [2m{"v.rs_id": "rs6965469", "dr.name": "Lapatinib"}[0m
+  [096/216] [38;5;83mPASS [0m [1mOM10    [0m   1629.8 ms │        20 rows │ Compounds per target top-N         [2m{"ct.pref_name": "Unchecked", "compounds": 154089}[0m
+  [097/216] [38;5;83mPASS [0m [1mOM11    [0m   3000.2 ms │        25 rows │ Variants per gene by clinical sign [2m{"g.symbol": "TTN", "s.name": "Likely benign", "n": 4021}[0m
+  [098/216] [38;5;83mPASS [0m [1mOM12    [0m    208.7 ms │        25 rows │ Most-connected proteins by interac [2m{"p.uniprot_id": "P04637", "degree": 739}[0m
+  [099/216] [38;5;83mPASS [0m [1mOM13    [0m      8.6 ms │        25 rows │ Top pathways by protein count      [2m{"pw.name": "Disease", "proteins": 62}[0m
+  [100/216] [38;5;83mPASS [0m [1mOM14    [0m      1.1 ms │        13 rows │ DNA-repair GO term ancestry        [2m{"anc.go_id": "GO:0006259", "anc.name": "DNA metabolic process[0m
+  [101/216] [38;5;83mPASS [0m [1mOM15    [0m      1.8 ms │        15 rows │ Shortest interaction path BRCA1 to [2m{"hops": 3}[0m
+  [102/216] [38;5;83mPASS [0m [1mOM16    [0m      2.0 ms │         6 rows │ BRCA1 variant significance breakdo [2m{"s.name": "Pathogenic", "n": 790}[0m
+  [103/216] [38;5;83mPASS [0m [1mOM17    [0m    102.9 ms │        20 rows │ Targets with most disease associat [2m{"t.symbol": "TNF", "diseases": 3460}[0m
+  [104/216] [38;5;83mPASS [0m [1mOM18    [0m     40.9 ms │        25 rows │ Top biological-process GO terms by [2m{"go.name": "signal transduction", "proteins": 1101}[0m
+  [2m└─ Suite 08 summary: 17/18 passed in 20.08s[0m
+
+[1m[38;5;75m[Suite 09/15] pharmacovigilance-queries.csv[0m [2m(8 queries · 328,155,252 nodes preserved)[0m
+  [105/216] [38;5;83mPASS [0m [1mPVG01   [0m      7.5 ms │        15 rows │ Top adverse reactions              [2m{"r.preferred_term": "DRUG INEFFECTIVE", "cases": 808272}[0m
+  [106/216] [38;5;83mPASS [0m [1mPVG02   [0m     20.8 ms │        10 rows │ Drug reaction pairs                [2m{"r.preferred_term": "FATIGUE", "cases": 892}[0m
+  [107/216] [38;5;83mPASS [0m [1mPVG03   [0m   2730.1 ms │         1 rows │ Elderly cases (age > 65)           [2m{"elderly_cases": 1959314}[0m
+  [108/216] [38;5;83mPASS [0m [1mPVG04   [0m  10627.7 ms │         1 rows │ Drugs with most reactions          [2m{"d.name": "ZANTAC", "cases": 329100, "unique_reactions": 2211[0m
+  [109/216] [38;5;83mPASS [0m [1mPVG05   [0m     67.5 ms │        10 rows │ Hepatotoxicity drugs               [2m{"d.name": "ACTEMRA", "cases": 16595}[0m
+  [110/216] [38;5;83mPASS [0m [1mPVG06   [0m     21.6 ms │        10 rows │ QT prolongation drugs              [2m{"d.name": "ONDANSETRON", "cases": 571}[0m
+  [111/216] [38;5;83mPASS [0m [1mPVG07   [0m  31587.5 ms │         1 rows │ Polypharmacy cases (5+ drugs)      [2m{"polypharmacy_cases": 100000}[0m
+  [112/216] [38;5;83mPASS [0m [1mPVG08   [0m     24.1 ms │        10 rows │ Serious reaction - death           [2m{"d.name": "XOLAIR", "deaths": 1360}[0m
+  [2m└─ Suite 09 summary: 8/8 passed in 45.11s[0m
+
+[1m[38;5;75m[Suite 10/15] planner-stress-queries.csv[0m [2m(24 queries · 328,155,252 nodes preserved)[0m
+  [113/216] [38;5;83mPASS [0m [1mPLN01   [0m   7296.2 ms │         1 rows │ Article to trial nct_id equality j [2m{"linked_articles": 747505}[0m
+  [114/216] [38;5;83mPASS [0m [1mPLN02   [0m  14314.8 ms │         0 rows │ Article to trial nct_id equality j [2m[0m
+  [115/216] [38;5;83mPASS [0m [1mPLN03   [0m     33.0 ms │         1 rows │ Gene to target symbol equality joi [2m{"t.symbol": "TP53", "t.ensembl_id": "ENSG00000141510"}[0m
+  [116/216] [38;5;83mPASS [0m [1mPLN04   [0m      7.2 ms │        20 rows │ Variant and target converge on one [2m{"v.rs_id": null, "d.name": "orofacial cleft"}[0m
+  [117/216] [38;5;83mPASS [0m [1mPLN05   [0m     37.3 ms │        20 rows │ Pathway proteins to ChEMBL targets [2m{"ct.pref_name": "1-acylglycerol-3-phosphate O-acyltransferase[0m
+  [118/216] [38;5;83mPASS [0m [1mPLN06   [0m    645.7 ms │         1 rows │ Trial sites in a surveillance coun [2m{"sites": 11556}[0m
+  [119/216] [38;5;83mPASS [0m [1mPLN07   [0m   4514.6 ms │         1 rows │ Distinct articles annotated with H [2m{"articles": 23222680}[0m
+  [120/216] [38;5;83mPASS [0m [1mPLN08   [0m   7016.1 ms │         1 rows │ Two distinct counts in one project [2m{"patients": 296975, "visit_classes": 12}[0m
+  [121/216] [38;5;83mPASS [0m [1mPLN09   [0m    345.5 ms │         1 rows │ Distinct trial condition names     [2m{"distinct_conditions": 125689}[0m
+  [122/216] [38;5;83mPASS [0m [1mPLN10   [0m  54080.0 ms │        10 rows │ Distinct authors per journal, orde [2m{"journal": "PloS one", "authors": 1197712}[0m
+  [123/216] [38;5;83mPASS [0m [1mPLN11   [0m      1.0 ms │        44 rows │ Article with optional MeSH and opt [2m{"a.pmid": "1000000", "m.name": "Animals", "ch.name": "RNA, Vi[0m
+  [124/216] [38;5;83mPASS [0m [1mPLN12   [0m      1.0 ms │         1 rows │ Trial with optional adverse events [2m{"t.nct_id": "NCT00000102", "adverse_events": 0, "outcomes": 0[0m
+  [125/216] [38;5;83mPASS [0m [1mPLN13   [0m  10569.8 ms │       366 rows │ Optional grant for machine-learnin [2m{"a.pmid": "21135448", "g.agency": null}[0m
+  [126/216] [38;5;83mPASS [0m [1mPLN14   [0m      1.4 ms │       100 rows │ Protein with optional pathway and  [2m{"p.uniprot_id": "P04637", "pw.name": null, "go.go_id": "GO:00[0m
+  [127/216] [38;5;83mPASS [0m [1mPLN15   [0m      1.0 ms │         1 rows │ Citation closure to depth 3 from o [2m{"reachable_articles": 0}[0m
+  [128/216] [38;5;83mPASS [0m [1mPLN16   [0m     28.8 ms │         1 rows │ Second-shell interaction partners  [2m{"second_shell_partners": 8524}[0m
+  [129/216] [38;5;83mPASS [0m [1mPLN17   [0m     14.2 ms │         1 rows │ GO descendants of biological_proce [2m{"descendants": 2343}[0m
+  [130/216] [38;5;83mPASS [0m [1mPLN18   [0m    100.7 ms │        10 rows │ Disease ontology ancestors, variab [2m{"ancestor": "biological_region", "descendants": 5471}[0m
+  [131/216] [38;5;83mPASS [0m [1mPLN19   [0m     39.4 ms │        10 rows │ Articles per MeSH term under a pre [2m{"mesh_term": "Neoplasms", "articles": 558381}[0m
+  [132/216] [38;5;83mPASS [0m [1mPLN20   [0m     20.2 ms │        10 rows │ Articles per journal under a subst [2m{"journal": "Lancet (London, England)", "articles": 145835}[0m
+  [133/216] [38;5;83mPASS [0m [1mPLN21   [0m    102.3 ms │        10 rows │ Articles per chemical under a pref [2m{"chemical": "Insulin", "articles": 206943}[0m
+  [134/216] [38;5;83mPASS [0m [1mPLN22   [0m      2.2 ms │         1 rows │ Undirected citation neighbourhood  [2m{"citation_neighbours": 0}[0m
+  [135/216] [38;5;83mPASS [0m [1mPLN23   [0m      0.9 ms │         1 rows │ Undirected interaction degree of B [2m{"partners": 0}[0m
+  [136/216] [38;5;83mPASS [0m [1mPLN24   [0m    219.5 ms │        10 rows │ Co-authors of the most prolific au [2m{"coauthor": "Wei Zhang", "papers": 348}[0m
+  [2m└─ Suite 10 summary: 24/24 passed in 99.46s[0m
+
+[1m[38;5;75m[Suite 11/15] proteins-pathways-queries.csv[0m [2m(12 queries · 328,155,252 nodes preserved)[0m
+  [137/216] [38;5;83mPASS [0m [1mPRO01   [0m     23.5 ms │        10 rows │ Proteins per organism top 10       [2m{"o.name": "Homo sapiens (Human)", "cnt": 20431}[0m
+  [138/216] [38;5;83mPASS [0m [1mPRO02   [0m    135.3 ms │        10 rows │ Longest proteins                   [2m{"p.uniprot_id": "A2ASS6", "p.name": "Titin (EC 2.7.11.1) (Con[0m
+  [139/216] [38;5;83mPASS [0m [1mPRO03   [0m    201.9 ms │         1 rows │ Proteins with EC number            [2m{"enzyme_count": 279501}[0m
+  [140/216] [38;5;83mPASS [0m [1mPRO04   [0m      6.3 ms │        10 rows │ Multi-gene proteins                [2m{"p.uniprot_id": "A0A0H2US87", "p.gene_name": "ospC3", "p.gene[0m
+  [141/216] [38;5;83mPASS [0m [1mPRO05   [0m   2043.5 ms │         5 rows │ Protein with most GO terms         [2m{"p.uniprot_id": "Q9WU82", "p.gene_name": "Ctnnb1", "go_count"[0m
+  [142/216] [38;5;83mPASS [0m [1mPRO06   [0m   1507.7 ms │         1 rows │ Average GO terms per protein       [2m{"avg_go_terms": 6.061749298713677}[0m
+  [143/216] [38;5;83mPASS [0m [1mPRO07   [0m     15.1 ms │         1 rows │ Proteins shared between organisms  [2m{"ecoli_proteins": 23290}[0m
+  [144/216] [38;5;83mPASS [0m [1mPTH01   [0m      8.5 ms │        10 rows │ Largest pathways by protein count  [2m{"p.name": "Disease", "proteins": 62}[0m
+  [145/216] [38;5;83mPASS [0m [1mPTH02   [0m    430.3 ms │        10 rows │ Most connected proteins (interacti [2m{"p1.name": "CTNNB1", "interactions": 1124}[0m
+  [146/216] [38;5;83mPASS [0m [1mPTH03   [0m      9.5 ms │        10 rows │ Protein complexes                  [2m{"p.name": null, "c.name": "\"NF-kappaB p65:p65:IKB [cytosol]\[0m
+  [147/216] [38;5;83mPASS [0m [1mPTH04   [0m      6.1 ms │        10 rows │ Pathway hierarchy (parent-child)   [2m{"child.name": "2-LTR circle formation", "parent.name": "Integ[0m
+  [148/216] [38;5;83mPASS [0m [1mPTH05   [0m      1.2 ms │        10 rows │ Shared pathways between interactin [2m{"p2.uniprot_id": "O75874", "pw.name": "Abnormal conversion of[0m
+  [2m└─ Suite 11 summary: 12/12 passed in 4.42s[0m
+
+[1m[38;5;75m[Suite 12/15] public-health-complex-queries.csv[0m [2m(18 queries · 328,155,252 nodes preserved)[0m
+  [149/216] [38;5;83mPASS [0m [1mPH01    [0m     18.1 ms │       100 rows │ Diseases reported in Africa region [2m{"country": "South Africa", "disease": "Estimated number of pe[0m
+  [150/216] [38;5;83mPASS [0m [1mPH02    [0m     22.0 ms │        20 rows │ Top-20 countries by yellow fever r [2m{"country": "India", "total": 9622.0}[0m
+  [151/216] [38;5;83mPASS [0m [1mPH03    [0m      1.3 ms │        25 rows │ India tuberculosis trend over time [2m{"year": 2000, "cases": 322.0}[0m
+  [152/216] [38;5;83mPASS [0m [1mPH04    [0m     16.7 ms │         2 rows │ DTP3 vaccine coverage gaps below 5 [2m{"country": "Central African Republic", "antigen": "DTP3 immun[0m
+  [153/216] [38;5;83mPASS [0m [1mPH05    [0m     17.4 ms │        13 rows │ MCV1 coverage by WHO region 2021   [2m{"region": "Africa", "avg_coverage": 73.8409090909091, "countr[0m
+  [154/216] [38;5;83mPASS [0m [1mPH06    [0m     40.0 ms │         0 rows │ High PM2.5 cities vs national GNI  [2m[0m
+  [155/216] [38;5;83mPASS [0m [1mPH07    [0m     22.5 ms │         4 rows │ Average GNI per capita grouped by  [2m{"income": "High income", "avg_gni_pc": 27438.864421416234, "c[0m
+  [156/216] [38;5;83mPASS [0m [1mPH08    [0m     17.7 ms │        25 rows │ Lowest doctor density countries 20 [2m{"country": "Niger", "doctors_per_10k": 0.35}[0m
+  [157/216] [38;5;83mPASS [0m [1mPH09    [0m     33.1 ms │        30 rows │ TB burden vs emergency response ca [2m{"country": "Djibouti", "tb_burden": 27249.0, "avg_capacity": [0m
+  [158/216] [38;5;83mPASS [0m [1mPH10    [0m   7662.5 ms │        50 rows │ India surveilled diseases vs clini [2m{"condition": "Healthy", "trials": 195}[0m
+  [159/216] [38;5;83mPASS [0m [1mPH11    [0m     46.8 ms │        25 rows │ Economic indicators vs reported ch [2m{"country": "India", "gni_pc": 1102.2857142857142, "burden": 5[0m
+  [160/216] [38;5;83mPASS [0m [1mPH12    [0m    241.2 ms │        30 rows │ HIV clinical trials in African cou [2m{"country": "South Africa", "trials": 582}[0m
+  [161/216] [38;5;83mPASS [0m [1mPH13    [0m    263.5 ms │        25 rows │ TB literature by journal           [2m{"journal": "Problemy tuberkuleza", "articles": 9649}[0m
+  [162/216] [38;5;83mPASS [0m [1mPH14    [0m     33.4 ms │        11 rows │ Global disease report totals per d [2m{"disease": "Estimated number of people living with HIV", "rep[0m
+  [163/216] [38;5;83mPASS [0m [1mPH15    [0m     25.6 ms │        76 rows │ Global disease reports per year    [2m{"year": 1949, "reports": 2}[0m
+  [164/216] [38;5;83mPASS [0m [1mPH16    [0m    573.0 ms │        50 rows │ Water stress vs undernutrition per [2m{"country": "Democratic People's Republic of Korea", "water": [0m
+  [165/216] [38;5;83mPASS [0m [1mPH17    [0m      1.0 ms │        50 rows │ Nigeria vaccine coverage trend by  [2m{"antigen": "DTP3 immunization coverage (%)", "year": 2000, "c[0m
+  [166/216] [38;5;83mPASS [0m [1mPH18    [0m     61.7 ms │        44 rows │ African TB federated profile acros [2m{"country": "South Africa", "tb_burden": 23032.0, "doc_density[0m
+  [2m└─ Suite 12 summary: 18/18 passed in 9.15s[0m
+
+[1m[38;5;75m[Suite 13/15] public-health-determinants-queries.csv[0m [2m(9 queries · 328,155,252 nodes preserved)[0m
+  [167/216] [38;5;83mPASS [0m [1mSDH01   [0m      8.8 ms │         5 rows │ India poverty rate trend           [2m{"s.year": 1993, "s.value": 47.5}[0m
+  [168/216] [38;5;83mPASS [0m [1mSDH02   [0m      9.3 ms │        11 rows │ India all indicators for 2022      [2m{"s.indicator_name": "Current health expenditure (% of GDP)", [0m
+  [169/216] [38;5;83mPASS [0m [1mSDH03   [0m     34.8 ms │        10 rows │ Poverty vs life expectancy (cross- [2m{"c.name": "Mozambique", "poverty": 81.6, "life_expectancy": 6[0m
+  [170/216] [38;5;83mPASS [0m [1mSDH04   [0m     26.4 ms │        13 rows │ Regional average GNI per capita    [2m{"r.name": "North America", "countries": 3, "avg_gni_pc": 8779[0m
+  [171/216] [38;5;83mPASS [0m [1mSDH05   [0m     19.2 ms │        10 rows │ Health Determinants: Gini inequali [2m{"c.name": "Kosovo (in accordance with UN Security Council res[0m
+  [172/216] [38;5;83mPASS [0m [1mSYS01   [0m     14.7 ms │        10 rows │ Top 10 countries by surveillance c [2m{"c.name": "Albania", "e.score": 100}[0m
+  [173/216] [38;5;83mPASS [0m [1mSYS02   [0m      1.0 ms │         3 rows │ India SPAR trend over years        [2m{"year": 2021, "avg_score": 84}[0m
+  [174/216] [38;5;83mPASS [0m [1mSYS03   [0m     14.8 ms │        10 rows │ Capacity gap: risk communication b [2m{"c.name": "Poland", "e.score": 0}[0m
+  [175/216] [38;5;83mPASS [0m [1mSYS04   [0m     16.0 ms │        10 rows │ Health Systems: workforce density  [2m{"c.name": "Cuba", "h.density_per_10k": 92.91}[0m
+  [2m└─ Suite 13 summary: 9/9 passed in 0.17s[0m
+
+[1m[38;5;75m[Suite 14/15] single-cell-perturbation-queries.csv[0m [2m(16 queries · 328,155,252 nodes preserved)[0m
+  [176/216] [38;5;83mPASS [0m [1mSC01    [0m    252.0 ms │        10 rows │ ClinVar pathogenic variant to Cell [2m{"gene": "COL1A1", "pathogenic_variants": 247, "cell_states": [0m
+  [177/216] [38;5;83mPASS [0m [1mSC02    [0m    124.9 ms │        10 rows │ Translational chain from CellGemma [2m{"drug": "Abemaciclib", "target_gene": "FBXO32", "max_lfc": 0.[0m
+  [178/216] [38;5;83mPASS [0m [1mSC03    [0m      1.8 ms │         2 rows │ Cross-KG sensitizer safety check a [2m{"primer": "Trametinib", "cell_screens": 3, "known_side_effect[0m
+  [179/216] [38;5;83mPASS [0m [1mSC04    [0m    121.7 ms │        10 rows │ Disease to HPO phenotype to CellKG [2m{"drug": "Abemaciclib", "disease": "neurofibromatosis type 1",[0m
+  [180/216] [38;5;83mPASS [0m [1mSC05    [0m      6.2 ms │         4 rows │ Central-dogma Gene ENCODES Protein [2m{"gene": "TMSB10", "uniprot_id": "P63313", "runs_upregulating"[0m
+  [181/216] [38;5;83mPASS [0m [1mSC06    [0m     30.6 ms │         7 rows │ Stage-A 2-hop graph prior pruning  [2m{"candidate_primer": "Abemaciclib", "phase": 4, "reachable_ant[0m
+  [182/216] [38;5;83mPASS [0m [1mSC07    [0m     13.9 ms │        15 rows │ Oncology therapeutic window with N [2m{"primer": "CHLOROPROCAINE HYDROCHLORIDE", "upregulated_gene":[0m
+  [183/216] [38;5;83mPASS [0m [1mSC08    [0m      1.5 ms │        11 rows │ Paired Tahoe carcinoma vs RPE1 hea [2m{"primer": "CHLOROPROCAINE HYDROCHLORIDE", "tumor_up_degs": 62[0m
+  [184/216] [38;5;83mPASS [0m [1mSC09    [0m      5.9 ms │        15 rows │ CRISPRi knockdown and PBMC cytokin [2m{"modality": "crispr_knockdown", "perturbation": "EZH2", "gene[0m
+  [185/216] [38;5;83mPASS [0m [1mSC10    [0m      6.0 ms │        10 rows │ OBO Cell Ontology IS_A lineage rol [2m{"cl_id": "CL:0000000", "lineage_class": "cell", "total_cells"[0m
+  [186/216] [38;5;83mPASS [0m [1mSC11    [0m     39.0 ms │         8 rows │ NCI CTCAE v5.0 organ-system advers [2m{"organ_system_class": "Cardiac disorders", "drugs": 18, "ae_t[0m
+  [187/216] [38;5;83mPASS [0m [1mSC12    [0m   3176.7 ms │        10 rows │ NLM MeSH 2026 IS_A hierarchy roll- [2m{"parent_mesh_id": "D008919", "category": "Investigative Techn[0m
+  [188/216] [38;5;83mPASS [0m [1mSC13    [0m      1.3 ms │         6 rows │ 55d HNSW vector k-NN similarity se [2m{"cell_id": "tahoe_00_95_006_105-lib_1873", "dataset": "tahoe"[0m
+  [189/216] [38;5;83mPASS [0m [1mSC14    [0m      9.1 ms │         3 rows │ Lineage-filtered HNSW vector searc [2m{"cell_id": "rpe1_bystander_00", "dataset": "rpe1", "cell_type[0m
+  [190/216] [38;5;83mPASS [0m [1mSC15    [0m     11.3 ms │         5 rows │ TRUST-05 provenance isolation sepa [2m{"cohort": "tahoe", "wetlab_states": 36, "insilico_runs": 22}[0m
+  [191/216] [38;5;83mPASS [0m [1mSC16    [0m     18.2 ms │        10 rows │ Cross-source SIDER and DrugInterac [2m{"umls_cui": "C0027497", "side_effect": "Nausea", "drugs_causi[0m
+  [2m└─ Suite 14 summary: 16/16 passed in 3.86s[0m
+
+[1m[38;5;75m[Suite 15/15] federation-queries.csv[0m [2m(25 queries · 328,155,252 nodes preserved)[0m
+  [192/216] [38;5;83mPASS [0m [1mQ01     [0m      0.8 ms │         1 rows │ Article by pmid 1                  [2m{"a.pmid": "1", "a.title": "Formate assay in body fluids: appl[0m
+  [193/216] [38;5;83mPASS [0m [1mQ02     [0m      1.0 ms │         1 rows │ Article by pmid 1000000            [2m{"a.pmid": "1000000", "a.title": "DNA- and RNA-dependent DNA p[0m
+  [194/216] [38;5;83mPASS [0m [1mQ03     [0m      0.6 ms │         1 rows │ Article by pmid 22893372           [2m{"a.pmid": "22893372", "a.title": "omniBiomarker: A Web-Based [0m
+  [195/216] [38;5;83mPASS [0m [1mQ04     [0m      0.7 ms │         1 rows │ Count articles                     [2m{"count(a)": 39994988}[0m
+  [196/216] [38;5;83mPASS [0m [1mQ05     [0m      0.7 ms │         1 rows │ Count authors                      [2m{"count(a)": 22489656}[0m
+  [197/216] [38;5;83mPASS [0m [1mQ06     [0m      0.6 ms │         1 rows │ Count MeSH terms                   [2m{"count(m)": 35848}[0m
+  [198/216] [38;5;83mPASS [0m [1mQ07     [0m      0.7 ms │         1 rows │ Count chemicals                    [2m{"count(c)": 253110}[0m
+  [199/216] [38;5;83mPASS [0m [1mQ08     [0m      0.7 ms │         1 rows │ Count CITES edges                  [2m{"count(r)": 397590103}[0m
+  [200/216] [38;5;83mPASS [0m [1mQ09     [0m      0.8 ms │         1 rows │ Count ANNOTATED_WITH edges         [2m{"count(r)": 342965963}[0m
+  [201/216] [38;5;83mPASS [0m [1mQ10     [0m      0.8 ms │         3 rows │ Authors of pmid 1000000            [2m{"au.name": "W K Yang"}[0m
+  [202/216] [38;5;83mPASS [0m [1mQ11     [0m      0.9 ms │        11 rows │ MeSH of pmid 1000000               [2m{"m.name": "Animals"}[0m
+  [203/216] [38;5;83mPASS [0m [1mQ12     [0m      0.8 ms │         1 rows │ Chemicals of pmid 22893372         [2m{"c.name": "Biomarkers, Tumor"}[0m
+  [204/216] [38;5;83mPASS [0m [1mQ13     [0m      0.7 ms │        19 rows │ Citations from pmid 28092007       [2m{"b.pmid": "2717918"}[0m
+  [205/216] [38;5;83mPASS [0m [1mQ14     [0m      1.0 ms │        20 rows │ Co-authored articles via shared au [2m{"b.pmid": "49054"}[0m
+  [206/216] [38;5;83mPASS [0m [1mQ15     [0m    166.2 ms │        20 rows │ Co-annotated articles via MeSH     [2m{"b.pmid": "1"}[0m
+  [207/216] [38;5;83mPASS [0m [1mQ16     [0m     17.8 ms │        10 rows │ Article count per journal          [2m{"j.title": "PloS one", "n": 326178}[0m
+  [208/216] [38;5;83mPASS [0m [1mQ17     [0m   4059.4 ms │        10 rows │ Top MeSH by article count          [2m{"m.name": "Humans", "n": 23222680}[0m
+  [209/216] [38;5;83mPASS [0m [1mQ18     [0m    142.3 ms │        10 rows │ Top chemicals mentioned            [2m{"c.name": "Anti-Bacterial Agents", "n": 456588}[0m
+  [210/216] [38;5;83mPASS [0m [1mQ19     [0m  12867.7 ms │        10 rows │ Most-cited articles                [2m{"a.pmid": "11846609", "cites": 82619}[0m
+  [211/216] [38;5;83mPASS [0m [1mQ20     [0m  13687.7 ms │        10 rows │ Most prolific authors              [2m{"au.name": "Wei Wang", "n": 28892}[0m
+  [212/216] [38;5;83mPASS [0m [1mQ21     [0m      1.2 ms │        20 rows │ 2-hop citation chain to pmid 20000 [2m{"c.pmid": "21298800"}[0m
+  [213/216] [38;5;83mPASS [0m [1mQ22     [0m      0.8 ms │         1 rows │ Count ClinicalTrial nodes          [2m{"count(t)": 575778}[0m
+  [214/216] [38;5;83mPASS [0m [1mQ23     [0m      0.9 ms │         1 rows │ Count Protein nodes                [2m{"count(p)": 620117}[0m
+  [215/216] [38;5;83mPASS [0m [1mQ24     [0m    241.8 ms │         1 rows │ Article-ClinicalTrial links        [2m{"count(r)": 747505}[0m
+  [216/216] [38;5;83mPASS [0m [1mQ25     [0m   3106.3 ms │         1 rows │ Grant-funded articles count        [2m{"count(DISTINCT a)": 5123745}[0m
+  [2m└─ Suite 15 summary: 25/25 passed in 34.37s[0m
+
+[1m[38;5;45m══════════════════════════════════════════════════════════════════════════════════════════[0m
+[1m[38;5;83m✓ MCP 216-QUERY SUITE COMPLETE:[0m [1m215/216[0m passed (215 full + 0 data_gap, 1 safety-guarded) in 382.4s
+[1m[38;5;83m✓ NODE PRESERVATION VERIFIED:[0m   Pre=328,155,252 == Post=328,155,252 nodes  │  Pre=1,441,890,594 == Post=1,441,890,594 edges
+[1m[38;5;45m══════════════════════════════════════════════════════════════════════════════════════════[0m
+

@@ -1,0 +1,1235 @@
+{
+  "generated_at": "2026-12-05T21:20:45Z",
+  "engine": "samyama-graph-enterprise (#793 + #794)",
+  "nlq_server": "shoonya-nlq-server Schema-Lexer v6.3 (#4 + #5 / shoonya#123)",
+  "checkpoints": {
+    "1.3b": "/home/vm-1/projects/llm_ws/shoonya/models/shoonya_cypher_1p3b_v26_clean.safetensors",
+    "350m": "/home/vm-1/projects/llm_ws/shoonya/models/shoonya_cypher_350m_v170_clean_advkd.safetensors"
+  },
+  "regimes": {
+    "regime_a_3kg_raw": {
+      "tenant": "biomed3kg",
+      "n_labels": 20,
+      "imports": [
+        {
+          "name": "pathways",
+          "elapsed_s": 1.33,
+          "edge_types": [
+            "ANNOTATED_WITH",
+            "CATALYZES",
+            "CHILD_OF",
+            "COMPONENT_OF",
+            "INTERACTS_WITH",
+            "IS_A",
+            "PARTICIPATES_IN",
+            "PART_OF",
+            "REGULATES"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 834785,
+          "indexes_restored": null,
+          "labels": [
+            "Complex",
+            "GOTerm",
+            "Pathway",
+            "Protein",
+            "Reaction"
+          ],
+          "largest_merge_group": 0,
+          "merge_groups": 0,
+          "merges_by_key": [],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 118686,
+          "nodes_merged": 0,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed3kg",
+          "vector_indices_rebuilt": 0
+        },
+        {
+          "name": "druginteractions",
+          "elapsed_s": 1.36,
+          "edge_types": [
+            "BIOACTIVITY_TARGET",
+            "HAS_ADVERSE_EVENT",
+            "HAS_INDICATION",
+            "HAS_SIDE_EFFECT",
+            "INTERACTS_WITH_GENE"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 387577,
+          "indexes_restored": null,
+          "labels": [
+            "AdverseEvent",
+            "Bioactivity",
+            "Drug",
+            "Gene",
+            "Indication",
+            "SideEffect"
+          ],
+          "largest_merge_group": 0,
+          "merge_groups": 0,
+          "merges_by_key": [],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 244783,
+          "nodes_merged": 0,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed3kg",
+          "vector_indices_rebuilt": 0
+        },
+        {
+          "name": "clinicaltrials",
+          "elapsed_s": 89.16,
+          "edge_types": [
+            "CODED_AS_DRUG",
+            "CODED_AS_MESH",
+            "CONDUCTED_AT",
+            "HAS_ARM",
+            "MEASURES",
+            "PUBLISHED_IN",
+            "REPORTED",
+            "SPONSORED_BY",
+            "STUDIES",
+            "TESTS",
+            "USES"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 26980360,
+          "indexes_restored": null,
+          "labels": [
+            "AdverseEvent",
+            "ArmGroup",
+            "ClinicalTrial",
+            "Condition",
+            "Drug",
+            "Intervention",
+            "MeSHDescriptor",
+            "Outcome",
+            "Publication",
+            "Site",
+            "Sponsor"
+          ],
+          "largest_merge_group": 0,
+          "merge_groups": 0,
+          "merges_by_key": [],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 7779702,
+          "nodes_merged": 0,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed3kg",
+          "vector_indices_rebuilt": 0
+        }
+      ]
+    },
+    "regime_b_4kg_sgaf": {
+      "tenant": "biomed4kg_sgaf",
+      "n_labels": 25,
+      "imports": [
+        {
+          "name": "pathways",
+          "elapsed_s": 1.54,
+          "edge_types": [
+            "ANNOTATED_WITH",
+            "CATALYZES",
+            "CHILD_OF",
+            "COMPONENT_OF",
+            "INTERACTS_WITH",
+            "IS_A",
+            "PARTICIPATES_IN",
+            "PART_OF",
+            "REGULATES"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 834785,
+          "indexes_restored": null,
+          "labels": [
+            "Complex",
+            "GOTerm",
+            "Pathway",
+            "Protein",
+            "Reaction"
+          ],
+          "largest_merge_group": 0,
+          "merge_groups": 0,
+          "merges_by_key": [],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 118686,
+          "nodes_merged": 0,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed4kg_sgaf",
+          "vector_indices_rebuilt": 0
+        },
+        {
+          "name": "druginteractions",
+          "elapsed_s": 1.89,
+          "edge_types": [
+            "BIOACTIVITY_TARGET",
+            "HAS_ADVERSE_EVENT",
+            "HAS_INDICATION",
+            "HAS_SIDE_EFFECT",
+            "INTERACTS_WITH_GENE"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 387577,
+          "indexes_restored": null,
+          "labels": [
+            "AdverseEvent",
+            "Bioactivity",
+            "Disease",
+            "Drug",
+            "Gene",
+            "Indication",
+            "SideEffect"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 10,
+          "merges_by_key": [
+            [
+              "_sgaf_id",
+              10
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 244773,
+          "nodes_merged": 10,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed4kg_sgaf",
+          "vector_indices_rebuilt": 0
+        },
+        {
+          "name": "rosetta-bridges",
+          "elapsed_s": 1.1,
+          "edge_types": [
+            "ENCODES",
+            "HAS_PHENOTYPE"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 285269,
+          "indexes_restored": null,
+          "labels": [
+            "Disease",
+            "Gene",
+            "Phenotype",
+            "Protein"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 20133,
+          "merges_by_key": [
+            [
+              "Protein.uniprot_id=accession|uniprot_accession",
+              13676
+            ],
+            [
+              "Gene.symbol=gene_name",
+              6210
+            ],
+            [
+              "Disease.mondo_id",
+              233
+            ],
+            [
+              "_sgaf_id",
+              14
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 42695,
+          "nodes_merged": 20133,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed4kg_sgaf",
+          "vector_indices_rebuilt": 0
+        },
+        {
+          "name": "cell-kg",
+          "elapsed_s": 0.99,
+          "edge_types": [
+            "ANNOTATED_WITH",
+            "APPLIED_TO",
+            "BASELINE_EXPRESSES",
+            "DOWNREGULATES",
+            "DRIVES",
+            "FUNCTIONAL_INTERACTS",
+            "HAS_ADVERSE_EVENT",
+            "HAS_CELL_TYPE",
+            "INDICATED_FOR",
+            "IS_A",
+            "KNOCKS_DOWN",
+            "PARTICIPATES_IN",
+            "SIGNAL_DRIVES",
+            "SUBCLASS_OF",
+            "TARGETS",
+            "UPREGULATES"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 8916,
+          "indexes_restored": null,
+          "labels": [
+            "AdverseEvent",
+            "CellState",
+            "CellType",
+            "Disease",
+            "Drug",
+            "GOTerm",
+            "Gene",
+            "Pathway",
+            "PerturbationRun"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 1413,
+          "merges_by_key": [
+            [
+              "Gene.symbol=gene_name",
+              622
+            ],
+            [
+              "Pathway.reactome_id=pathway_id",
+              243
+            ],
+            [
+              "GOTerm.go_id",
+              220
+            ],
+            [
+              "_sgaf_id",
+              188
+            ],
+            [
+              "Disease.mondo_id",
+              140
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 398,
+          "nodes_merged": 1413,
+          "parallel_edges_kept": 129,
+          "status": "ok",
+          "tenant": "biomed4kg_sgaf",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "clinicaltrials",
+          "elapsed_s": 92.87,
+          "edge_types": [
+            "CODED_AS_DRUG",
+            "CODED_AS_MESH",
+            "CONDUCTED_AT",
+            "HAS_ARM",
+            "MEASURES",
+            "PUBLISHED_IN",
+            "REPORTED",
+            "SPONSORED_BY",
+            "STUDIES",
+            "TESTS",
+            "USES"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 26980360,
+          "indexes_restored": null,
+          "labels": [
+            "AdverseEvent",
+            "ArmGroup",
+            "ClinicalTrial",
+            "Condition",
+            "Drug",
+            "Intervention",
+            "MeSHDescriptor",
+            "Outcome",
+            "Publication",
+            "Site",
+            "Sponsor"
+          ],
+          "largest_merge_group": 0,
+          "merge_groups": 0,
+          "merges_by_key": [],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 7779702,
+          "nodes_merged": 0,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed4kg_sgaf",
+          "vector_indices_rebuilt": 1
+        }
+      ]
+    },
+    "regime_c_23kg_steiner6": {
+      "tenant": "biomed23kg",
+      "n_labels": 87,
+      "imports": [
+        {
+          "name": "pathways",
+          "elapsed_s": 1.54,
+          "edge_types": [
+            "ANNOTATED_WITH",
+            "CATALYZES",
+            "CHILD_OF",
+            "COMPONENT_OF",
+            "INTERACTS_WITH",
+            "IS_A",
+            "PARTICIPATES_IN",
+            "PART_OF",
+            "REGULATES"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 834785,
+          "indexes_restored": null,
+          "labels": [
+            "Complex",
+            "GOTerm",
+            "Pathway",
+            "Protein",
+            "Reaction"
+          ],
+          "largest_merge_group": 0,
+          "merge_groups": 0,
+          "merges_by_key": [],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 118686,
+          "nodes_merged": 0,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 0
+        },
+        {
+          "name": "druginteractions",
+          "elapsed_s": 1.8,
+          "edge_types": [
+            "BIOACTIVITY_TARGET",
+            "HAS_ADVERSE_EVENT",
+            "HAS_INDICATION",
+            "HAS_SIDE_EFFECT",
+            "INTERACTS_WITH_GENE"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 387577,
+          "indexes_restored": null,
+          "labels": [
+            "AdverseEvent",
+            "Bioactivity",
+            "Disease",
+            "Drug",
+            "Gene",
+            "Indication",
+            "SideEffect"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 10,
+          "merges_by_key": [
+            [
+              "_sgaf_id",
+              10
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 244773,
+          "nodes_merged": 10,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 0
+        },
+        {
+          "name": "rosetta-bridges",
+          "elapsed_s": 1.06,
+          "edge_types": [
+            "ENCODES",
+            "HAS_PHENOTYPE"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 285269,
+          "indexes_restored": null,
+          "labels": [
+            "Disease",
+            "Gene",
+            "Phenotype",
+            "Protein"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 20133,
+          "merges_by_key": [
+            [
+              "Protein.uniprot_id=accession|uniprot_accession",
+              13676
+            ],
+            [
+              "Gene.symbol=gene_name",
+              6210
+            ],
+            [
+              "Disease.mondo_id",
+              233
+            ],
+            [
+              "_sgaf_id",
+              14
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 42695,
+          "nodes_merged": 20133,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 0
+        },
+        {
+          "name": "cell-kg",
+          "elapsed_s": 0.97,
+          "edge_types": [
+            "ANNOTATED_WITH",
+            "APPLIED_TO",
+            "BASELINE_EXPRESSES",
+            "DOWNREGULATES",
+            "DRIVES",
+            "FUNCTIONAL_INTERACTS",
+            "HAS_ADVERSE_EVENT",
+            "HAS_CELL_TYPE",
+            "INDICATED_FOR",
+            "IS_A",
+            "KNOCKS_DOWN",
+            "PARTICIPATES_IN",
+            "SIGNAL_DRIVES",
+            "SUBCLASS_OF",
+            "TARGETS",
+            "UPREGULATES"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 8916,
+          "indexes_restored": null,
+          "labels": [
+            "AdverseEvent",
+            "CellState",
+            "CellType",
+            "Disease",
+            "Drug",
+            "GOTerm",
+            "Gene",
+            "Pathway",
+            "PerturbationRun"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 1413,
+          "merges_by_key": [
+            [
+              "Gene.symbol=gene_name",
+              622
+            ],
+            [
+              "Pathway.reactome_id=pathway_id",
+              243
+            ],
+            [
+              "GOTerm.go_id",
+              220
+            ],
+            [
+              "_sgaf_id",
+              188
+            ],
+            [
+              "Disease.mondo_id",
+              140
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 398,
+          "nodes_merged": 1413,
+          "parallel_edges_kept": 129,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "sider",
+          "elapsed_s": 1.06,
+          "edge_types": [
+            "HAS_SIDE_EFFECT"
+          ],
+          "edges_deduplicated": 60318,
+          "edges_imported": 79438,
+          "indexes_restored": null,
+          "labels": [
+            "AdverseEvent",
+            "Drug",
+            "SideEffect"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 6272,
+          "merges_by_key": [
+            [
+              "SideEffect.umls_cui=meddra_id",
+              5610
+            ],
+            [
+              "_sgaf_id",
+              662
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 1026,
+          "nodes_merged": 6272,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "mondo",
+          "elapsed_s": 1.26,
+          "edge_types": [
+            "IS_A",
+            "PART_OF"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 42566,
+          "indexes_restored": null,
+          "labels": [
+            "Disease"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 11599,
+          "merges_by_key": [
+            [
+              "Disease.mondo_id",
+              11599
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 41012,
+          "nodes_merged": 11599,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "hpo",
+          "elapsed_s": 1.12,
+          "edge_types": [
+            "IS_A"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 23677,
+          "indexes_restored": null,
+          "labels": [
+            "Phenotype"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 11616,
+          "merges_by_key": [
+            [
+              "_sgaf_id",
+              11616
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 7773,
+          "nodes_merged": 11616,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "health-determinants",
+          "elapsed_s": 2.01,
+          "edge_types": [
+            "DEMOGRAPHIC_OF",
+            "ENVIRONMENT_OF",
+            "HAS_INDICATOR",
+            "IN_REGION",
+            "NUTRITION_STATUS",
+            "WATER_RESOURCE_OF"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 239795,
+          "indexes_restored": null,
+          "labels": [
+            "Country",
+            "DemographicProfile",
+            "EnvironmentalFactor",
+            "NutritionIndicator",
+            "Region",
+            "SocioeconomicIndicator",
+            "WaterResource"
+          ],
+          "largest_merge_group": 0,
+          "merge_groups": 0,
+          "merges_by_key": [],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 239802,
+          "nodes_merged": 0,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "health-systems",
+          "elapsed_s": 1.42,
+          "edge_types": [
+            "CAPACITY_FOR",
+            "SERVES"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 19428,
+          "indexes_restored": null,
+          "labels": [
+            "Country",
+            "EmergencyResponse",
+            "HealthWorkforce"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 210,
+          "merges_by_key": [
+            [
+              "Country.iso_code",
+              210
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 19451,
+          "nodes_merged": 210,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "surveillance",
+          "elapsed_s": 2.33,
+          "edge_types": [
+            "HAS_COVERAGE",
+            "HAS_INDICATOR",
+            "IN_REGION",
+            "REPORTED",
+            "REPORT_OF"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 241084,
+          "indexes_restored": null,
+          "labels": [
+            "Country",
+            "Disease",
+            "DiseaseReport",
+            "HealthIndicator",
+            "Region",
+            "VaccineCoverage"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 233,
+          "merges_by_key": [
+            [
+              "Country.iso_code",
+              233
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 216320,
+          "nodes_merged": 233,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "civic",
+          "elapsed_s": 1.68,
+          "edge_types": [],
+          "edges_deduplicated": 0,
+          "edges_imported": 0,
+          "indexes_restored": null,
+          "labels": [
+            "Variant"
+          ],
+          "largest_merge_group": 0,
+          "merge_groups": 0,
+          "merges_by_key": [],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 1729,
+          "nodes_merged": 0,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "hgnc",
+          "elapsed_s": 1.97,
+          "edge_types": [],
+          "edges_deduplicated": 0,
+          "edges_imported": 0,
+          "indexes_restored": null,
+          "labels": [
+            "Gene"
+          ],
+          "largest_merge_group": 2,
+          "merge_groups": 20414,
+          "merges_by_key": [
+            [
+              "Gene.symbol=gene_name",
+              20414
+            ]
+          ],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 24570,
+          "nodes_merged": 20414,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        },
+        {
+          "name": "clinicaltrials",
+          "elapsed_s": 95.48,
+          "edge_types": [
+            "CODED_AS_DRUG",
+            "CODED_AS_MESH",
+            "CONDUCTED_AT",
+            "HAS_ARM",
+            "MEASURES",
+            "PUBLISHED_IN",
+            "REPORTED",
+            "SPONSORED_BY",
+            "STUDIES",
+            "TESTS",
+            "USES"
+          ],
+          "edges_deduplicated": 0,
+          "edges_imported": 26980360,
+          "indexes_restored": null,
+          "labels": [
+            "AdverseEvent",
+            "ArmGroup",
+            "ClinicalTrial",
+            "Condition",
+            "Drug",
+            "Intervention",
+            "MeSHDescriptor",
+            "Outcome",
+            "Publication",
+            "Site",
+            "Sponsor"
+          ],
+          "largest_merge_group": 0,
+          "merge_groups": 0,
+          "merges_by_key": [],
+          "merges_refused_conflicting": 0,
+          "nodes_imported": 7779702,
+          "nodes_merged": 0,
+          "parallel_edges_kept": 0,
+          "status": "ok",
+          "tenant": "biomed23kg",
+          "vector_indices_rebuilt": 1
+        }
+      ]
+    }
+  },
+  "summary": [
+    {
+      "label": "v63-shoonya-1p3b-strict-3kg_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 12,
+      "pct_oracle": 30.0,
+      "passed_legacy": 17,
+      "pct_legacy": 42.5,
+      "tier0_served": 39,
+      "abstained_422": 1,
+      "pct_abstained": 2.5,
+      "tier0_precision_pct": 30.77,
+      "hybrid_tier0_mcp_pct": 32.42,
+      "query_errors": 0,
+      "p50_ms": 4131.9,
+      "p95_ms": 5678.2,
+      "mean_ms": 3271.6,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_3kg_steiner6_shoonya_1p3b_strict_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-1p3b-besteffort-3kg_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 12,
+      "pct_oracle": 30.0,
+      "passed_legacy": 17,
+      "pct_legacy": 42.5,
+      "tier0_served": 40,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 30.0,
+      "hybrid_tier0_mcp_pct": 30.0,
+      "query_errors": 0,
+      "p50_ms": 4176.7,
+      "p95_ms": 5698.2,
+      "mean_ms": 3280.9,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_3kg_steiner6_shoonya_1p3b_besteffort_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-350m-strict-3kg_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 15,
+      "pct_oracle": 37.5,
+      "passed_legacy": 21,
+      "pct_legacy": 52.5,
+      "tier0_served": 39,
+      "abstained_422": 1,
+      "pct_abstained": 2.5,
+      "tier0_precision_pct": 38.46,
+      "hybrid_tier0_mcp_pct": 39.92,
+      "query_errors": 0,
+      "p50_ms": 2421.7,
+      "p95_ms": 3407.0,
+      "mean_ms": 2353.8,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_3kg_steiner6_shoonya_350m_strict_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-350m-besteffort-3kg_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 15,
+      "pct_oracle": 37.5,
+      "passed_legacy": 21,
+      "pct_legacy": 52.5,
+      "tier0_served": 40,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 37.5,
+      "hybrid_tier0_mcp_pct": 37.5,
+      "query_errors": 0,
+      "p50_ms": 2526.6,
+      "p95_ms": 3532.0,
+      "mean_ms": 2467.7,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_3kg_steiner6_shoonya_350m_besteffort_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-1p3b-strict-4kg_sgaf_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 7,
+      "pct_oracle": 17.5,
+      "passed_legacy": 17,
+      "pct_legacy": 42.5,
+      "tier0_served": 38,
+      "abstained_422": 2,
+      "pct_abstained": 5.0,
+      "tier0_precision_pct": 18.42,
+      "hybrid_tier0_mcp_pct": 22.37,
+      "query_errors": 0,
+      "p50_ms": 3079.5,
+      "p95_ms": 7289.1,
+      "mean_ms": 3365.7,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_4kg_sgaf_steiner6_shoonya_1p3b_strict_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-1p3b-strict-4kg_sgaf_steiner6-cell16",
+      "suite": "cell16",
+      "mode": "sge-nlq",
+      "total": 16,
+      "passed_oracle": 0,
+      "pct_oracle": 0.0,
+      "passed_legacy": 0,
+      "pct_legacy": 0.0,
+      "tier0_served": 15,
+      "abstained_422": 1,
+      "pct_abstained": 6.25,
+      "tier0_precision_pct": 0.0,
+      "hybrid_tier0_mcp_pct": 6.25,
+      "query_errors": 0,
+      "p50_ms": 4774.1,
+      "p95_ms": 6626.0,
+      "mean_ms": 4317.2,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_4kg_sgaf_steiner6_shoonya_1p3b_strict_cell16.json"
+    },
+    {
+      "label": "v63-shoonya-1p3b-besteffort-4kg_sgaf_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 7,
+      "pct_oracle": 17.5,
+      "passed_legacy": 17,
+      "pct_legacy": 42.5,
+      "tier0_served": 40,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 17.5,
+      "hybrid_tier0_mcp_pct": 17.5,
+      "query_errors": 0,
+      "p50_ms": 3109.8,
+      "p95_ms": 7356.3,
+      "mean_ms": 3404.3,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_4kg_sgaf_steiner6_shoonya_1p3b_besteffort_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-1p3b-besteffort-4kg_sgaf_steiner6-cell16",
+      "suite": "cell16",
+      "mode": "sge-nlq",
+      "total": 16,
+      "passed_oracle": 0,
+      "pct_oracle": 0.0,
+      "passed_legacy": 0,
+      "pct_legacy": 0.0,
+      "tier0_served": 16,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 0.0,
+      "hybrid_tier0_mcp_pct": 0.0,
+      "query_errors": 0,
+      "p50_ms": 4787.3,
+      "p95_ms": 6631.2,
+      "mean_ms": 4324.6,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_4kg_sgaf_steiner6_shoonya_1p3b_besteffort_cell16.json"
+    },
+    {
+      "label": "v63-shoonya-350m-strict-4kg_sgaf_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 5,
+      "pct_oracle": 12.5,
+      "passed_legacy": 11,
+      "pct_legacy": 27.5,
+      "tier0_served": 35,
+      "abstained_422": 5,
+      "pct_abstained": 12.5,
+      "tier0_precision_pct": 14.29,
+      "hybrid_tier0_mcp_pct": 24.7,
+      "query_errors": 0,
+      "p50_ms": 2865.9,
+      "p95_ms": 4705.1,
+      "mean_ms": 2792.7,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_4kg_sgaf_steiner6_shoonya_350m_strict_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-350m-strict-4kg_sgaf_steiner6-cell16",
+      "suite": "cell16",
+      "mode": "sge-nlq",
+      "total": 16,
+      "passed_oracle": 1,
+      "pct_oracle": 6.25,
+      "passed_legacy": 1,
+      "pct_legacy": 6.25,
+      "tier0_served": 10,
+      "abstained_422": 6,
+      "pct_abstained": 37.5,
+      "tier0_precision_pct": 10.0,
+      "hybrid_tier0_mcp_pct": 43.75,
+      "query_errors": 0,
+      "p50_ms": 3393.7,
+      "p95_ms": 5278.9,
+      "mean_ms": 3255.5,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_4kg_sgaf_steiner6_shoonya_350m_strict_cell16.json"
+    },
+    {
+      "label": "v63-shoonya-350m-besteffort-4kg_sgaf_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 5,
+      "pct_oracle": 12.5,
+      "passed_legacy": 12,
+      "pct_legacy": 30.0,
+      "tier0_served": 40,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 12.5,
+      "hybrid_tier0_mcp_pct": 12.5,
+      "query_errors": 0,
+      "p50_ms": 2913.2,
+      "p95_ms": 4718.7,
+      "mean_ms": 2814.8,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_4kg_sgaf_steiner6_shoonya_350m_besteffort_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-350m-besteffort-4kg_sgaf_steiner6-cell16",
+      "suite": "cell16",
+      "mode": "sge-nlq",
+      "total": 16,
+      "passed_oracle": 1,
+      "pct_oracle": 6.25,
+      "passed_legacy": 2,
+      "pct_legacy": 12.5,
+      "tier0_served": 16,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 6.25,
+      "hybrid_tier0_mcp_pct": 6.25,
+      "query_errors": 0,
+      "p50_ms": 3546.8,
+      "p95_ms": 5279.5,
+      "mean_ms": 3300.8,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_4kg_sgaf_steiner6_shoonya_350m_besteffort_cell16.json"
+    },
+    {
+      "label": "v63-shoonya-1p3b-strict-23kg_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 8,
+      "pct_oracle": 20.0,
+      "passed_legacy": 18,
+      "pct_legacy": 45.0,
+      "tier0_served": 38,
+      "abstained_422": 2,
+      "pct_abstained": 5.0,
+      "tier0_precision_pct": 21.05,
+      "hybrid_tier0_mcp_pct": 24.87,
+      "query_errors": 0,
+      "p50_ms": 3249.5,
+      "p95_ms": 8423.6,
+      "mean_ms": 3722.3,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_23kg_steiner6_shoonya_1p3b_strict_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-1p3b-strict-23kg_steiner6-cell16",
+      "suite": "cell16",
+      "mode": "sge-nlq",
+      "total": 16,
+      "passed_oracle": 0,
+      "pct_oracle": 0.0,
+      "passed_legacy": 0,
+      "pct_legacy": 0.0,
+      "tier0_served": 15,
+      "abstained_422": 1,
+      "pct_abstained": 6.25,
+      "tier0_precision_pct": 0.0,
+      "hybrid_tier0_mcp_pct": 6.25,
+      "query_errors": 0,
+      "p50_ms": 5418.4,
+      "p95_ms": 7652.4,
+      "mean_ms": 4908.7,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_23kg_steiner6_shoonya_1p3b_strict_cell16.json"
+    },
+    {
+      "label": "v63-shoonya-1p3b-besteffort-23kg_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 9,
+      "pct_oracle": 22.5,
+      "passed_legacy": 18,
+      "pct_legacy": 45.0,
+      "tier0_served": 40,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 22.5,
+      "hybrid_tier0_mcp_pct": 22.5,
+      "query_errors": 0,
+      "p50_ms": 3247.8,
+      "p95_ms": 8429.7,
+      "mean_ms": 3716.2,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_23kg_steiner6_shoonya_1p3b_besteffort_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-1p3b-besteffort-23kg_steiner6-cell16",
+      "suite": "cell16",
+      "mode": "sge-nlq",
+      "total": 16,
+      "passed_oracle": 0,
+      "pct_oracle": 0.0,
+      "passed_legacy": 0,
+      "pct_legacy": 0.0,
+      "tier0_served": 16,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 0.0,
+      "hybrid_tier0_mcp_pct": 0.0,
+      "query_errors": 0,
+      "p50_ms": 5417.7,
+      "p95_ms": 7650.3,
+      "mean_ms": 4915.9,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_23kg_steiner6_shoonya_1p3b_besteffort_cell16.json"
+    },
+    {
+      "label": "v63-shoonya-350m-strict-23kg_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 8,
+      "pct_oracle": 20.0,
+      "passed_legacy": 14,
+      "pct_legacy": 35.0,
+      "tier0_served": 37,
+      "abstained_422": 3,
+      "pct_abstained": 7.5,
+      "tier0_precision_pct": 21.62,
+      "hybrid_tier0_mcp_pct": 27.32,
+      "query_errors": 1,
+      "p50_ms": 3231.9,
+      "p95_ms": 5092.9,
+      "mean_ms": 3347.0,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_23kg_steiner6_shoonya_350m_strict_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-350m-strict-23kg_steiner6-cell16",
+      "suite": "cell16",
+      "mode": "sge-nlq",
+      "total": 16,
+      "passed_oracle": 1,
+      "pct_oracle": 6.25,
+      "passed_legacy": 1,
+      "pct_legacy": 6.25,
+      "tier0_served": 10,
+      "abstained_422": 6,
+      "pct_abstained": 37.5,
+      "tier0_precision_pct": 10.0,
+      "hybrid_tier0_mcp_pct": 43.75,
+      "query_errors": 0,
+      "p50_ms": 4309.9,
+      "p95_ms": 5646.6,
+      "mean_ms": 3921.2,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_23kg_steiner6_shoonya_350m_strict_cell16.json"
+    },
+    {
+      "label": "v63-shoonya-350m-besteffort-23kg_steiner6-biomedqa40",
+      "suite": "biomedqa40",
+      "mode": "sge-nlq",
+      "total": 40,
+      "passed_oracle": 8,
+      "pct_oracle": 20.0,
+      "passed_legacy": 14,
+      "pct_legacy": 35.0,
+      "tier0_served": 40,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 20.0,
+      "hybrid_tier0_mcp_pct": 20.0,
+      "query_errors": 1,
+      "p50_ms": 3176.1,
+      "p95_ms": 5027.1,
+      "mean_ms": 3296.8,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_23kg_steiner6_shoonya_350m_besteffort_biomedqa40.json"
+    },
+    {
+      "label": "v63-shoonya-350m-besteffort-23kg_steiner6-cell16",
+      "suite": "cell16",
+      "mode": "sge-nlq",
+      "total": 16,
+      "passed_oracle": 1,
+      "pct_oracle": 6.25,
+      "passed_legacy": 1,
+      "pct_legacy": 6.25,
+      "tier0_served": 16,
+      "abstained_422": 0,
+      "pct_abstained": 0.0,
+      "tier0_precision_pct": 6.25,
+      "hybrid_tier0_mcp_pct": 6.25,
+      "query_errors": 0,
+      "p50_ms": 4239.6,
+      "p95_ms": 5595.7,
+      "mean_ms": 3877.8,
+      "output_file": "/home/vm-1/projects/graph_ws/biomedqa/results/shoonya_sge_v63_2026_12_06/v63_23kg_steiner6_shoonya_350m_besteffort_cell16.json"
+    }
+  ]
+}
