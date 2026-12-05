@@ -301,5 +301,8 @@
   "run5_oracle_200_pct": 97.5,
   "run5_sdr05_pct": 84.6,
   "q16_degree_map_speedup": 79.3,
-  "q17_degree_map_speedup": 95.3
+  "q17_degree_map_speedup": 95.3,
+  "cellkg_gene_merge_pct": 99.9,
+  "cellkg_ae_merge_pct": 83.6,
+  "pubmed_edges_billions": 1.044
 }
