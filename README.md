@@ -9,9 +9,22 @@
 
 | Approach | Accuracy | Avg Latency | How |
 |----------|----------|-------------|-----|
-| **MCP tools** | **39/40 (98%)** | **920ms** | Pre-authored Cypher templates, deterministic |
+| **MCP tools (pre-written queries)** | **39/40 (98%)** | **920ms** | Pre-authored Cypher templates (`runner.py`), deterministic, no LLM |
+| **Agent MCP tool selection (`qwen3:8b` / `qwen3:4b`)** | **39/40 (98%)** | **~50ms DB** (+4.8–7.1s CPU LLM) | LLM picks from 31 typed MCP tools & binds args ([`agent_tool_selection_v1.json`](results/agent_tool_selection_v1.json)) |
+| **Agent MCP tool selection (`gemma3:4b`)** | **37/40 (93%)** | **~49ms DB** (+3.9s CPU LLM) | LLM picks from 31 typed MCP tools & binds args ([`agent_tool_selection_v1.json`](results/agent_tool_selection_v1.json)) |
 | Text-to-Cypher (NLQ) | 34/40 (85%) | 1,846ms | Schema-aware NLQ endpoint (GPT-4o) |
 | GPT-4o standalone | 30/40 (75%) | 2,805ms | Answers from training data, no database |
+
+### Agent MCP Tool-Selection Breakdown ([`results/agent_tool_selection_v1.json`](results/agent_tool_selection_v1.json))
+
+Measured with [`agent_runner.py`](agent_runner.py) (`runner.py --mode agent`) over the 31-tool 3-KG catalog ([`tools/biomedqa_mcp_catalog.json`](tools/biomedqa_mcp_catalog.json), `v1.0.0`), scored with `runner.evaluate_result()`:
+
+| Model | Tool-Selection Accuracy | Argument-Binding Accuracy | End-to-End Answer Accuracy | Notes |
+|-------|------------------------:|--------------------------:|---------------------------:|-------|
+| Oracle template ceiling (`runner.py`) | — (no LLM) | — (no LLM) | **39/40 (97.5%)** | Upper bound when the right template & params are run (`pr_004` is a true empty set) |
+| `qwen3:8b` (open-weight, 8B) | **40/40 (100.0%)** | **40/40 (100.0%)** | **39/40 (97.5%)** | Matches the deterministic template ceiling with zero schema or parameter errors |
+| `qwen3:4b` (open-weight, 4B) | **40/40 (100.0%)** | **40/40 (100.0%)** | **39/40 (97.5%)** | Matches the deterministic template ceiling at 4B scale |
+| `gemma3:4b` (open-weight, 4B) | **39/40 (97.5%)** | **37/40 (92.5%)** | **37/40 (92.5%)** | 1 neighbor-tool pick (`gene_drug_landscape` vs `gene_drugs` on `di_006`, answer still valid) + 2 omitted `drug_name` args caught by typed validation |
 
 ### Error Categorization
 
@@ -75,18 +88,25 @@ curl -X POST -F "file=@clinical-trials.sgsnap" http://localhost:8080/api/snapsho
 pip install requests
 python runner.py --dry-run
 
-# 4. Run MCP tools benchmark (Cypher templates)
+# 4. Run deterministic pre-written MCP template benchmark (no LLM)
 python runner.py --url http://localhost:8080
 
-# 5. Run baselines (requires OpenAI API key + NLQ-configured tenant)
+# 5. Run end-to-end LLM MCP tool-selection benchmark (OpenAI, Anthropic, or local Ollama)
+OPENAI_API_KEY=sk-... python agent_runner.py --url http://localhost:8080 --provider openai --model gpt-4o --output results/agent_tool_selection_v1.json
+python agent_runner.py --url http://localhost:8080 --provider ollama --model qwen3:8b --output results/agent_tool_selection_v1.json
+
+# 6. Run text-to-Cypher and standalone baselines (requires OpenAI API key + NLQ-configured tenant)
 # See PLAYBOOK.md for tenant setup with schema-aware NLQ config
 OPENAI_API_KEY=sk-... python baseline_runner.py --url http://localhost:8080 --tenant biomedqa
 ```
 
 ## Evaluation Approaches
 
-### MCP Tools (98% accuracy)
-Pre-authored Cypher templates with parameter substitution. The LLM selects which tool to call and provides arguments. The database executes the template deterministically. Zero schema errors.
+### MCP Tools — Pre-Written Template Ceiling (39/40, 98% accuracy)
+`runner.py` (`--mode template`) executes a pre-written typed Cypher query (template plus bound parameters) for each question with **no LLM selecting tools**. The `39/40` (`97.5%`, rounded to `98%`) score therefore measures **answer coverage when the right typed tool is called** (zero schema errors by construction; the single non-pass, `pr_004`, is a true empty set where Metformin and Warfarin share zero gene targets).
+
+### Agent MCP Tool Selection (`agent_runner.py` / `runner.py --mode agent`)
+An LLM receives the 31-tool MCP catalog across the three biomedical KGs ([`tools/biomedqa_mcp_catalog.json`](tools/biomedqa_mcp_catalog.json)) and must choose the tool and bind typed arguments for each of the 40 questions. `agent_runner.py` scores **tool-selection accuracy**, **argument-binding accuracy**, and **end-to-end answer accuracy** (using `runner.evaluate_result()`). On the live 3-KG store, `qwen3:8b` and `qwen3:4b` achieve `40/40` tool selection, `40/40` argument binding, and `39/40` (`97.5%`) end-to-end answer accuracy; `gemma3:4b` achieves `39/40` tool selection, `37/40` argument binding, and `37/40` (`92.5%`) end-to-end accuracy, with typed parameter validation catching missing arguments before execution ([`results/agent_tool_selection_v1.json`](results/agent_tool_selection_v1.json)).
 
 ### Text-to-Cypher via NLQ (85% accuracy)
 Samyama's built-in NLQ endpoint with per-tenant schema-aware system prompt (full schema with edge directions, property types, few-shot examples). GPT-4o generates Cypher server-side. Fails on cross-KG joins (schema hallucination) and exact-vs-CONTAINS matching.
@@ -162,9 +182,9 @@ These are fundamentally different tasks. GPT-4o standalone answers from **traini
 
 Yes. The Remote Planet demo (single KG, 10 labels) achieved 100% NLQ accuracy with iterative prompt engineering. But the BiomedQA schema is 3x more complex (19 labels, 12 edge types, 3 merged KGs), making text-to-Cypher fundamentally harder. MCP tools eliminate the schema complexity problem entirely.
 
-### Why not test with other LLMs?
+### How do smaller or open-weight LLMs perform when selecting MCP tools?
 
-GPT-4o is the strongest available baseline. If GPT-4o can't beat MCP tools, weaker models won't either. The conclusion holds across model families.
+In `agent_runner.py`, open-weight 4B–8B models (`qwen3:8b`, `qwen3:4b`, `gemma3:4b`) reach `92.5%–97.5%` end-to-end accuracy (`37/40` to `39/40`) over the 31-tool catalog — outperforming GPT-4o writing free-form schema-aware Cypher (`34/40`, `85%`) and standalone GPT-4o (`30/40`, `75%`). Replacing free-form multi-graph Cypher generation with typed tool selection shifts residual errors from silent schema hallucinations to explicit parameter-binding validation.
 
 ## Papers
 
