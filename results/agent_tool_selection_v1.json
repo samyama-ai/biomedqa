@@ -1,0 +1,2995 @@
+{
+  "benchmark": "BiomedQA-40 Agent MCP Tool Selection",
+  "tool_catalog": "biomedqa-3kg-mcp-tools",
+  "tool_catalog_version": "1.0.0",
+  "generated_at": "2026-12-12T07:31:16Z",
+  "runs": [
+    {
+      "model": "qwen3:8b",
+      "provider": "ollama",
+      "date": "2026-12-12",
+      "tool_catalog": "biomedqa-3kg-mcp-tools",
+      "tool_catalog_version": "1.0.0",
+      "summary": {
+        "total": 40,
+        "tool_selection_passed": 40,
+        "tool_selection_accuracy_pct": 100.0,
+        "argument_binding_passed": 40,
+        "argument_binding_accuracy_pct": 100.0,
+        "answer_passed": 39,
+        "end_to_end_answer_accuracy_pct": 97.5,
+        "schema_or_exec_errors": 0,
+        "avg_llm_latency_ms": 7071.9,
+        "avg_db_latency_ms": 50.3
+      },
+      "results": [
+        {
+          "id": "di_001",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "What genes does Acetylsalicylic acid interact with?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 141,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 33413.36,
+          "db_latency_ms": 5.91
+        },
+        {
+          "id": "di_002",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "What genes does Metformin target and what are the interaction types?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 39,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5239.73,
+          "db_latency_ms": 6.45
+        },
+        {
+          "id": "di_003",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "Which drugs target the gene PTGS2?",
+          "selected_tool": "gene_drugs",
+          "selected_arguments": {
+            "gene_name": "PTGS2"
+          },
+          "expected_tool": "gene_drugs",
+          "expected_arguments": {
+            "gene_name": "PTGS2"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'PTGS2'}) RETURN d.name AS drug_name, i.interaction_type AS interaction_type ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5171.52,
+          "db_latency_ms": 2.94
+        },
+        {
+          "id": "di_004",
+          "category": "drug_interactions",
+          "difficulty": "medium",
+          "question": "Do Indomethacin and Acetylsalicylic acid share any gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Indomethacin",
+            "drug2": "Acetylsalicylic acid"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Indomethacin",
+            "drug2": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Indomethacin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Acetylsalicylic acid'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 15,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 8271.58,
+          "db_latency_ms": 15.45
+        },
+        {
+          "id": "di_005",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "How many gene targets does Tamoxifen have?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Tamoxifen'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 65,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5170.48,
+          "db_latency_ms": 7.46
+        },
+        {
+          "id": "di_006",
+          "category": "drug_interactions",
+          "difficulty": "medium",
+          "question": "What drugs target the EGFR gene?",
+          "selected_tool": "gene_drugs",
+          "selected_arguments": {
+            "gene_name": "EGFR"
+          },
+          "expected_tool": "gene_drugs",
+          "expected_arguments": {
+            "gene_name": "EGFR"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'EGFR'}) RETURN d.name AS drug_name, i.interaction_type AS interaction_type ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4899.17,
+          "db_latency_ms": 2.27
+        },
+        {
+          "id": "di_007",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "What are all the interaction types for Warfarin?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Warfarin'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 33,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5227.96,
+          "db_latency_ms": 6.0
+        },
+        {
+          "id": "di_008",
+          "category": "drug_interactions",
+          "difficulty": "medium",
+          "question": "Which genes are targeted by both Metformin and Rosiglitazone?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Rosiglitazone'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 7583.98,
+          "db_latency_ms": 8.53
+        },
+        {
+          "id": "se_001",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "What are the known side effects of Acetylsalicylic acid?",
+          "selected_tool": "drug_side_effects",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_side_effects",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN se.name AS side_effect, se.meddra_id AS meddra_id ORDER BY se.name LIMIT 200",
+          "row_count": 86,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 6245.39,
+          "db_latency_ms": 6.27
+        },
+        {
+          "id": "se_002",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "Which drugs have Nausea as a side effect?",
+          "selected_tool": "side_effect_drugs",
+          "selected_arguments": {
+            "side_effect": "Nausea"
+          },
+          "expected_tool": "side_effect_drugs",
+          "expected_arguments": {
+            "side_effect": "Nausea"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: 'Nausea'}) RETURN d.name AS drug_name ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5521.66,
+          "db_latency_ms": 4.87
+        },
+        {
+          "id": "se_003",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "What are the approved indications for Metformin?",
+          "selected_tool": "drug_indications",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_indications",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'})-[:HAS_INDICATION]->(ind:Indication) RETURN ind.name AS indication ORDER BY ind.name LIMIT 100",
+          "row_count": 17,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5509.67,
+          "db_latency_ms": 5.4
+        },
+        {
+          "id": "se_004",
+          "category": "side_effects",
+          "difficulty": "medium",
+          "question": "Do Acetylsalicylic acid and Metformin share any side effects?",
+          "selected_tool": "polypharmacy_risk",
+          "selected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Metformin"
+          },
+          "expected_tool": "polypharmacy_risk",
+          "expected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: 'Metformin'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT 50",
+          "row_count": 30,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 8704.76,
+          "db_latency_ms": 8.68
+        },
+        {
+          "id": "se_005",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "How many side effects does Warfarin have?",
+          "selected_tool": "drug_side_effects",
+          "selected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "expected_tool": "drug_side_effects",
+          "expected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Warfarin'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN se.name AS side_effect, se.meddra_id AS meddra_id ORDER BY se.name LIMIT 200",
+          "row_count": 90,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5241.28,
+          "db_latency_ms": 6.05
+        },
+        {
+          "id": "se_006",
+          "category": "side_effects",
+          "difficulty": "hard",
+          "question": "What are the indications for drugs that also cause Anaemia as a side effect?",
+          "selected_tool": "side_effect_drug_indications",
+          "selected_arguments": {
+            "side_effect": "Anaemia",
+            "limit": 20
+          },
+          "expected_tool": "side_effect_drug_indications",
+          "expected_arguments": {
+            "side_effect": "Anaemia"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: 'Anaemia'}) MATCH (d)-[:HAS_INDICATION]->(ind:Indication) RETURN d.name AS drug_name, ind.name AS indication ORDER BY d.name LIMIT 20",
+          "row_count": 20,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 7577.18,
+          "db_latency_ms": 8.73
+        },
+        {
+          "id": "pw_001",
+          "category": "pathway_membership",
+          "difficulty": "easy",
+          "question": "What pathways does the TP53 protein (UniProt P04637) participate in?",
+          "selected_tool": "protein_pathways",
+          "selected_arguments": {
+            "uniprot_id": "P04637"
+          },
+          "expected_tool": "protein_pathways",
+          "expected_arguments": {
+            "uniprot_id": "P04637"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p:Protein {uniprot_id: 'P04637'})-[:PARTICIPATES_IN]->(pw:Pathway) RETURN pw.name AS pathway ORDER BY pw.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 6738.43,
+          "db_latency_ms": 10.5
+        },
+        {
+          "id": "pw_002",
+          "category": "pathway_membership",
+          "difficulty": "easy",
+          "question": "Which proteins participate in the Apoptosis pathway?",
+          "selected_tool": "pathway_members",
+          "selected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "expected_tool": "pathway_members",
+          "expected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway {name: 'Apoptosis'}) RETURN p.uniprot_id AS uniprot_id, p.name AS protein_name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5432.48,
+          "db_latency_ms": 2.03
+        },
+        {
+          "id": "pw_003",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "What are the protein-protein interaction partners of TP53 (UniProt Q9UQ61)?",
+          "selected_tool": "interaction_partners",
+          "selected_arguments": {
+            "uniprot_id": "Q9UQ61"
+          },
+          "expected_tool": "interaction_partners",
+          "expected_arguments": {
+            "uniprot_id": "Q9UQ61"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p1:Protein {uniprot_id: 'Q9UQ61'})-[i:INTERACTS_WITH]-(p2:Protein) RETURN p2.uniprot_id AS partner_uniprot_id ORDER BY p2.uniprot_id LIMIT 20",
+          "row_count": 20,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 6668.34,
+          "db_latency_ms": 11.26
+        },
+        {
+          "id": "pw_004",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "Do TP53 (P04637) and BRCA1 (P38398) share any pathways?",
+          "selected_tool": "shared_pathways",
+          "selected_arguments": {
+            "uniprot1": "P04637",
+            "uniprot2": "P38398"
+          },
+          "expected_tool": "shared_pathways",
+          "expected_arguments": {
+            "uniprot1": "P04637",
+            "uniprot2": "P38398"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (a:Protein {uniprot_id: 'P04637'})-[:PARTICIPATES_IN]->(pw:Pathway)<-[:PARTICIPATES_IN]-(b:Protein {uniprot_id: 'P38398'}) RETURN pw.name AS pathway ORDER BY pw.name LIMIT 20",
+          "row_count": 20,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 9984.68,
+          "db_latency_ms": 11.27
+        },
+        {
+          "id": "pw_005",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "What pathways are connected to the Cell Cycle pathway through shared proteins?",
+          "selected_tool": "pathway_crosstalk",
+          "selected_arguments": {
+            "pathway_name": "Cell Cycle",
+            "limit": 10
+          },
+          "expected_tool": "pathway_crosstalk",
+          "expected_arguments": {
+            "pathway_name": "Cell Cycle"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (pw1:Pathway {name: 'Cell Cycle'})<-[:PARTICIPATES_IN]-(p:Protein)-[:PARTICIPATES_IN]->(pw2:Pathway) WHERE pw2.name <> pw1.name RETURN pw2.name AS connected_pathway, count(p) AS shared_proteins ORDER BY shared_proteins DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 7295.68,
+          "db_latency_ms": 24.84
+        },
+        {
+          "id": "pw_006",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "What GO terms are associated with proteins in the Apoptosis pathway?",
+          "selected_tool": "go_enrichment",
+          "selected_arguments": {
+            "pathway_name": "Apoptosis",
+            "limit": 10
+          },
+          "expected_tool": "go_enrichment",
+          "expected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway {name: 'Apoptosis'}) MATCH (p)-[:ANNOTATED_WITH]->(go:GOTerm) RETURN go.name AS go_term, count(p) AS protein_count ORDER BY protein_count DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 7222.07,
+          "db_latency_ms": 5.79
+        },
+        {
+          "id": "xkg_001",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What clinical trials test Metformin?",
+          "selected_tool": "drug_clinical_trials",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_clinical_trials",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'}) MATCH (i:Intervention)<-[:TESTS]-(ct:ClinicalTrial) WHERE i.name = d.name RETURN ct.nct_id AS nct_id, ct.phase AS phase LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5491.4,
+          "db_latency_ms": 67.8
+        },
+        {
+          "id": "xkg_002",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What biological pathways do Metformin's gene targets participate in?",
+          "selected_tool": "drug_target_pathways",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_target_pathways",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5467.75,
+          "db_latency_ms": 72.98
+        },
+        {
+          "id": "xkg_003",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What pathways are affected by Warfarin through its gene targets?",
+          "selected_tool": "drug_target_pathways",
+          "selected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "expected_tool": "drug_target_pathways",
+          "expected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Warfarin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5493.32,
+          "db_latency_ms": 94.19
+        },
+        {
+          "id": "xkg_004",
+          "category": "cross_kg_federation",
+          "difficulty": "medium",
+          "question": "How many clinical trials study Breast Cancer?",
+          "selected_tool": "condition_trial_counts",
+          "selected_arguments": {
+            "condition": "Breast Cancer"
+          },
+          "expected_tool": "condition_trial_counts",
+          "expected_arguments": {
+            "condition": "Breast Cancer"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (ct:ClinicalTrial)-[:STUDIES]->(c:Condition) WHERE toLower(c.name) CONTAINS toLower('Breast Cancer') RETURN c.name AS condition, count(ct) AS trials ORDER BY trials DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 4954.69,
+          "db_latency_ms": 67.35
+        },
+        {
+          "id": "xkg_005",
+          "category": "cross_kg_federation",
+          "difficulty": "medium",
+          "question": "What adverse events were reported in trial NCT00835861?",
+          "selected_tool": "trial_adverse_events",
+          "selected_arguments": {
+            "nct_id": "NCT00835861"
+          },
+          "expected_tool": "trial_adverse_events",
+          "expected_arguments": {
+            "nct_id": "NCT00835861"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (ct:ClinicalTrial {nct_id: 'NCT00835861'})-[:REPORTED]->(ae:AdverseEvent) RETURN ae.term AS adverse_event LIMIT 20",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 7397.36,
+          "db_latency_ms": 1033.44
+        },
+        {
+          "id": "xkg_006",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "For drugs indicated for diabetes, what pathways do their gene targets participate in?",
+          "selected_tool": "indication_target_pathways",
+          "selected_arguments": {
+            "indication": "Diabetes"
+          },
+          "expected_tool": "indication_target_pathways",
+          "expected_arguments": {
+            "indication": "Diabetes"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_INDICATION]->(ind:Indication) WHERE toLower(ind.name) CONTAINS toLower('Diabetes') MATCH (d)-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5736.04,
+          "db_latency_ms": 77.29
+        },
+        {
+          "id": "xkg_007",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What conditions are studied in clinical trials that test Warfarin?",
+          "selected_tool": "intervention_trial_conditions",
+          "selected_arguments": {
+            "intervention": "Warfarin"
+          },
+          "expected_tool": "intervention_trial_conditions",
+          "expected_arguments": {
+            "intervention": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (i:Intervention)<-[:TESTS]-(ct:ClinicalTrial) WHERE toLower(i.name) CONTAINS toLower('Warfarin') MATCH (ct)-[:STUDIES]->(c:Condition) RETURN c.name AS condition, count(ct) AS trials ORDER BY trials DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5531.03,
+          "db_latency_ms": 207.05
+        },
+        {
+          "id": "xkg_008",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "For Acetylsalicylic acid, what pathways do its gene targets participate in?",
+          "selected_tool": "drug_target_pathways",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_target_pathways",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 6530.42,
+          "db_latency_ms": 158.49
+        },
+        {
+          "id": "pr_001",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "What shared side effects do Acetylsalicylic acid and Warfarin have?",
+          "selected_tool": "polypharmacy_risk",
+          "selected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "expected_tool": "polypharmacy_risk",
+          "expected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: 'Warfarin'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT 50",
+          "row_count": 24,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 8729.68,
+          "db_latency_ms": 9.49
+        },
+        {
+          "id": "pr_002",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "Do Metformin and Rosiglitazone share gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Rosiglitazone'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 7509.8,
+          "db_latency_ms": 6.73
+        },
+        {
+          "id": "pr_003",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "What is the polypharmacy risk between Ibuprofen and Naproxen \u2014 shared gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Ibuprofen",
+            "drug2": "Naproxen"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Ibuprofen",
+            "drug2": "Naproxen"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Ibuprofen'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Naproxen'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 9,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 7791.81,
+          "db_latency_ms": 6.9
+        },
+        {
+          "id": "pr_004",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "Do Metformin and Warfarin share any gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Warfarin"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": false,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Warfarin'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 0,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 7040.92,
+          "db_latency_ms": 6.54
+        },
+        {
+          "id": "dc_001",
+          "category": "drug_classification",
+          "difficulty": "easy",
+          "question": "What indications does Acetylsalicylic acid have?",
+          "selected_tool": "drug_indications",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_indications",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[:HAS_INDICATION]->(ind:Indication) RETURN ind.name AS indication ORDER BY ind.name LIMIT 100",
+          "row_count": 44,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 6403.46,
+          "db_latency_ms": 4.0
+        },
+        {
+          "id": "dc_002",
+          "category": "drug_classification",
+          "difficulty": "medium",
+          "question": "How many drugs have indications related to Diabetes?",
+          "selected_tool": "indication_drug_count",
+          "selected_arguments": {
+            "indication": "Diabetes"
+          },
+          "expected_tool": "indication_drug_count",
+          "expected_arguments": {
+            "indication": "Diabetes"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_INDICATION]->(ind:Indication) WHERE toLower(ind.name) CONTAINS toLower('Diabetes') RETURN count(DISTINCT d) AS drug_count",
+          "row_count": 1,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5381.48,
+          "db_latency_ms": 3.04
+        },
+        {
+          "id": "dc_003",
+          "category": "drug_classification",
+          "difficulty": "easy",
+          "question": "What is the DrugBank ID and CAS number for Tamoxifen?",
+          "selected_tool": "drug_identifiers",
+          "selected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "expected_tool": "drug_identifiers",
+          "expected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Tamoxifen'}) RETURN d.drugbank_id AS drugbank_id, d.cas_number AS cas_number",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5380.63,
+          "db_latency_ms": 5.42
+        },
+        {
+          "id": "dc_004",
+          "category": "drug_classification",
+          "difficulty": "medium",
+          "question": "What is the full drug landscape for the CYP2D6 gene \u2014 all drugs and interaction types?",
+          "selected_tool": "gene_drug_landscape",
+          "selected_arguments": {
+            "gene_name": "CYP2D6"
+          },
+          "expected_tool": "gene_drug_landscape",
+          "expected_arguments": {
+            "gene_name": "CYP2D6"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'CYP2D6'}) RETURN d.name AS drug_name, d.drugbank_id AS drugbank_id, i.interaction_type AS interaction_type ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 6638.56,
+          "db_latency_ms": 2.88
+        },
+        {
+          "id": "ae_001",
+          "category": "adverse_events",
+          "difficulty": "medium",
+          "question": "Which drugs have the most side effects in the database?",
+          "selected_tool": "top_drugs_by_side_effects",
+          "selected_arguments": {},
+          "expected_tool": "top_drugs_by_side_effects",
+          "expected_arguments": {},
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN d.name AS drug_name, count(se) AS se_count ORDER BY se_count DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4396.04,
+          "db_latency_ms": 10.48
+        },
+        {
+          "id": "ae_002",
+          "category": "adverse_events",
+          "difficulty": "medium",
+          "question": "Compare the side effect profiles of Acetylsalicylic acid and Warfarin \u2014 what effects are shared?",
+          "selected_tool": "polypharmacy_risk",
+          "selected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "expected_tool": "polypharmacy_risk",
+          "expected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: 'Warfarin'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT 50",
+          "row_count": 24,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 9026.81,
+          "db_latency_ms": 9.33
+        },
+        {
+          "id": "ae_003",
+          "category": "adverse_events",
+          "difficulty": "easy",
+          "question": "Which drugs have Dizziness as a side effect?",
+          "selected_tool": "side_effect_drugs",
+          "selected_arguments": {
+            "side_effect": "Dizziness"
+          },
+          "expected_tool": "side_effect_drugs",
+          "expected_arguments": {
+            "side_effect": "Dizziness"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: 'Dizziness'}) RETURN d.name AS drug_name ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5260.63,
+          "db_latency_ms": 3.36
+        },
+        {
+          "id": "ae_004",
+          "category": "adverse_events",
+          "difficulty": "hard",
+          "question": "For drugs targeting PTGS1, what are their most common side effects?",
+          "selected_tool": "gene_target_side_effects",
+          "selected_arguments": {
+            "gene_name": "PTGS1"
+          },
+          "expected_tool": "gene_target_side_effects",
+          "expected_arguments": {
+            "gene_name": "PTGS1"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'PTGS1'}) MATCH (d)-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN se.name AS side_effect, count(d) AS drug_count ORDER BY drug_count DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5596.72,
+          "db_latency_ms": 4.23
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b",
+      "provider": "ollama",
+      "date": "2026-12-12",
+      "tool_catalog": "biomedqa-3kg-mcp-tools",
+      "tool_catalog_version": "1.0.0",
+      "summary": {
+        "total": 40,
+        "tool_selection_passed": 40,
+        "tool_selection_accuracy_pct": 100.0,
+        "argument_binding_passed": 40,
+        "argument_binding_accuracy_pct": 100.0,
+        "answer_passed": 39,
+        "end_to_end_answer_accuracy_pct": 97.5,
+        "schema_or_exec_errors": 0,
+        "avg_llm_latency_ms": 4767.9,
+        "avg_db_latency_ms": 48.4
+      },
+      "results": [
+        {
+          "id": "di_001",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "What genes does Acetylsalicylic acid interact with?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 141,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 23770.86,
+          "db_latency_ms": 7.47
+        },
+        {
+          "id": "di_002",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "What genes does Metformin target and what are the interaction types?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 39,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3713.37,
+          "db_latency_ms": 5.16
+        },
+        {
+          "id": "di_003",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "Which drugs target the gene PTGS2?",
+          "selected_tool": "gene_drugs",
+          "selected_arguments": {
+            "gene_name": "PTGS2"
+          },
+          "expected_tool": "gene_drugs",
+          "expected_arguments": {
+            "gene_name": "PTGS2"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'PTGS2'}) RETURN d.name AS drug_name, i.interaction_type AS interaction_type ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3633.06,
+          "db_latency_ms": 2.35
+        },
+        {
+          "id": "di_004",
+          "category": "drug_interactions",
+          "difficulty": "medium",
+          "question": "Do Indomethacin and Acetylsalicylic acid share any gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Indomethacin",
+            "drug2": "Acetylsalicylic acid"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Indomethacin",
+            "drug2": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Indomethacin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Acetylsalicylic acid'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 15,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5441.06,
+          "db_latency_ms": 10.44
+        },
+        {
+          "id": "di_005",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "How many gene targets does Tamoxifen have?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Tamoxifen'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 65,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3697.18,
+          "db_latency_ms": 5.1
+        },
+        {
+          "id": "di_006",
+          "category": "drug_interactions",
+          "difficulty": "medium",
+          "question": "What drugs target the EGFR gene?",
+          "selected_tool": "gene_drugs",
+          "selected_arguments": {
+            "gene_name": "EGFR"
+          },
+          "expected_tool": "gene_drugs",
+          "expected_arguments": {
+            "gene_name": "EGFR"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'EGFR'}) RETURN d.name AS drug_name, i.interaction_type AS interaction_type ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3576.01,
+          "db_latency_ms": 2.99
+        },
+        {
+          "id": "di_007",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "What are all the interaction types for Warfarin?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Warfarin'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 33,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3706.3,
+          "db_latency_ms": 4.31
+        },
+        {
+          "id": "di_008",
+          "category": "drug_interactions",
+          "difficulty": "medium",
+          "question": "Which genes are targeted by both Metformin and Rosiglitazone?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Rosiglitazone'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5022.49,
+          "db_latency_ms": 12.38
+        },
+        {
+          "id": "se_001",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "What are the known side effects of Acetylsalicylic acid?",
+          "selected_tool": "drug_side_effects",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_side_effects",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN se.name AS side_effect, se.meddra_id AS meddra_id ORDER BY se.name LIMIT 200",
+          "row_count": 86,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 4219.69,
+          "db_latency_ms": 9.95
+        },
+        {
+          "id": "se_002",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "Which drugs have Nausea as a side effect?",
+          "selected_tool": "side_effect_drugs",
+          "selected_arguments": {
+            "side_effect": "Nausea"
+          },
+          "expected_tool": "side_effect_drugs",
+          "expected_arguments": {
+            "side_effect": "Nausea"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: 'Nausea'}) RETURN d.name AS drug_name ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3829.87,
+          "db_latency_ms": 3.39
+        },
+        {
+          "id": "se_003",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "What are the approved indications for Metformin?",
+          "selected_tool": "drug_indications",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_indications",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'})-[:HAS_INDICATION]->(ind:Indication) RETURN ind.name AS indication ORDER BY ind.name LIMIT 100",
+          "row_count": 17,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3765.65,
+          "db_latency_ms": 4.14
+        },
+        {
+          "id": "se_004",
+          "category": "side_effects",
+          "difficulty": "medium",
+          "question": "Do Acetylsalicylic acid and Metformin share any side effects?",
+          "selected_tool": "polypharmacy_risk",
+          "selected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Metformin"
+          },
+          "expected_tool": "polypharmacy_risk",
+          "expected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: 'Metformin'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT 50",
+          "row_count": 30,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5638.46,
+          "db_latency_ms": 8.96
+        },
+        {
+          "id": "se_005",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "How many side effects does Warfarin have?",
+          "selected_tool": "drug_side_effects",
+          "selected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "expected_tool": "drug_side_effects",
+          "expected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Warfarin'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN se.name AS side_effect, se.meddra_id AS meddra_id ORDER BY se.name LIMIT 200",
+          "row_count": 90,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3806.12,
+          "db_latency_ms": 7.8
+        },
+        {
+          "id": "se_006",
+          "category": "side_effects",
+          "difficulty": "hard",
+          "question": "What are the indications for drugs that also cause Anaemia as a side effect?",
+          "selected_tool": "side_effect_drug_indications",
+          "selected_arguments": {
+            "side_effect": "Anaemia"
+          },
+          "expected_tool": "side_effect_drug_indications",
+          "expected_arguments": {
+            "side_effect": "Anaemia"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: 'Anaemia'}) MATCH (d)-[:HAS_INDICATION]->(ind:Indication) RETURN d.name AS drug_name, ind.name AS indication ORDER BY d.name LIMIT 25",
+          "row_count": 25,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4207.16,
+          "db_latency_ms": 5.56
+        },
+        {
+          "id": "pw_001",
+          "category": "pathway_membership",
+          "difficulty": "easy",
+          "question": "What pathways does the TP53 protein (UniProt P04637) participate in?",
+          "selected_tool": "protein_pathways",
+          "selected_arguments": {
+            "uniprot_id": "P04637"
+          },
+          "expected_tool": "protein_pathways",
+          "expected_arguments": {
+            "uniprot_id": "P04637"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p:Protein {uniprot_id: 'P04637'})-[:PARTICIPATES_IN]->(pw:Pathway) RETURN pw.name AS pathway ORDER BY pw.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 4444.34,
+          "db_latency_ms": 7.59
+        },
+        {
+          "id": "pw_002",
+          "category": "pathway_membership",
+          "difficulty": "easy",
+          "question": "Which proteins participate in the Apoptosis pathway?",
+          "selected_tool": "pathway_members",
+          "selected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "expected_tool": "pathway_members",
+          "expected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway {name: 'Apoptosis'}) RETURN p.uniprot_id AS uniprot_id, p.name AS protein_name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3813.78,
+          "db_latency_ms": 1.66
+        },
+        {
+          "id": "pw_003",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "What are the protein-protein interaction partners of TP53 (UniProt Q9UQ61)?",
+          "selected_tool": "interaction_partners",
+          "selected_arguments": {
+            "uniprot_id": "Q9UQ61"
+          },
+          "expected_tool": "interaction_partners",
+          "expected_arguments": {
+            "uniprot_id": "Q9UQ61"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p1:Protein {uniprot_id: 'Q9UQ61'})-[i:INTERACTS_WITH]-(p2:Protein) RETURN p2.uniprot_id AS partner_uniprot_id ORDER BY p2.uniprot_id LIMIT 20",
+          "row_count": 20,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4507.66,
+          "db_latency_ms": 10.15
+        },
+        {
+          "id": "pw_004",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "Do TP53 (P04637) and BRCA1 (P38398) share any pathways?",
+          "selected_tool": "shared_pathways",
+          "selected_arguments": {
+            "uniprot1": "P04637",
+            "uniprot2": "P38398"
+          },
+          "expected_tool": "shared_pathways",
+          "expected_arguments": {
+            "uniprot1": "P04637",
+            "uniprot2": "P38398"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (a:Protein {uniprot_id: 'P04637'})-[:PARTICIPATES_IN]->(pw:Pathway)<-[:PARTICIPATES_IN]-(b:Protein {uniprot_id: 'P38398'}) RETURN pw.name AS pathway ORDER BY pw.name LIMIT 20",
+          "row_count": 20,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 6327.2,
+          "db_latency_ms": 11.14
+        },
+        {
+          "id": "pw_005",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "What pathways are connected to the Cell Cycle pathway through shared proteins?",
+          "selected_tool": "pathway_crosstalk",
+          "selected_arguments": {
+            "pathway_name": "Cell Cycle"
+          },
+          "expected_tool": "pathway_crosstalk",
+          "expected_arguments": {
+            "pathway_name": "Cell Cycle"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (pw1:Pathway {name: 'Cell Cycle'})<-[:PARTICIPATES_IN]-(p:Protein)-[:PARTICIPATES_IN]->(pw2:Pathway) WHERE pw2.name <> pw1.name RETURN pw2.name AS connected_pathway, count(p) AS shared_proteins ORDER BY shared_proteins DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3937.04,
+          "db_latency_ms": 17.78
+        },
+        {
+          "id": "pw_006",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "What GO terms are associated with proteins in the Apoptosis pathway?",
+          "selected_tool": "go_enrichment",
+          "selected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "expected_tool": "go_enrichment",
+          "expected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway {name: 'Apoptosis'}) MATCH (p)-[:ANNOTATED_WITH]->(go:GOTerm) RETURN go.name AS go_term, count(p) AS protein_count ORDER BY protein_count DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3993.3,
+          "db_latency_ms": 4.8
+        },
+        {
+          "id": "xkg_001",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What clinical trials test Metformin?",
+          "selected_tool": "drug_clinical_trials",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_clinical_trials",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'}) MATCH (i:Intervention)<-[:TESTS]-(ct:ClinicalTrial) WHERE i.name = d.name RETURN ct.nct_id AS nct_id, ct.phase AS phase LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3844.89,
+          "db_latency_ms": 64.74
+        },
+        {
+          "id": "xkg_002",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What biological pathways do Metformin's gene targets participate in?",
+          "selected_tool": "drug_target_pathways",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_target_pathways",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3872.13,
+          "db_latency_ms": 74.08
+        },
+        {
+          "id": "xkg_003",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What pathways are affected by Warfarin through its gene targets?",
+          "selected_tool": "drug_target_pathways",
+          "selected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "expected_tool": "drug_target_pathways",
+          "expected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Warfarin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3824.13,
+          "db_latency_ms": 89.42
+        },
+        {
+          "id": "xkg_004",
+          "category": "cross_kg_federation",
+          "difficulty": "medium",
+          "question": "How many clinical trials study Breast Cancer?",
+          "selected_tool": "condition_trial_counts",
+          "selected_arguments": {
+            "condition": "Breast Cancer"
+          },
+          "expected_tool": "condition_trial_counts",
+          "expected_arguments": {
+            "condition": "Breast Cancer"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (ct:ClinicalTrial)-[:STUDIES]->(c:Condition) WHERE toLower(c.name) CONTAINS toLower('Breast Cancer') RETURN c.name AS condition, count(ct) AS trials ORDER BY trials DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3674.14,
+          "db_latency_ms": 59.43
+        },
+        {
+          "id": "xkg_005",
+          "category": "cross_kg_federation",
+          "difficulty": "medium",
+          "question": "What adverse events were reported in trial NCT00835861?",
+          "selected_tool": "trial_adverse_events",
+          "selected_arguments": {
+            "nct_id": "NCT00835861"
+          },
+          "expected_tool": "trial_adverse_events",
+          "expected_arguments": {
+            "nct_id": "NCT00835861"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (ct:ClinicalTrial {nct_id: 'NCT00835861'})-[:REPORTED]->(ae:AdverseEvent) RETURN ae.term AS adverse_event LIMIT 20",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4862.88,
+          "db_latency_ms": 996.26
+        },
+        {
+          "id": "xkg_006",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "For drugs indicated for diabetes, what pathways do their gene targets participate in?",
+          "selected_tool": "indication_target_pathways",
+          "selected_arguments": {
+            "indication": "Diabetes"
+          },
+          "expected_tool": "indication_target_pathways",
+          "expected_arguments": {
+            "indication": "Diabetes"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_INDICATION]->(ind:Indication) WHERE toLower(ind.name) CONTAINS toLower('Diabetes') MATCH (d)-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4051.3,
+          "db_latency_ms": 75.98
+        },
+        {
+          "id": "xkg_007",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What conditions are studied in clinical trials that test Warfarin?",
+          "selected_tool": "intervention_trial_conditions",
+          "selected_arguments": {
+            "intervention": "Warfarin"
+          },
+          "expected_tool": "intervention_trial_conditions",
+          "expected_arguments": {
+            "intervention": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (i:Intervention)<-[:TESTS]-(ct:ClinicalTrial) WHERE toLower(i.name) CONTAINS toLower('Warfarin') MATCH (ct)-[:STUDIES]->(c:Condition) RETURN c.name AS condition, count(ct) AS trials ORDER BY trials DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3972.41,
+          "db_latency_ms": 210.62
+        },
+        {
+          "id": "xkg_008",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "For Acetylsalicylic acid, what pathways do its gene targets participate in?",
+          "selected_tool": "drug_target_pathways",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_target_pathways",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4440.72,
+          "db_latency_ms": 156.49
+        },
+        {
+          "id": "pr_001",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "What shared side effects do Acetylsalicylic acid and Warfarin have?",
+          "selected_tool": "polypharmacy_risk",
+          "selected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "expected_tool": "polypharmacy_risk",
+          "expected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: 'Warfarin'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT 50",
+          "row_count": 24,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5620.31,
+          "db_latency_ms": 8.84
+        },
+        {
+          "id": "pr_002",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "Do Metformin and Rosiglitazone share gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Rosiglitazone'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5032.13,
+          "db_latency_ms": 6.34
+        },
+        {
+          "id": "pr_003",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "What is the polypharmacy risk between Ibuprofen and Naproxen \u2014 shared gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Ibuprofen",
+            "drug2": "Naproxen"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Ibuprofen",
+            "drug2": "Naproxen"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Ibuprofen'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Naproxen'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 9,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5253.37,
+          "db_latency_ms": 8.62
+        },
+        {
+          "id": "pr_004",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "Do Metformin and Warfarin share any gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Warfarin"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": false,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Warfarin'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 0,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4719.15,
+          "db_latency_ms": 7.3
+        },
+        {
+          "id": "dc_001",
+          "category": "drug_classification",
+          "difficulty": "easy",
+          "question": "What indications does Acetylsalicylic acid have?",
+          "selected_tool": "drug_indications",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_indications",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[:HAS_INDICATION]->(ind:Indication) RETURN ind.name AS indication ORDER BY ind.name LIMIT 100",
+          "row_count": 44,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4331.8,
+          "db_latency_ms": 4.37
+        },
+        {
+          "id": "dc_002",
+          "category": "drug_classification",
+          "difficulty": "medium",
+          "question": "How many drugs have indications related to Diabetes?",
+          "selected_tool": "indication_drug_count",
+          "selected_arguments": {
+            "indication": "Diabetes"
+          },
+          "expected_tool": "indication_drug_count",
+          "expected_arguments": {
+            "indication": "Diabetes"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_INDICATION]->(ind:Indication) WHERE toLower(ind.name) CONTAINS toLower('Diabetes') RETURN count(DISTINCT d) AS drug_count",
+          "row_count": 1,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3773.79,
+          "db_latency_ms": 2.92
+        },
+        {
+          "id": "dc_003",
+          "category": "drug_classification",
+          "difficulty": "easy",
+          "question": "What is the DrugBank ID and CAS number for Tamoxifen?",
+          "selected_tool": "drug_identifiers",
+          "selected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "expected_tool": "drug_identifiers",
+          "expected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Tamoxifen'}) RETURN d.drugbank_id AS drugbank_id, d.cas_number AS cas_number",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3756.66,
+          "db_latency_ms": 5.71
+        },
+        {
+          "id": "dc_004",
+          "category": "drug_classification",
+          "difficulty": "medium",
+          "question": "What is the full drug landscape for the CYP2D6 gene \u2014 all drugs and interaction types?",
+          "selected_tool": "gene_drug_landscape",
+          "selected_arguments": {
+            "gene_name": "CYP2D6"
+          },
+          "expected_tool": "gene_drug_landscape",
+          "expected_arguments": {
+            "gene_name": "CYP2D6"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'CYP2D6'}) RETURN d.name AS drug_name, d.drugbank_id AS drugbank_id, i.interaction_type AS interaction_type ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4352.85,
+          "db_latency_ms": 2.59
+        },
+        {
+          "id": "ae_001",
+          "category": "adverse_events",
+          "difficulty": "medium",
+          "question": "Which drugs have the most side effects in the database?",
+          "selected_tool": "top_drugs_by_side_effects",
+          "selected_arguments": {},
+          "expected_tool": "top_drugs_by_side_effects",
+          "expected_arguments": {},
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN d.name AS drug_name, count(se) AS se_count ORDER BY se_count DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 2691.18,
+          "db_latency_ms": 2.02
+        },
+        {
+          "id": "ae_002",
+          "category": "adverse_events",
+          "difficulty": "medium",
+          "question": "Compare the side effect profiles of Acetylsalicylic acid and Warfarin \u2014 what effects are shared?",
+          "selected_tool": "polypharmacy_risk",
+          "selected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "expected_tool": "polypharmacy_risk",
+          "expected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: 'Warfarin'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT 50",
+          "row_count": 24,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 5914.15,
+          "db_latency_ms": 9.91
+        },
+        {
+          "id": "ae_003",
+          "category": "adverse_events",
+          "difficulty": "easy",
+          "question": "Which drugs have Dizziness as a side effect?",
+          "selected_tool": "side_effect_drugs",
+          "selected_arguments": {
+            "side_effect": "Dizziness"
+          },
+          "expected_tool": "side_effect_drugs",
+          "expected_arguments": {
+            "side_effect": "Dizziness"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: 'Dizziness'}) RETURN d.name AS drug_name ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3742.62,
+          "db_latency_ms": 4.28
+        },
+        {
+          "id": "ae_004",
+          "category": "adverse_events",
+          "difficulty": "hard",
+          "question": "For drugs targeting PTGS1, what are their most common side effects?",
+          "selected_tool": "gene_target_side_effects",
+          "selected_arguments": {
+            "gene_name": "PTGS1"
+          },
+          "expected_tool": "gene_target_side_effects",
+          "expected_arguments": {
+            "gene_name": "PTGS1"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'PTGS1'}) MATCH (d)-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN se.name AS side_effect, count(d) AS drug_count ORDER BY drug_count DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3936.18,
+          "db_latency_ms": 4.67
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "provider": "ollama",
+      "date": "2026-12-12",
+      "tool_catalog": "biomedqa-3kg-mcp-tools",
+      "tool_catalog_version": "1.0.0",
+      "summary": {
+        "total": 40,
+        "tool_selection_passed": 39,
+        "tool_selection_accuracy_pct": 97.5,
+        "argument_binding_passed": 37,
+        "argument_binding_accuracy_pct": 92.5,
+        "answer_passed": 37,
+        "end_to_end_answer_accuracy_pct": 92.5,
+        "schema_or_exec_errors": 2,
+        "avg_llm_latency_ms": 3853.5,
+        "avg_db_latency_ms": 49.2
+      },
+      "results": [
+        {
+          "id": "di_001",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "What genes does Acetylsalicylic acid interact with?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 141,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 24217.03,
+          "db_latency_ms": 5.83
+        },
+        {
+          "id": "di_002",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "What genes does Metformin target and what are the interaction types?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 39,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 2798.16,
+          "db_latency_ms": 7.67
+        },
+        {
+          "id": "di_003",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "Which drugs target the gene PTGS2?",
+          "selected_tool": "gene_drugs",
+          "selected_arguments": {
+            "gene_name": "PTGS2"
+          },
+          "expected_tool": "gene_drugs",
+          "expected_arguments": {
+            "gene_name": "PTGS2"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'PTGS2'}) RETURN d.name AS drug_name, i.interaction_type AS interaction_type ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 2971.15,
+          "db_latency_ms": 3.2
+        },
+        {
+          "id": "di_004",
+          "category": "drug_interactions",
+          "difficulty": "medium",
+          "question": "Do Indomethacin and Acetylsalicylic acid share any gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Indomethacin",
+            "drug2": "Acetylsalicylic acid"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Indomethacin",
+            "drug2": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Indomethacin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Acetylsalicylic acid'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 15,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3914.25,
+          "db_latency_ms": 12.27
+        },
+        {
+          "id": "di_005",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "How many gene targets does Tamoxifen have?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Tamoxifen'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 65,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 2825.35,
+          "db_latency_ms": 6.4
+        },
+        {
+          "id": "di_006",
+          "category": "drug_interactions",
+          "difficulty": "medium",
+          "question": "What drugs target the EGFR gene?",
+          "selected_tool": "gene_drug_landscape",
+          "selected_arguments": {
+            "gene_name": "EGFR"
+          },
+          "expected_tool": "gene_drugs",
+          "expected_arguments": {
+            "gene_name": "EGFR"
+          },
+          "tool_selection_passed": false,
+          "argument_binding_passed": false,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'EGFR'}) RETURN d.name AS drug_name, d.drugbank_id AS drugbank_id, i.interaction_type AS interaction_type ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3009.7,
+          "db_latency_ms": 3.12
+        },
+        {
+          "id": "di_007",
+          "category": "drug_interactions",
+          "difficulty": "easy",
+          "question": "What are all the interaction types for Warfarin?",
+          "selected_tool": "drug_interactions",
+          "selected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "expected_tool": "drug_interactions",
+          "expected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Warfarin'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT 200",
+          "row_count": 33,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 2817.7,
+          "db_latency_ms": 4.82
+        },
+        {
+          "id": "di_008",
+          "category": "drug_interactions",
+          "difficulty": "medium",
+          "question": "Which genes are targeted by both Metformin and Rosiglitazone?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Rosiglitazone'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3799.48,
+          "db_latency_ms": 6.85
+        },
+        {
+          "id": "se_001",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "What are the known side effects of Acetylsalicylic acid?",
+          "selected_tool": "drug_side_effects",
+          "selected_arguments": {},
+          "expected_tool": "drug_side_effects",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": false,
+          "answer_passed": false,
+          "rendered_cypher": "",
+          "row_count": 0,
+          "execution_error": "Missing required parameter 'drug_name' for tool 'drug_side_effects'",
+          "reason": "containment check",
+          "missing": [
+            "Anaemia",
+            "Asthma"
+          ],
+          "llm_latency_ms": 2467.72,
+          "db_latency_ms": 0.0
+        },
+        {
+          "id": "se_002",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "Which drugs have Nausea as a side effect?",
+          "selected_tool": "side_effect_drugs",
+          "selected_arguments": {
+            "side_effect": "Nausea"
+          },
+          "expected_tool": "side_effect_drugs",
+          "expected_arguments": {
+            "side_effect": "Nausea"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: 'Nausea'}) RETURN d.name AS drug_name ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3040.56,
+          "db_latency_ms": 3.75
+        },
+        {
+          "id": "se_003",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "What are the approved indications for Metformin?",
+          "selected_tool": "drug_indications",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_indications",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'})-[:HAS_INDICATION]->(ind:Indication) RETURN ind.name AS indication ORDER BY ind.name LIMIT 100",
+          "row_count": 17,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 2818.6,
+          "db_latency_ms": 5.89
+        },
+        {
+          "id": "se_004",
+          "category": "side_effects",
+          "difficulty": "medium",
+          "question": "Do Acetylsalicylic acid and Metformin share any side effects?",
+          "selected_tool": "polypharmacy_risk",
+          "selected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Metformin"
+          },
+          "expected_tool": "polypharmacy_risk",
+          "expected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: 'Metformin'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT 50",
+          "row_count": 30,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 4035.78,
+          "db_latency_ms": 8.75
+        },
+        {
+          "id": "se_005",
+          "category": "side_effects",
+          "difficulty": "easy",
+          "question": "How many side effects does Warfarin have?",
+          "selected_tool": "drug_side_effects",
+          "selected_arguments": {},
+          "expected_tool": "drug_side_effects",
+          "expected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": false,
+          "answer_passed": false,
+          "rendered_cypher": "",
+          "row_count": 0,
+          "execution_error": "Missing required parameter 'drug_name' for tool 'drug_side_effects'",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 2287.62,
+          "db_latency_ms": 0.0
+        },
+        {
+          "id": "se_006",
+          "category": "side_effects",
+          "difficulty": "hard",
+          "question": "What are the indications for drugs that also cause Anaemia as a side effect?",
+          "selected_tool": "side_effect_drug_indications",
+          "selected_arguments": {
+            "side_effect": "Anaemia"
+          },
+          "expected_tool": "side_effect_drug_indications",
+          "expected_arguments": {
+            "side_effect": "Anaemia"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: 'Anaemia'}) MATCH (d)-[:HAS_INDICATION]->(ind:Indication) RETURN d.name AS drug_name, ind.name AS indication ORDER BY d.name LIMIT 25",
+          "row_count": 25,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3367.97,
+          "db_latency_ms": 7.99
+        },
+        {
+          "id": "pw_001",
+          "category": "pathway_membership",
+          "difficulty": "easy",
+          "question": "What pathways does the TP53 protein (UniProt P04637) participate in?",
+          "selected_tool": "protein_pathways",
+          "selected_arguments": {
+            "uniprot_id": "P04637"
+          },
+          "expected_tool": "protein_pathways",
+          "expected_arguments": {
+            "uniprot_id": "P04637"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p:Protein {uniprot_id: 'P04637'})-[:PARTICIPATES_IN]->(pw:Pathway) RETURN pw.name AS pathway ORDER BY pw.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3730.1,
+          "db_latency_ms": 7.61
+        },
+        {
+          "id": "pw_002",
+          "category": "pathway_membership",
+          "difficulty": "easy",
+          "question": "Which proteins participate in the Apoptosis pathway?",
+          "selected_tool": "pathway_members",
+          "selected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "expected_tool": "pathway_members",
+          "expected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway {name: 'Apoptosis'}) RETURN p.uniprot_id AS uniprot_id, p.name AS protein_name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3075.65,
+          "db_latency_ms": 1.49
+        },
+        {
+          "id": "pw_003",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "What are the protein-protein interaction partners of TP53 (UniProt Q9UQ61)?",
+          "selected_tool": "interaction_partners",
+          "selected_arguments": {
+            "uniprot_id": "Q9UQ61"
+          },
+          "expected_tool": "interaction_partners",
+          "expected_arguments": {
+            "uniprot_id": "Q9UQ61"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p1:Protein {uniprot_id: 'Q9UQ61'})-[i:INTERACTS_WITH]-(p2:Protein) RETURN p2.uniprot_id AS partner_uniprot_id ORDER BY p2.uniprot_id LIMIT 20",
+          "row_count": 20,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3478.32,
+          "db_latency_ms": 8.82
+        },
+        {
+          "id": "pw_004",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "Do TP53 (P04637) and BRCA1 (P38398) share any pathways?",
+          "selected_tool": "shared_pathways",
+          "selected_arguments": {
+            "uniprot1": "P04637",
+            "uniprot2": "P38398"
+          },
+          "expected_tool": "shared_pathways",
+          "expected_arguments": {
+            "uniprot1": "P04637",
+            "uniprot2": "P38398"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (a:Protein {uniprot_id: 'P04637'})-[:PARTICIPATES_IN]->(pw:Pathway)<-[:PARTICIPATES_IN]-(b:Protein {uniprot_id: 'P38398'}) RETURN pw.name AS pathway ORDER BY pw.name LIMIT 20",
+          "row_count": 20,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 5247.63,
+          "db_latency_ms": 9.57
+        },
+        {
+          "id": "pw_005",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "What pathways are connected to the Cell Cycle pathway through shared proteins?",
+          "selected_tool": "pathway_crosstalk",
+          "selected_arguments": {
+            "pathway_name": "Cell Cycle"
+          },
+          "expected_tool": "pathway_crosstalk",
+          "expected_arguments": {
+            "pathway_name": "Cell Cycle"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (pw1:Pathway {name: 'Cell Cycle'})<-[:PARTICIPATES_IN]-(p:Protein)-[:PARTICIPATES_IN]->(pw2:Pathway) WHERE pw2.name <> pw1.name RETURN pw2.name AS connected_pathway, count(p) AS shared_proteins ORDER BY shared_proteins DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3390.03,
+          "db_latency_ms": 15.78
+        },
+        {
+          "id": "pw_006",
+          "category": "pathway_membership",
+          "difficulty": "medium",
+          "question": "What GO terms are associated with proteins in the Apoptosis pathway?",
+          "selected_tool": "go_enrichment",
+          "selected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "expected_tool": "go_enrichment",
+          "expected_arguments": {
+            "pathway_name": "Apoptosis"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway {name: 'Apoptosis'}) MATCH (p)-[:ANNOTATED_WITH]->(go:GOTerm) RETURN go.name AS go_term, count(p) AS protein_count ORDER BY protein_count DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3108.52,
+          "db_latency_ms": 8.44
+        },
+        {
+          "id": "xkg_001",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What clinical trials test Metformin?",
+          "selected_tool": "drug_clinical_trials",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_clinical_trials",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'}) MATCH (i:Intervention)<-[:TESTS]-(ct:ClinicalTrial) WHERE i.name = d.name RETURN ct.nct_id AS nct_id, ct.phase AS phase LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 2968.71,
+          "db_latency_ms": 65.71
+        },
+        {
+          "id": "xkg_002",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What biological pathways do Metformin's gene targets participate in?",
+          "selected_tool": "drug_target_pathways",
+          "selected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "expected_tool": "drug_target_pathways",
+          "expected_arguments": {
+            "drug_name": "Metformin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3182.42,
+          "db_latency_ms": 73.11
+        },
+        {
+          "id": "xkg_003",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What pathways are affected by Warfarin through its gene targets?",
+          "selected_tool": "drug_target_pathways",
+          "selected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "expected_tool": "drug_target_pathways",
+          "expected_arguments": {
+            "drug_name": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Warfarin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3197.97,
+          "db_latency_ms": 92.64
+        },
+        {
+          "id": "xkg_004",
+          "category": "cross_kg_federation",
+          "difficulty": "medium",
+          "question": "How many clinical trials study Breast Cancer?",
+          "selected_tool": "condition_trial_counts",
+          "selected_arguments": {
+            "condition": "Breast Cancer"
+          },
+          "expected_tool": "condition_trial_counts",
+          "expected_arguments": {
+            "condition": "Breast Cancer"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (ct:ClinicalTrial)-[:STUDIES]->(c:Condition) WHERE toLower(c.name) CONTAINS toLower('Breast Cancer') RETURN c.name AS condition, count(ct) AS trials ORDER BY trials DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 2799.82,
+          "db_latency_ms": 59.26
+        },
+        {
+          "id": "xkg_005",
+          "category": "cross_kg_federation",
+          "difficulty": "medium",
+          "question": "What adverse events were reported in trial NCT00835861?",
+          "selected_tool": "trial_adverse_events",
+          "selected_arguments": {
+            "nct_id": "NCT00835861"
+          },
+          "expected_tool": "trial_adverse_events",
+          "expected_arguments": {
+            "nct_id": "NCT00835861"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (ct:ClinicalTrial {nct_id: 'NCT00835861'})-[:REPORTED]->(ae:AdverseEvent) RETURN ae.term AS adverse_event LIMIT 20",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 4209.07,
+          "db_latency_ms": 1026.28
+        },
+        {
+          "id": "xkg_006",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "For drugs indicated for diabetes, what pathways do their gene targets participate in?",
+          "selected_tool": "indication_target_pathways",
+          "selected_arguments": {
+            "indication": "Diabetes"
+          },
+          "expected_tool": "indication_target_pathways",
+          "expected_arguments": {
+            "indication": "Diabetes"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_INDICATION]->(ind:Indication) WHERE toLower(ind.name) CONTAINS toLower('Diabetes') MATCH (d)-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 2918.22,
+          "db_latency_ms": 80.53
+        },
+        {
+          "id": "xkg_007",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "What conditions are studied in clinical trials that test Warfarin?",
+          "selected_tool": "intervention_trial_conditions",
+          "selected_arguments": {
+            "intervention": "Warfarin"
+          },
+          "expected_tool": "intervention_trial_conditions",
+          "expected_arguments": {
+            "intervention": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (i:Intervention)<-[:TESTS]-(ct:ClinicalTrial) WHERE toLower(i.name) CONTAINS toLower('Warfarin') MATCH (ct)-[:STUDIES]->(c:Condition) RETURN c.name AS condition, count(ct) AS trials ORDER BY trials DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 2906.48,
+          "db_latency_ms": 192.38
+        },
+        {
+          "id": "xkg_008",
+          "category": "cross_kg_federation",
+          "difficulty": "hard",
+          "question": "For Acetylsalicylic acid, what pathways do its gene targets participate in?",
+          "selected_tool": "drug_target_pathways",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_target_pathways",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3384.57,
+          "db_latency_ms": 160.1
+        },
+        {
+          "id": "pr_001",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "What shared side effects do Acetylsalicylic acid and Warfarin have?",
+          "selected_tool": "polypharmacy_risk",
+          "selected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "expected_tool": "polypharmacy_risk",
+          "expected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: 'Warfarin'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT 50",
+          "row_count": 24,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 4044.49,
+          "db_latency_ms": 14.06
+        },
+        {
+          "id": "pr_002",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "Do Metformin and Rosiglitazone share gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Rosiglitazone"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Rosiglitazone'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3606.52,
+          "db_latency_ms": 8.96
+        },
+        {
+          "id": "pr_003",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "What is the polypharmacy risk between Ibuprofen and Naproxen \u2014 shared gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Ibuprofen",
+            "drug2": "Naproxen"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Ibuprofen",
+            "drug2": "Naproxen"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Ibuprofen'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Naproxen'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 9,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 3927.66,
+          "db_latency_ms": 8.92
+        },
+        {
+          "id": "pr_004",
+          "category": "polypharmacy_risk",
+          "difficulty": "medium",
+          "question": "Do Metformin and Warfarin share any gene targets?",
+          "selected_tool": "interaction_checker",
+          "selected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Warfarin"
+          },
+          "expected_tool": "interaction_checker",
+          "expected_arguments": {
+            "drug1": "Metformin",
+            "drug2": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": false,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Metformin'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: 'Warfarin'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+          "row_count": 0,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3825.64,
+          "db_latency_ms": 10.57
+        },
+        {
+          "id": "dc_001",
+          "category": "drug_classification",
+          "difficulty": "easy",
+          "question": "What indications does Acetylsalicylic acid have?",
+          "selected_tool": "drug_indications",
+          "selected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "expected_tool": "drug_indications",
+          "expected_arguments": {
+            "drug_name": "Acetylsalicylic acid"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Acetylsalicylic acid'})-[:HAS_INDICATION]->(ind:Indication) RETURN ind.name AS indication ORDER BY ind.name LIMIT 100",
+          "row_count": 44,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3012.42,
+          "db_latency_ms": 4.74
+        },
+        {
+          "id": "dc_002",
+          "category": "drug_classification",
+          "difficulty": "medium",
+          "question": "How many drugs have indications related to Diabetes?",
+          "selected_tool": "indication_drug_count",
+          "selected_arguments": {
+            "indication": "Diabetes"
+          },
+          "expected_tool": "indication_drug_count",
+          "expected_arguments": {
+            "indication": "Diabetes"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_INDICATION]->(ind:Indication) WHERE toLower(ind.name) CONTAINS toLower('Diabetes') RETURN count(DISTINCT d) AS drug_count",
+          "row_count": 1,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 2816.2,
+          "db_latency_ms": 3.01
+        },
+        {
+          "id": "dc_003",
+          "category": "drug_classification",
+          "difficulty": "easy",
+          "question": "What is the DrugBank ID and CAS number for Tamoxifen?",
+          "selected_tool": "drug_identifiers",
+          "selected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "expected_tool": "drug_identifiers",
+          "expected_arguments": {
+            "drug_name": "Tamoxifen"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug {name: 'Tamoxifen'}) RETURN d.drugbank_id AS drugbank_id, d.cas_number AS cas_number",
+          "row_count": 2,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3091.42,
+          "db_latency_ms": 8.55
+        },
+        {
+          "id": "dc_004",
+          "category": "drug_classification",
+          "difficulty": "medium",
+          "question": "What is the full drug landscape for the CYP2D6 gene \u2014 all drugs and interaction types?",
+          "selected_tool": "gene_drug_landscape",
+          "selected_arguments": {
+            "gene_name": "CYP2D6"
+          },
+          "expected_tool": "gene_drug_landscape",
+          "expected_arguments": {
+            "gene_name": "CYP2D6"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'CYP2D6'}) RETURN d.name AS drug_name, d.drugbank_id AS drugbank_id, i.interaction_type AS interaction_type ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3739.63,
+          "db_latency_ms": 3.24
+        },
+        {
+          "id": "ae_001",
+          "category": "adverse_events",
+          "difficulty": "medium",
+          "question": "Which drugs have the most side effects in the database?",
+          "selected_tool": "top_drugs_by_side_effects",
+          "selected_arguments": {},
+          "expected_tool": "top_drugs_by_side_effects",
+          "expected_arguments": {},
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN d.name AS drug_name, count(se) AS se_count ORDER BY se_count DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 2865.84,
+          "db_latency_ms": 2.23
+        },
+        {
+          "id": "ae_002",
+          "category": "adverse_events",
+          "difficulty": "medium",
+          "question": "Compare the side effect profiles of Acetylsalicylic acid and Warfarin \u2014 what effects are shared?",
+          "selected_tool": "polypharmacy_risk",
+          "selected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "expected_tool": "polypharmacy_risk",
+          "expected_arguments": {
+            "drug1": "Acetylsalicylic acid",
+            "drug2": "Warfarin"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d1:Drug {name: 'Acetylsalicylic acid'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: 'Warfarin'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT 50",
+          "row_count": 24,
+          "execution_error": "",
+          "reason": "containment check",
+          "missing": [],
+          "llm_latency_ms": 4869.99,
+          "db_latency_ms": 15.63
+        },
+        {
+          "id": "ae_003",
+          "category": "adverse_events",
+          "difficulty": "easy",
+          "question": "Which drugs have Dizziness as a side effect?",
+          "selected_tool": "side_effect_drugs",
+          "selected_arguments": {
+            "side_effect": "Dizziness"
+          },
+          "expected_tool": "side_effect_drugs",
+          "expected_arguments": {
+            "side_effect": "Dizziness"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: 'Dizziness'}) RETURN d.name AS drug_name ORDER BY d.name LIMIT 50",
+          "row_count": 50,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3003.13,
+          "db_latency_ms": 4.49
+        },
+        {
+          "id": "ae_004",
+          "category": "adverse_events",
+          "difficulty": "hard",
+          "question": "For drugs targeting PTGS1, what are their most common side effects?",
+          "selected_tool": "gene_target_side_effects",
+          "selected_arguments": {
+            "gene_name": "PTGS1"
+          },
+          "expected_tool": "gene_target_side_effects",
+          "expected_arguments": {
+            "gene_name": "PTGS1"
+          },
+          "tool_selection_passed": true,
+          "argument_binding_passed": true,
+          "answer_passed": true,
+          "rendered_cypher": "MATCH (d:Drug)-[:INTERACTS_WITH_GENE]->(g:Gene {gene_name: 'PTGS1'}) MATCH (d)-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN se.name AS side_effect, count(d) AS drug_count ORDER BY drug_count DESC LIMIT 10",
+          "row_count": 10,
+          "execution_error": "",
+          "reason": "non-empty check",
+          "missing": [],
+          "llm_latency_ms": 3369.46,
+          "db_latency_ms": 4.52
+        }
+      ]
+    }
+  ]
+}
