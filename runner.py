@@ -1,11 +1,22 @@
 """BiomedQA benchmark runner.
 
-Loads scenario JSON files, executes Cypher queries against Samyama,
-measures latency, and produces a results summary.
+Supports two evaluation modes against a Samyama Graph instance loaded with the
+three BiomedQA snapshots (Drug Interactions, Pathways, Clinical Trials):
+
+1. `--mode template` (default): Executes the pre-written Cypher query stored on
+   each scenario (`scenario["cypher"]`) with no LLM in the loop, measuring the
+   deterministic typed-template answer-coverage upper bound (39/40 = 97.5%).
+2. `--mode agent`: Presents the 3-KG typed MCP tool catalog to an LLM, which must
+   choose the tool and bind arguments for each question (`agent_runner.py`),
+   scoring tool-selection accuracy, argument-binding accuracy, and end-to-end
+   answer accuracy.
 
 Usage:
-    # Run all categories against a Samyama instance
+    # Deterministic pre-written template benchmark (no LLM)
     python runner.py --url http://localhost:8080
+
+    # End-to-end LLM MCP tool-selection benchmark
+    python runner.py --mode agent --url http://localhost:8080 --model gpt-4o
 
     # Run a single category
     python runner.py --url http://localhost:8080 --category drug_interactions
@@ -205,14 +216,45 @@ def print_summary(results: list[dict]):
                 print(f"    Missing: {f['missing']}")
 
 
-def main():
+def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="BiomedQA benchmark runner")
+    parser.add_argument(
+        "--mode",
+        choices=["template", "agent"],
+        default="template",
+        help="'template' runs pre-written scenario Cypher (no LLM); 'agent' runs LLM MCP tool selection",
+    )
     parser.add_argument("--url", default=None, help="Samyama server URL")
     parser.add_argument("--tenant", default="default", help="Graph tenant")
     parser.add_argument("--category", default=None, help="Run single category")
     parser.add_argument("--dry-run", action="store_true", help="Validate scenarios only")
     parser.add_argument("--output", default=None, help="Output results JSON file")
-    args = parser.parse_args()
+    parser.add_argument("--provider", choices=["openai", "anthropic", "ollama"], default="openai", help="LLM provider for --mode agent")
+    parser.add_argument("--model", default="gpt-4o", help="Model name for --mode agent")
+    parser.add_argument("--base-url", default=None, help="OpenAI-compatible base URL for --mode agent")
+    return parser
+
+
+def main(argv: list[str] | None = None):
+    parser = build_arg_parser()
+    args = parser.parse_args(argv)
+
+    if args.mode == "agent":
+        import agent_runner
+
+        forwarded: list[str] = ["--provider", args.provider, "--model", args.model, "--tenant", args.tenant]
+        if args.url:
+            forwarded.extend(["--url", args.url])
+        if args.category:
+            forwarded.extend(["--category", args.category])
+        if args.base_url:
+            forwarded.extend(["--base-url", args.base_url])
+        if args.output:
+            forwarded.extend(["--output", args.output])
+        if args.dry_run:
+            forwarded.append("--dry-run")
+        agent_runner.main(forwarded)
+        return
 
     scenarios = load_scenarios(args.category)
     print(f"Loaded {len(scenarios)} scenarios")

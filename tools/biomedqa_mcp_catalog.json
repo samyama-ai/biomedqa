@@ -1,0 +1,315 @@
+{
+  "catalog_name": "biomedqa-3kg-mcp-tools",
+  "catalog_version": "1.0.0",
+  "description": "Typed MCP tool catalog across the 3 merged BiomedQA knowledge graphs (Drug Interactions, Pathways, Clinical Trials).",
+  "tools": [
+    {
+      "name": "drug_interactions",
+      "server": "druginteractions-kg",
+      "description": "List or count all gene targets of a single drug (e.g. Metformin, Warfarin, Tamoxifen) and their interaction types from DGIdb.",
+      "cypher_template": "MATCH (d:Drug {name: '{drug_name}'})-[i:INTERACTS_WITH_GENE]->(g:Gene) RETURN g.gene_name AS gene_name, i.interaction_type AS interaction_type ORDER BY g.gene_name LIMIT {limit}",
+      "parameters": [
+        {"name": "drug_name", "type": "string", "required": true, "description": "Exact drug name (e.g. 'Metformin', 'Acetylsalicylic acid')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 200, "description": "Maximum rows to return"}
+      ]
+    },
+    {
+      "name": "gene_drugs",
+      "server": "druginteractions-kg",
+      "description": "Find drugs that target a specific gene symbol (e.g. PTGS2, EGFR).",
+      "cypher_template": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: '{gene_name}'}) RETURN d.name AS drug_name, i.interaction_type AS interaction_type ORDER BY d.name LIMIT {limit}",
+      "parameters": [
+        {"name": "gene_name", "type": "string", "required": true, "description": "Gene symbol (e.g. 'PTGS2', 'EGFR')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 50, "description": "Maximum rows to return"}
+      ]
+    },
+    {
+      "name": "gene_drug_landscape",
+      "server": "druginteractions-kg",
+      "description": "Full drug landscape for a gene symbol (e.g. CYP2D6): returns all targeting drugs, DrugBank IDs, and interaction types.",
+      "cypher_template": "MATCH (d:Drug)-[i:INTERACTS_WITH_GENE]->(g:Gene {gene_name: '{gene_name}'}) RETURN d.name AS drug_name, d.drugbank_id AS drugbank_id, i.interaction_type AS interaction_type ORDER BY d.name LIMIT {limit}",
+      "parameters": [
+        {"name": "gene_name", "type": "string", "required": true, "description": "Gene symbol (e.g. 'CYP2D6')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 50, "description": "Maximum rows to return"}
+      ]
+    },
+    {
+      "name": "interaction_checker",
+      "server": "druginteractions-kg",
+      "description": "Check whether two drugs share any gene targets (drug-drug target overlap / target-mediated polypharmacy risk).",
+      "cypher_template": "MATCH (d1:Drug {name: '{drug1}'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g MATCH (d2:Drug {name: '{drug2}'})-[:INTERACTS_WITH_GENE]->(g) RETURN g.gene_name AS shared_gene ORDER BY g.gene_name",
+      "parameters": [
+        {"name": "drug1", "type": "string", "required": true, "description": "First drug name"},
+        {"name": "drug2", "type": "string", "required": true, "description": "Second drug name"}
+      ]
+    },
+    {
+      "name": "drug_side_effects",
+      "server": "druginteractions-kg",
+      "description": "List or count known SIDER side effects of a single drug.",
+      "cypher_template": "MATCH (d:Drug {name: '{drug_name}'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN se.name AS side_effect, se.meddra_id AS meddra_id ORDER BY se.name LIMIT {limit}",
+      "parameters": [
+        {"name": "drug_name", "type": "string", "required": true, "description": "Drug name"},
+        {"name": "limit", "type": "integer", "required": false, "default": 200, "description": "Maximum rows to return"}
+      ]
+    },
+    {
+      "name": "side_effect_drugs",
+      "server": "druginteractions-kg",
+      "description": "Reverse side-effect lookup: list drugs that cause a given side effect (e.g. Nausea, Dizziness).",
+      "cypher_template": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: '{side_effect}'}) RETURN d.name AS drug_name ORDER BY d.name LIMIT {limit}",
+      "parameters": [
+        {"name": "side_effect", "type": "string", "required": true, "description": "Side effect name (e.g. 'Nausea', 'Dizziness')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 50, "description": "Maximum rows to return"}
+      ]
+    },
+    {
+      "name": "drug_indications",
+      "server": "druginteractions-kg",
+      "description": "List approved therapeutic indications for a single drug.",
+      "cypher_template": "MATCH (d:Drug {name: '{drug_name}'})-[:HAS_INDICATION]->(ind:Indication) RETURN ind.name AS indication ORDER BY ind.name LIMIT {limit}",
+      "parameters": [
+        {"name": "drug_name", "type": "string", "required": true, "description": "Drug name"},
+        {"name": "limit", "type": "integer", "required": false, "default": 100, "description": "Maximum rows to return"}
+      ]
+    },
+    {
+      "name": "indication_drug_count",
+      "server": "druginteractions-kg",
+      "description": "Count how many distinct drugs have indications matching a disease/condition keyword (e.g. Diabetes).",
+      "cypher_template": "MATCH (d:Drug)-[:HAS_INDICATION]->(ind:Indication) WHERE toLower(ind.name) CONTAINS toLower('{indication}') RETURN count(DISTINCT d) AS drug_count",
+      "parameters": [
+        {"name": "indication", "type": "string", "required": true, "description": "Disease or indication keyword (e.g. 'Diabetes')"}
+      ]
+    },
+    {
+      "name": "drug_identifiers",
+      "server": "druginteractions-kg",
+      "description": "Retrieve external chemical identifiers (DrugBank ID and CAS registry number) for a drug.",
+      "cypher_template": "MATCH (d:Drug {name: '{drug_name}'}) RETURN d.drugbank_id AS drugbank_id, d.cas_number AS cas_number",
+      "parameters": [
+        {"name": "drug_name", "type": "string", "required": true, "description": "Drug name (e.g. 'Tamoxifen')"}
+      ]
+    },
+    {
+      "name": "polypharmacy_risk",
+      "server": "druginteractions-kg",
+      "description": "Compare side-effect profiles of two drugs and list all shared side effects between them.",
+      "cypher_template": "MATCH (d1:Drug {name: '{drug1}'})-[:HAS_SIDE_EFFECT]->(se:SideEffect) WITH DISTINCT se MATCH (d2:Drug {name: '{drug2}'})-[:HAS_SIDE_EFFECT]->(se) RETURN se.name AS shared_side_effect ORDER BY se.name LIMIT {limit}",
+      "parameters": [
+        {"name": "drug1", "type": "string", "required": true, "description": "First drug name"},
+        {"name": "drug2", "type": "string", "required": true, "description": "Second drug name"},
+        {"name": "limit", "type": "integer", "required": false, "default": 50, "description": "Maximum rows to return"}
+      ]
+    },
+    {
+      "name": "side_effect_drug_indications",
+      "server": "druginteractions-kg",
+      "description": "Find approved indications of drugs that cause a specified side effect (e.g. Anaemia).",
+      "cypher_template": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect {name: '{side_effect}'}) MATCH (d)-[:HAS_INDICATION]->(ind:Indication) RETURN d.name AS drug_name, ind.name AS indication ORDER BY d.name LIMIT {limit}",
+      "parameters": [
+        {"name": "side_effect", "type": "string", "required": true, "description": "Side effect name (e.g. 'Anaemia')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 25, "description": "Maximum rows to return"}
+      ]
+    },
+    {
+      "name": "top_drugs_by_side_effects",
+      "server": "druginteractions-kg",
+      "description": "Rank drugs in the database with the highest number of reported side effects.",
+      "cypher_template": "MATCH (d:Drug)-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN d.name AS drug_name, count(se) AS se_count ORDER BY se_count DESC LIMIT {limit}",
+      "parameters": [
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Top N drugs to return"}
+      ]
+    },
+    {
+      "name": "gene_target_side_effects",
+      "server": "druginteractions-kg",
+      "description": "Find the most common side effects across all drugs targeting a specific gene symbol (e.g. PTGS1).",
+      "cypher_template": "MATCH (d:Drug)-[:INTERACTS_WITH_GENE]->(g:Gene {gene_name: '{gene_name}'}) MATCH (d)-[:HAS_SIDE_EFFECT]->(se:SideEffect) RETURN se.name AS side_effect, count(d) AS drug_count ORDER BY drug_count DESC LIMIT {limit}",
+      "parameters": [
+        {"name": "gene_name", "type": "string", "required": true, "description": "Gene symbol (e.g. 'PTGS1')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Top N side effects"}
+      ]
+    },
+    {
+      "name": "drug_bioactivity",
+      "server": "druginteractions-kg",
+      "description": "Retrieve ChEMBL quantitative binding affinities (IC50, Ki, pChEMBL) for a drug.",
+      "cypher_template": "MATCH (d:Drug {name: '{drug_name}'})-[:HAS_BIOACTIVITY]->(b:Bioactivity) RETURN b.chembl_assay_id AS assay_id, b.standard_type AS type, b.pchembl_value AS pchembl ORDER BY b.pchembl_value DESC LIMIT {limit}",
+      "parameters": [
+        {"name": "drug_name", "type": "string", "required": true, "description": "Drug name"},
+        {"name": "limit", "type": "integer", "required": false, "default": 20, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "drug_adverse_events",
+      "server": "druginteractions-kg",
+      "description": "Retrieve post-market FAERS adverse event report counts linked directly to a Drug node.",
+      "cypher_template": "MATCH (d:Drug {name: '{drug_name}'})-[r:HAS_ADVERSE_EVENT]->(ae:AdverseEvent) RETURN ae.term AS event, r.count AS report_count ORDER BY r.count DESC LIMIT {limit}",
+      "parameters": [
+        {"name": "drug_name", "type": "string", "required": true, "description": "Drug name"},
+        {"name": "limit", "type": "integer", "required": false, "default": 20, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "drug_class_hierarchy",
+      "server": "druginteractions-kg",
+      "description": "Retrieve WHO ATC classification hierarchy levels for a drug.",
+      "cypher_template": "MATCH (d:Drug {name: '{drug_name}'})-[:CLASSIFIED_AS]->(dc:DrugClass) RETURN dc.name AS class_name, dc.atc_code AS atc_code LIMIT {limit}",
+      "parameters": [
+        {"name": "drug_name", "type": "string", "required": true, "description": "Drug name"},
+        {"name": "limit", "type": "integer", "required": false, "default": 20, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "protein_pathways",
+      "server": "pathways-kg",
+      "description": "List biological pathways that a protein (by UniProt accession ID, e.g. P04637) participates in.",
+      "cypher_template": "MATCH (p:Protein {uniprot_id: '{uniprot_id}'})-[:PARTICIPATES_IN]->(pw:Pathway) RETURN pw.name AS pathway ORDER BY pw.name LIMIT {limit}",
+      "parameters": [
+        {"name": "uniprot_id", "type": "string", "required": true, "description": "UniProt accession ID (e.g. 'P04637')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 50, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "pathway_members",
+      "server": "pathways-kg",
+      "description": "List or count proteins participating in a named biological pathway (e.g. Apoptosis).",
+      "cypher_template": "MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway {name: '{pathway_name}'}) RETURN p.uniprot_id AS uniprot_id, p.name AS protein_name LIMIT {limit}",
+      "parameters": [
+        {"name": "pathway_name", "type": "string", "required": true, "description": "Pathway name (e.g. 'Apoptosis')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 50, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "interaction_partners",
+      "server": "pathways-kg",
+      "description": "Find protein-protein interaction (PPI) partners of a protein by UniProt accession ID (e.g. Q9UQ61).",
+      "cypher_template": "MATCH (p1:Protein {uniprot_id: '{uniprot_id}'})-[i:INTERACTS_WITH]-(p2:Protein) RETURN p2.uniprot_id AS partner_uniprot_id ORDER BY p2.uniprot_id LIMIT {limit}",
+      "parameters": [
+        {"name": "uniprot_id", "type": "string", "required": true, "description": "UniProt accession ID (e.g. 'Q9UQ61')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 20, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "shared_pathways",
+      "server": "pathways-kg",
+      "description": "Find biological pathways shared by two proteins specified by their UniProt accession IDs (e.g. P04637 and P38398).",
+      "cypher_template": "MATCH (a:Protein {uniprot_id: '{uniprot1}'})-[:PARTICIPATES_IN]->(pw:Pathway)<-[:PARTICIPATES_IN]-(b:Protein {uniprot_id: '{uniprot2}'}) RETURN pw.name AS pathway ORDER BY pw.name LIMIT {limit}",
+      "parameters": [
+        {"name": "uniprot1", "type": "string", "required": true, "description": "First UniProt accession ID"},
+        {"name": "uniprot2", "type": "string", "required": true, "description": "Second UniProt accession ID"},
+        {"name": "limit", "type": "integer", "required": false, "default": 20, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "pathway_crosstalk",
+      "server": "pathways-kg",
+      "description": "Find pathways connected to a given pathway (e.g. Cell Cycle) through shared participating proteins.",
+      "cypher_template": "MATCH (pw1:Pathway {name: '{pathway_name}'})<-[:PARTICIPATES_IN]-(p:Protein)-[:PARTICIPATES_IN]->(pw2:Pathway) WHERE pw2.name <> pw1.name RETURN pw2.name AS connected_pathway, count(p) AS shared_proteins ORDER BY shared_proteins DESC LIMIT {limit}",
+      "parameters": [
+        {"name": "pathway_name", "type": "string", "required": true, "description": "Pathway name (e.g. 'Cell Cycle')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "go_enrichment",
+      "server": "pathways-kg",
+      "description": "Find Gene Ontology (GO) terms associated with proteins in a named pathway (e.g. Apoptosis).",
+      "cypher_template": "MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway {name: '{pathway_name}'}) MATCH (p)-[:ANNOTATED_WITH]->(go:GOTerm) RETURN go.name AS go_term, count(p) AS protein_count ORDER BY protein_count DESC LIMIT {limit}",
+      "parameters": [
+        {"name": "pathway_name", "type": "string", "required": true, "description": "Pathway name (e.g. 'Apoptosis')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "pathway_hierarchy",
+      "server": "pathways-kg",
+      "description": "Retrieve parent and child sub-pathways in the Reactome CHILD_OF hierarchy.",
+      "cypher_template": "MATCH (pw:Pathway {name: '{pathway_name}'}) OPTIONAL MATCH (pw)-[:CHILD_OF]->(parent:Pathway) RETURN pw.name AS pathway, parent.name AS parent_pathway LIMIT {limit}",
+      "parameters": [
+        {"name": "pathway_name", "type": "string", "required": true, "description": "Pathway name"},
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "upstream_regulators",
+      "server": "pathways-kg",
+      "description": "Find multi-hop upstream regulator proteins along directed INTERACTS_WITH cascades.",
+      "cypher_template": "MATCH (p:Protein {uniprot_id: '{uniprot_id}'}) MATCH (r:Protein)-[:INTERACTS_WITH*1..2]->(p) RETURN DISTINCT r.uniprot_id AS regulator_id LIMIT {limit}",
+      "parameters": [
+        {"name": "uniprot_id", "type": "string", "required": true, "description": "Target UniProt accession ID"},
+        {"name": "limit", "type": "integer", "required": false, "default": 20, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "drug_clinical_trials",
+      "server": "clinicaltrials-kg",
+      "description": "Cross-KG lookup: find clinical trials (NCT ID and phase) testing a specific drug.",
+      "cypher_template": "MATCH (d:Drug {name: '{drug_name}'}) MATCH (i:Intervention)<-[:TESTS]-(ct:ClinicalTrial) WHERE i.name = d.name RETURN ct.nct_id AS nct_id, ct.phase AS phase LIMIT {limit}",
+      "parameters": [
+        {"name": "drug_name", "type": "string", "required": true, "description": "Drug name (e.g. 'Metformin')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "drug_target_pathways",
+      "server": "cross-kg",
+      "description": "Cross-KG join: find biological pathways that a drug's gene targets participate in.",
+      "cypher_template": "MATCH (d:Drug {name: '{drug_name}'})-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT {limit}",
+      "parameters": [
+        {"name": "drug_name", "type": "string", "required": true, "description": "Drug name (e.g. 'Metformin', 'Warfarin', 'Acetylsalicylic acid')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "condition_trial_counts",
+      "server": "clinicaltrials-kg",
+      "description": "Count clinical trials studying conditions matching a disease keyword (e.g. Breast Cancer).",
+      "cypher_template": "MATCH (ct:ClinicalTrial)-[:STUDIES]->(c:Condition) WHERE toLower(c.name) CONTAINS toLower('{condition}') RETURN c.name AS condition, count(ct) AS trials ORDER BY trials DESC LIMIT {limit}",
+      "parameters": [
+        {"name": "condition", "type": "string", "required": true, "description": "Disease or condition name (e.g. 'Breast Cancer')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "trial_adverse_events",
+      "server": "clinicaltrials-kg",
+      "description": "List adverse events reported in a specific clinical trial identified by NCT ID (e.g. NCT00835861).",
+      "cypher_template": "MATCH (ct:ClinicalTrial {nct_id: '{nct_id}'})-[:REPORTED]->(ae:AdverseEvent) RETURN ae.term AS adverse_event LIMIT {limit}",
+      "parameters": [
+        {"name": "nct_id", "type": "string", "required": true, "description": "ClinicalTrials.gov NCT ID (e.g. 'NCT00835861')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 20, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "indication_target_pathways",
+      "server": "cross-kg",
+      "description": "3-KG join: for drugs indicated for a disease (e.g. Diabetes), find the biological pathways their gene targets participate in.",
+      "cypher_template": "MATCH (d:Drug)-[:HAS_INDICATION]->(ind:Indication) WHERE toLower(ind.name) CONTAINS toLower('{indication}') MATCH (d)-[:INTERACTS_WITH_GENE]->(g:Gene) WITH DISTINCT g.gene_name AS gene LIMIT 20 MATCH (p:Protein)-[:PARTICIPATES_IN]->(pw:Pathway) WHERE p.name = gene RETURN gene, pw.name AS pathway LIMIT {limit}",
+      "parameters": [
+        {"name": "indication", "type": "string", "required": true, "description": "Disease or indication keyword (e.g. 'Diabetes')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "intervention_trial_conditions",
+      "server": "clinicaltrials-kg",
+      "description": "Find conditions studied in clinical trials that test a given drug or intervention (e.g. Warfarin), ranked by trial count.",
+      "cypher_template": "MATCH (i:Intervention)<-[:TESTS]-(ct:ClinicalTrial) WHERE toLower(i.name) CONTAINS toLower('{intervention}') MATCH (ct)-[:STUDIES]->(c:Condition) RETURN c.name AS condition, count(ct) AS trials ORDER BY trials DESC LIMIT {limit}",
+      "parameters": [
+        {"name": "intervention", "type": "string", "required": true, "description": "Drug or intervention name (e.g. 'Warfarin')"},
+        {"name": "limit", "type": "integer", "required": false, "default": 10, "description": "Maximum rows"}
+      ]
+    },
+    {
+      "name": "get_trial",
+      "server": "clinicaltrials-kg",
+      "description": "Get trial metadata (title, phase, status, conditions, interventions) for a specific NCT ID.",
+      "cypher_template": "MATCH (t:ClinicalTrial {nct_id: '{nct_id}'}) OPTIONAL MATCH (t)-[:STUDIES]->(c:Condition) RETURN t.nct_id AS nct_id, t.phase AS phase, t.overall_status AS status, collect(DISTINCT c.name) AS conditions",
+      "parameters": [
+        {"name": "nct_id", "type": "string", "required": true, "description": "ClinicalTrials.gov NCT ID"}
+      ]
+    }
+  ]
+}
